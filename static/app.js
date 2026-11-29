@@ -405,7 +405,9 @@
     }
 
     /**
-     * Wire up the Edition Archive `<select>` dropdown for 1-click historical switching.
+     * Wire up the Edition Archive `<select>` dropdown for 1-click historical switching
+     * across both Flask query routes (`/?run_id=N`) and static GitHub Pages builds
+     * (`data-static-url` pointing to pre-rendered `editions/edition_N.html` files).
      * @returns {void}
      */
     function initEditionSelector() {
@@ -414,6 +416,12 @@
             return;
         }
         editionSelect.addEventListener("change", function () {
+            const selectedOption = editionSelect.options[editionSelect.selectedIndex];
+            const staticUrl = selectedOption ? selectedOption.getAttribute("data-static-url") : null;
+            if (staticUrl) {
+                window.location.href = staticUrl;
+                return;
+            }
             const runId = editionSelect.value;
             if (runId) {
                 window.location.href = "/?run_id=" + encodeURIComponent(runId);

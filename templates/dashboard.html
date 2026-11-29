@@ -135,17 +135,21 @@
                 </span>
             </div>
             <div class="delta-check-actions">
+                {% set populatedHref = deltaBanner.populatedUrl if deltaBanner.populatedUrl else ("/?run_id=" ~ deltaBanner.populatedRunId) %}
+                {% set latestHref = deltaBanner.latestUrl if deltaBanner.latestUrl else ("/?run_id=" ~ deltaBanner.latestRunId) %}
                 {% if viewModel.editionId != deltaBanner.populatedRunId %}
-                <a href="/?run_id={{ deltaBanner.populatedRunId }}" class="delta-edition-link">
+                <a href="{{ populatedHref }}" class="delta-edition-link">
                     View Edition #{{ deltaBanner.populatedRunId }} ({{ deltaBanner.populatedStoryCount }} developments) &rarr;
                 </a>
                 {% else %}
-                <a href="/?run_id={{ deltaBanner.populatedRunId }}" class="delta-edition-link">
+                <a href="{{ populatedHref }}" class="delta-edition-link">
                     Edition #{{ deltaBanner.populatedRunId }} Active ({{ deltaBanner.populatedStoryCount }} developments)
                 </a>
-                <a href="/?run_id={{ deltaBanner.latestRunId }}" class="delta-edition-link">
+                {% if not deltaBanner.hideEmptyCheckLink %}
+                <a href="{{ latestHref }}" class="delta-edition-link">
                     Inspect Empty Check #{{ deltaBanner.latestRunId }}
                 </a>
+                {% endif %}
                 {% endif %}
             </div>
         </section>

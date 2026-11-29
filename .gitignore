@@ -14,12 +14,13 @@ env/
 .env
 .env.*
 
-# Runtime SQLite database & generated HTML briefings
+# Runtime SQLite database, static site output & generated HTML briefings
 data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 reports/*.html
+dist/
 
 # OS metadata
 .DS_Store

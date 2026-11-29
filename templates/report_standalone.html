@@ -1,15 +1,15 @@
 {% extends "dashboard.html" %}
 {# ==========================================================================
-   Standalone Offline HTML Briefing Template
+   Standalone Offline & GitHub Pages HTML Briefing Template
    --------------------------------------------------------------------------
    Why this template extends `dashboard.html`:
    - Guarantees 100% identical visual design, executive summary grid, pillar
      tabs, commodity tag chips, High Impact filtering, Night Desk mode, and
-     consolidated source pills between the live Flask web app and exported
-     archival HTML files.
+     consolidated source pills across the Flask app, offline HTML exports,
+     and the automated GitHub Pages static site.
    - Replaces external `/static/styles.css` and `/static/app.js` references
-     with fully inlined `<style>` and `<script>` blocks so saved files in
-     `reports/` open cleanly offline anywhere without a running server.
+     with fully inlined `<style>` and `<script>` blocks so every page loads
+     instantly with zero external asset dependencies.
    ========================================================================== #}
 
 {% block head_styles %}
@@ -19,6 +19,17 @@
 {% endblock %}
 
 {% block masthead_controls %}
+{% if scanRuns and scanRuns | length > 0 %}
+<label for="editionSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Select Briefing Edition</label>
+<select id="editionSelect" class="utility-select" title="Switch Briefing Edition">
+    {% for run in scanRuns %}
+    <option value="{{ run.id }}" {% if run.staticUrl %}data-static-url="{{ run.staticUrl }}"{% endif %} {% if viewModel.editionId == run.id %}selected{% endif %}>
+        Edition #{{ run.id }} &mdash; {{ run.formattedTime }} ({{ run.storiesPublished }} {{ "story" if run.storiesPublished == 1 else "stories" }})
+    </option>
+    {% endfor %}
+</select>
+{% endif %}
+
 <button type="button" id="feedHealthToggleBtn" class="utility-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
     <span class="health-dot {% if viewModel.errorSourceCount > 0 %}has-issues{% endif %}"></span>
     Feed Health ({{ viewModel.healthySourceCount }}/{{ viewModel.totalSourceCount }})
@@ -30,9 +41,15 @@
 {% endblock %}
 
 {% block primary_action %}
+{% if workflowUrl %}
+<a href="{{ workflowUrl }}" target="_blank" rel="noopener" class="utility-btn" title="Auto-updated twice daily via GitHub Actions — repository owner can trigger an on-demand scan there">
+    &#8635; Auto-Updated &middot; Actions &#8599;
+</a>
+{% else %}
 <span class="standalone-edition-badge">
     Standalone Briefing{% if viewModel.hasScanRun %} &middot; Edition #{{ viewModel.editionId }}{% endif %}
 </span>
+{% endif %}
 {% endblock %}
 
 {% block footer_scripts %}

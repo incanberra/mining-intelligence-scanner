@@ -1,0 +1,114 @@
+name: Scan Feeds & Publish Briefing
+
+on:
+  schedule:
+    # Twice daily: ~06:30 AEDT (05:30 AEST) morning briefing & ~16:30 AEDT (15:30 AEST) afternoon close
+    - cron: "30 19 * * *"
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      lookback_hours:
+        description: "Optional lookback override in hours (leave blank for strict unseen-only delta scan)"
+        required: false
+        type: string
+      render_only:
+        description: "Re-render site from persisted SQLite state without polling RSS feeds"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "mining-scanner-pages"
+  cancel-in-progress: false
+
+jobs:
+  scan-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout main application source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore persistent SQLite deduplication ledger from scanner-state branch
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin scanner-state >/dev/null 2>&1; then
+            git fetch origin scanner-state:scanner-state
+            git worktree add _state scanner-state
+            if [ -f _state/scanner.db ]; then
+              cp _state/scanner.db data/scanner.db
+              echo "Restored persistent scanner.db from scanner-state branch."
+            fi
+          else
+            echo "No scanner-state branch yet; initial 48h baseline will be created."
+          fi
+
+      - name: Run delta scan and compile static site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TZ: Australia/Sydney
+        run: |
+          WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/workflows/scan_and_deploy.yml"
+          EXTRA_ARGS=()
+          if [ "${{ inputs.render_only }}" = "true" ]; then
+            EXTRA_ARGS+=(--render-only)
+          elif [ -n "${{ inputs.lookback_hours }}" ]; then
+            EXTRA_ARGS+=(--hours "${{ inputs.lookback_hours }}")
+          fi
+          python build_site.py --output-dir dist --workflow-url "$WORKFLOW_URL" "${EXTRA_ARGS[@]}"
+
+      - name: Persist updated SQLite deduplication ledger to scanner-state branch
+        run: |
+          if [ ! -f data/scanner.db ]; then
+            echo "No scanner.db found to persist."
+            exit 0
+          fi
+          if [ ! -d _state ]; then
+            git worktree add --detach _state
+            pushd _state
+            git checkout --orphan scanner-state
+            git rm -rf . >/dev/null 2>&1 || true
+            popd
+          fi
+          cp data/scanner.db _state/scanner.db
+          pushd _state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scanner.db
+          if ! git diff --cached --quiet; then
+            git commit -m "Update seen-items ledger and scan history ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push origin scanner-state
+          else
+            echo "scanner.db unchanged."
+          fi
+          popd
+          git worktree remove --force _state
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static briefing artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

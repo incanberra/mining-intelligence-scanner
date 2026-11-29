@@ -2,5 +2,6 @@ httpx
 beautifulsoup4
 lxml
 google-genai
+pydantic
 flask
 jinja2
