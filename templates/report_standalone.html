@@ -1,0 +1,42 @@
+{% extends "dashboard.html" %}
+{# ==========================================================================
+   Standalone Offline HTML Briefing Template
+   --------------------------------------------------------------------------
+   Why this template extends `dashboard.html`:
+   - Guarantees 100% identical visual design, executive summary grid, pillar
+     tabs, commodity tag chips, High Impact filtering, Night Desk mode, and
+     consolidated source pills between the live Flask web app and exported
+     archival HTML files.
+   - Replaces external `/static/styles.css` and `/static/app.js` references
+     with fully inlined `<style>` and `<script>` blocks so saved files in
+     `reports/` open cleanly offline anywhere without a running server.
+   ========================================================================== #}
+
+{% block head_styles %}
+<style>
+{{ inlineCss | safe }}
+</style>
+{% endblock %}
+
+{% block masthead_controls %}
+<button type="button" id="feedHealthToggleBtn" class="utility-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
+    <span class="health-dot {% if viewModel.errorSourceCount > 0 %}has-issues{% endif %}"></span>
+    Feed Health ({{ viewModel.healthySourceCount }}/{{ viewModel.totalSourceCount }})
+</button>
+
+<button type="button" id="themeToggleBtn" class="utility-btn" aria-pressed="false">
+    &#9790; Night Desk
+</button>
+{% endblock %}
+
+{% block primary_action %}
+<span class="standalone-edition-badge">
+    Standalone Briefing{% if viewModel.hasScanRun %} &middot; Edition #{{ viewModel.editionId }}{% endif %}
+</span>
+{% endblock %}
+
+{% block footer_scripts %}
+<script>
+{{ inlineJs | safe }}
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Runtime SQLite database & generated HTML briefings
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+reports/*.html
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,106 @@
+[
+    {
+        "id": "mining-com-main",
+        "name": "MINING.com",
+        "url": "https://www.mining.com/feed/",
+        "region": "Global",
+        "defaultFocus": "Broad Mining",
+        "enabled": true
+    },
+    {
+        "id": "mining-com-gold",
+        "name": "MINING.com (Gold)",
+        "url": "https://www.mining.com/commodity/gold/feed/",
+        "region": "Global",
+        "defaultFocus": "Gold",
+        "enabled": true
+    },
+    {
+        "id": "mining-com-nickel",
+        "name": "MINING.com (Nickel)",
+        "url": "https://www.mining.com/commodity/nickel/feed/",
+        "region": "Global",
+        "defaultFocus": "Nickel",
+        "enabled": true
+    },
+    {
+        "id": "northern-miner",
+        "name": "The Northern Miner",
+        "url": "https://www.northernminer.com/feed/",
+        "region": "North America / Global",
+        "defaultFocus": "Finance & Critical Minerals",
+        "enabled": true
+    },
+    {
+        "id": "mining-weekly",
+        "name": "Mining Weekly",
+        "url": "https://www.miningweekly.com/page/latest-news/feed",
+        "region": "Global",
+        "defaultFocus": "Projects & Commodities",
+        "enabled": true
+    },
+    {
+        "id": "australian-mining",
+        "name": "Australian Mining",
+        "url": "https://www.australianmining.com.au/feed/",
+        "region": "Australia",
+        "defaultFocus": "Operations & Critical Minerals",
+        "enabled": true
+    },
+    {
+        "id": "canadian-mining-journal",
+        "name": "Canadian Mining Journal",
+        "url": "https://www.canadianminingjournal.com/feed/",
+        "region": "Americas",
+        "defaultFocus": "Exploration & Nickel/Gold",
+        "enabled": true
+    },
+    {
+        "id": "international-mining",
+        "name": "International Mining",
+        "url": "https://im-mining.com/feed/",
+        "region": "Global",
+        "defaultFocus": "Operations & Processing",
+        "enabled": true
+    },
+    {
+        "id": "kitco-news",
+        "name": "Kitco News",
+        "url": "https://www.kitco.com/news/rss/kitconewsfeedextended.xml",
+        "region": "Global",
+        "defaultFocus": "Gold & Precious Metals",
+        "enabled": true
+    },
+    {
+        "id": "investing-news",
+        "name": "Investing News Network",
+        "url": "https://investingnews.com/feed/",
+        "region": "Global",
+        "defaultFocus": "Critical Minerals, Gold & Nickel",
+        "enabled": true
+    },
+    {
+        "id": "stockhead-resources",
+        "name": "Stockhead (Resources)",
+        "url": "https://stockhead.com.au/resources/feed/",
+        "region": "Australia",
+        "defaultFocus": "ASX Critical Minerals & Gold",
+        "enabled": true
+    },
+    {
+        "id": "resource-world",
+        "name": "Resource World Magazine",
+        "url": "https://resourceworld.com/feed/",
+        "region": "Global",
+        "defaultFocus": "Junior Exploration",
+        "enabled": true
+    },
+    {
+        "id": "oregon-group",
+        "name": "The Oregon Group",
+        "url": "https://theoregongroup.substack.com/feed",
+        "region": "Global",
+        "defaultFocus": "Critical Minerals & Gold Strategy",
+        "enabled": true
+    }
+]

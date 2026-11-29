@@ -1,0 +1,1443 @@
+/* ==========================================================================
+   Mining & Critical Minerals Intelligence Pulse — Editorial Stylesheet
+   --------------------------------------------------------------------------
+   Design Rationale:
+   - Inspired by Financial Times & Bloomberg Commodity Pulse editorial desks:
+     warm newsprint-stone canvas (#f6f4ef) reduces eye strain during dense
+     morning intelligence reading while crisp white cards (#ffffff) and
+     1px architectural rules (#e4e0d8) create clear visual hierarchy.
+   - Four dedicated commodity pillar colour tokens distinguish Critical
+     Minerals, Gold, Nickel, and Broad Mining at a glance across both light
+     and dark ("Night Desk") themes while maintaining WCAG AA legibility.
+   ========================================================================== */
+
+:root {
+    /* Warm Editorial Light Palette */
+    --bg-canvas: #f6f4ef;
+    --bg-card: #ffffff;
+    --bg-subtle: #ede9df;
+    --bg-elevated: #faf8f4;
+    --bg-callout: #f8f6f0;
+    --bg-drawer: #f2efe7;
+
+    --border-card: #e4e0d8;
+    --border-strong: #cdc7ba;
+    --border-masthead: #16181d;
+
+    --ink-primary: #16181d;
+    --ink-secondary: #3f4450;
+    --ink-muted: #68707e;
+    --ink-inverse: #ffffff;
+
+    /* Commodity Pillar Colour System (Light Mode) */
+    --pillar-critical: #0d746b;
+    --pillar-critical-bg: rgba(13, 116, 107, 0.10);
+    --pillar-critical-border: rgba(13, 116, 107, 0.28);
+
+    --pillar-gold: #b45309;
+    --pillar-gold-bg: rgba(180, 83, 9, 0.10);
+    --pillar-gold-border: rgba(180, 83, 9, 0.28);
+
+    --pillar-nickel: #1d4ed8;
+    --pillar-nickel-bg: rgba(29, 78, 216, 0.10);
+    --pillar-nickel-border: rgba(29, 78, 216, 0.28);
+
+    --pillar-broad: #9a3412;
+    --pillar-broad-bg: rgba(154, 52, 18, 0.10);
+    --pillar-broad-border: rgba(154, 52, 18, 0.28);
+
+    /* Materiality & Telemetry Status Colours */
+    --impact-high-ink: #991b1b;
+    --impact-high-bg: #fef2f2;
+    --impact-high-border: #fecaca;
+
+    --impact-medium-ink: #57534e;
+    --impact-medium-bg: #f5f5f4;
+    --impact-medium-border: #d6d3d1;
+
+    --impact-watch-ink: #475569;
+    --impact-watch-bg: #f1f5f9;
+    --impact-watch-border: #cbd5e1;
+
+    --status-ok-ink: #065f46;
+    --status-ok-bg: #ecfdf5;
+    --status-ok-border: #a7f3d0;
+
+    --status-err-ink: #991b1b;
+    --status-err-bg: #fef2f2;
+    --status-err-border: #fecaca;
+
+    --banner-info-ink: #1e3a5f;
+    --banner-info-bg: #eef4fb;
+    --banner-info-border: #bfd4ec;
+
+    /* Typography Stacks — System-first editorial fonts for zero-latency offline fidelity */
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+
+    /* Elevation & Radii */
+    --shadow-card: 0 1px 2px rgba(22, 24, 29, 0.04), 0 3px 10px rgba(22, 24, 29, 0.025);
+    --shadow-card-hover: 0 4px 16px rgba(22, 24, 29, 0.08);
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+}
+
+/* Night Desk Dark Theme — calibrated so pillar accents keep high contrast on dark slate */
+[data-theme="dark"] {
+    --bg-canvas: #0e1116;
+    --bg-card: #161b23;
+    --bg-subtle: #1e2530;
+    --bg-elevated: #1b212b;
+    --bg-callout: #131820;
+    --bg-drawer: #131821;
+
+    --border-card: #283140;
+    --border-strong: #3a4659;
+    --border-masthead: #e5e9f0;
+
+    --ink-primary: #f1f4f9;
+    --ink-secondary: #c5ccd8;
+    --ink-muted: #8d97a8;
+    --ink-inverse: #0e1116;
+
+    --pillar-critical: #2dd4bf;
+    --pillar-critical-bg: rgba(45, 212, 191, 0.13);
+    --pillar-critical-border: rgba(45, 212, 191, 0.34);
+
+    --pillar-gold: #fbbf24;
+    --pillar-gold-bg: rgba(251, 191, 36, 0.13);
+    --pillar-gold-border: rgba(251, 191, 36, 0.34);
+
+    --pillar-nickel: #60a5fa;
+    --pillar-nickel-bg: rgba(96, 165, 250, 0.14);
+    --pillar-nickel-border: rgba(96, 165, 250, 0.34);
+
+    --pillar-broad: #fb923c;
+    --pillar-broad-bg: rgba(251, 146, 60, 0.14);
+    --pillar-broad-border: rgba(251, 146, 60, 0.34);
+
+    --impact-high-ink: #fca5a5;
+    --impact-high-bg: rgba(239, 68, 68, 0.16);
+    --impact-high-border: rgba(239, 68, 68, 0.38);
+
+    --impact-medium-ink: #d6d3d1;
+    --impact-medium-bg: rgba(168, 162, 158, 0.14);
+    --impact-medium-border: rgba(168, 162, 158, 0.30);
+
+    --impact-watch-ink: #cbd5e1;
+    --impact-watch-bg: rgba(148, 163, 184, 0.14);
+    --impact-watch-border: rgba(148, 163, 184, 0.28);
+
+    --status-ok-ink: #6ee7b7;
+    --status-ok-bg: rgba(16, 185, 129, 0.15);
+    --status-ok-border: rgba(16, 185, 129, 0.35);
+
+    --status-err-ink: #fca5a5;
+    --status-err-bg: rgba(239, 68, 68, 0.15);
+    --status-err-border: rgba(239, 68, 68, 0.35);
+
+    --banner-info-ink: #bfdbfe;
+    --banner-info-bg: rgba(37, 99, 235, 0.16);
+    --banner-info-border: rgba(96, 165, 250, 0.35);
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+/* Pillar Dynamic Variable Mapping — allows cards & tabs to inherit pillar accents cleanly */
+[data-pillar-accent="critical_minerals"] {
+    --pillar-accent: var(--pillar-critical);
+    --pillar-accent-bg: var(--pillar-critical-bg);
+    --pillar-accent-border: var(--pillar-critical-border);
+}
+
+[data-pillar-accent="gold"] {
+    --pillar-accent: var(--pillar-gold);
+    --pillar-accent-bg: var(--pillar-gold-bg);
+    --pillar-accent-border: var(--pillar-gold-border);
+}
+
+[data-pillar-accent="nickel"] {
+    --pillar-accent: var(--pillar-nickel);
+    --pillar-accent-bg: var(--pillar-nickel-bg);
+    --pillar-accent-border: var(--pillar-nickel-border);
+}
+
+[data-pillar-accent="mining_broad"] {
+    --pillar-accent: var(--pillar-broad);
+    --pillar-accent-bg: var(--pillar-broad-bg);
+    --pillar-accent-border: var(--pillar-broad-border);
+}
+
+/* Base Reset & Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Centred Editorial Container */
+.page-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+}
+
+/* ==========================================================================
+   1. Masthead & Telemetry Strip
+   ========================================================================== */
+.masthead {
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px double var(--border-strong);
+}
+
+.masthead-utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-card);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+.masthead-kicker-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.masthead-kicker {
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+}
+
+.masthead-divider {
+    color: var(--border-strong);
+}
+
+.masthead-edition-date {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.masthead-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Utility Controls: Archive Select, Standalone Link, Drawer Toggle, Theme Toggle */
+.utility-select {
+    appearance: none;
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem 1.75rem 0.32rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+        linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+    background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.utility-select:hover,
+.utility-btn:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
+}
+
+.utility-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem 0.68rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.utility-btn[aria-expanded="true"] {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.health-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
+}
+
+.health-dot.has-issues {
+    background-color: #f59e0b;
+}
+
+/* Main Masthead Title & Action Row */
+.masthead-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 0 1.1rem;
+}
+
+.masthead-brand {
+    max-width: 700px;
+}
+
+.masthead-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--ink-primary);
+}
+
+.masthead-subtitle {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.masthead-telemetry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.telemetry-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.telemetry-pill {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 0.4rem 0.75rem;
+    min-width: 108px;
+}
+
+.telemetry-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+    line-height: 1.25;
+}
+
+/* Primary Scan Now Button */
+.btn-scan-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border: 1px solid var(--ink-primary);
+    border-radius: var(--radius-md);
+    padding: 0.68rem 1.15rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-scan-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.btn-scan-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-scan-primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.standalone-edition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   2. Live Scan Progress Bar & Status Banners
+   ========================================================================== */
+.scan-progress-panel {
+    margin-bottom: 1.25rem;
+    padding: 0.95rem 1.15rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--pillar-critical);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.scan-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.scan-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pillar-critical);
+}
+
+.pulse-spinner {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--pillar-critical);
+    animation: editorialPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes editorialPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+    }
+}
+
+.scan-detail-text {
+    font-size: 0.83rem;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 7px;
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.scan-progress-fill {
+    height: 100%;
+    width: 18%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+        90deg,
+        var(--pillar-critical) 0%,
+        var(--pillar-nickel) 50%,
+        var(--pillar-critical) 100%
+    );
+    background-size: 200% 100%;
+    animation: progressShimmer 1.8s linear infinite;
+    transition: width 0.4s ease;
+}
+
+@keyframes progressShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Up-to-Date Delta Check Banner & Error Alerts */
+.delta-check-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--banner-info-bg);
+    border: 1px solid var(--banner-info-border);
+    border-left: 4px solid var(--pillar-nickel);
+    border-radius: var(--radius-md);
+    color: var(--banner-info-ink);
+    font-size: 0.88rem;
+}
+
+.delta-check-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delta-check-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delta-edition-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-card);
+    border: 1px solid var(--banner-info-border);
+    color: var(--ink-primary);
+    font-size: 0.79rem;
+    font-weight: 700;
+    transition: border-color 0.15s ease;
+}
+
+.delta-edition-link:hover {
+    border-color: var(--pillar-nickel);
+}
+
+.error-banner {
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--status-err-bg);
+    border: 1px solid var(--status-err-border);
+    border-left: 4px solid var(--status-err-ink);
+    border-radius: var(--radius-md);
+    color: var(--status-err-ink);
+    font-size: 0.87rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Collapsible Feed Health & Sources Drawer
+   ========================================================================== */
+.feed-health-drawer {
+    margin-bottom: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--bg-drawer);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.drawer-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.drawer-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.drawer-subtitle {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.feed-table-wrap {
+    overflow-x: auto;
+}
+
+.feed-health-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.feed-health-table th {
+    text-align: left;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.feed-health-table td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border-card);
+    vertical-align: middle;
+}
+
+.feed-health-table tr:last-child td {
+    border-bottom: none;
+}
+
+.feed-name-cell {
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.feed-focus-meta {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.http-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.http-badge.status-ok {
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok-ink);
+    border: 1px solid var(--status-ok-border);
+}
+
+.http-badge.status-err {
+    background-color: var(--status-err-bg);
+    color: var(--status-err-ink);
+    border: 1px solid var(--status-err-border);
+}
+
+.http-badge.status-muted {
+    background-color: var(--bg-subtle);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-card);
+}
+
+.mono-cell {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+}
+
+/* Source Enable/Disable Switch */
+.source-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    color: var(--ink-secondary);
+    transition: all 0.15s ease;
+}
+
+.source-toggle-btn[data-enabled="true"] {
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok-ink);
+    border-color: var(--status-ok-border);
+}
+
+.source-toggle-btn[data-enabled="false"] {
+    background-color: var(--bg-subtle);
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   4. Executive Briefing Grid (Lead Takeaway + 4 Sector Pulse Cards)
+   ========================================================================== */
+.executive-section {
+    margin-bottom: 1.75rem;
+}
+
+.section-overline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.lead-takeaway-banner {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-left: 4px solid var(--ink-primary);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 0.95rem;
+    box-shadow: var(--shadow-card);
+}
+
+.lead-takeaway-label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pillar-critical);
+}
+
+.lead-takeaway-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--ink-primary);
+}
+
+.sector-pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.sector-pulse-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-top: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sector-pulse-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.sector-pulse-card.is-active-filter {
+    outline: 2px solid var(--pillar-accent);
+    outline-offset: -1px;
+}
+
+.pulse-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.pulse-pillar-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pillar-accent);
+}
+
+.pillar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--pillar-accent);
+    flex-shrink: 0;
+}
+
+.pulse-story-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--pillar-accent-bg);
+    color: var(--pillar-accent);
+}
+
+.pulse-card-body {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   5. Filter Toolbar (Pillar Tabs, High Impact Toggle, Commodity Chips, Search)
+   ========================================================================== */
+.filter-toolbar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.35rem;
+    box-shadow: var(--shadow-card);
+}
+
+.filter-row-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pillar-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pillar-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pillar-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.pillar-tab.is-active {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.pillar-tab[data-pillar-accent].is-active {
+    background-color: var(--pillar-accent);
+    border-color: var(--pillar-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .pillar-tab[data-pillar-accent].is-active {
+    color: #0e1116;
+}
+
+.tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.05rem 0.38rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.pillar-tab.is-active .tab-count {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .pillar-tab[data-pillar-accent].is-active .tab-count {
+    background-color: rgba(14, 17, 22, 0.22);
+}
+
+.filter-controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.high-impact-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.high-impact-toggle:hover {
+    border-color: var(--impact-high-border);
+    color: var(--impact-high-ink);
+}
+
+.high-impact-toggle[aria-pressed="true"] {
+    background-color: var(--impact-high-bg);
+    color: var(--impact-high-ink);
+    border-color: var(--impact-high-ink);
+}
+
+.search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 280px;
+    min-width: 270px;
+    padding: 0.42rem 1.9rem 0.42rem 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-elevated);
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--pillar-critical);
+    background-color: var(--bg-card);
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 0.45rem;
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.3rem;
+}
+
+/* Commodity Chips Secondary Row */
+.filter-row-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-card);
+}
+
+.commodity-chip-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+.chip-rail-label {
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-right: 0.2rem;
+}
+
+.commodity-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.commodity-filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.commodity-filter-chip.is-active {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.chip-freq {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.75;
+}
+
+.filter-meta-status {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.reset-filters-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--pillar-critical);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. Story Cards Grid
+   ========================================================================== */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.story-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-top: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.story-card:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.story-card[data-impact="High"] {
+    border-color: var(--pillar-accent-border);
+    border-top: 3px solid var(--pillar-accent);
+}
+
+.story-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+}
+
+.story-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+}
+
+.story-badges-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+}
+
+.pillar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.18rem 0.56rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--pillar-accent-bg);
+    border: 1px solid var(--pillar-accent-border);
+    color: var(--pillar-accent);
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.impact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.54rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.impact-badge.impact-high {
+    background-color: var(--impact-high-bg);
+    color: var(--impact-high-ink);
+    border: 1px solid var(--impact-high-border);
+}
+
+.impact-badge.impact-medium {
+    background-color: var(--impact-medium-bg);
+    color: var(--impact-medium-ink);
+    border: 1px solid var(--impact-medium-border);
+}
+
+.impact-badge.impact-watch {
+    background-color: var(--impact-watch-bg);
+    color: var(--impact-watch-ink);
+    border: 1px solid var(--impact-watch-border);
+}
+
+.story-timestamp {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.story-headline {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+}
+
+.story-headline a:hover {
+    color: var(--pillar-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Commodity & Entity Tags inside Story Card */
+.story-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.story-commodity-chip {
+    padding: 0.14rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-card);
+    color: var(--ink-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.14s ease;
+}
+
+.story-commodity-chip:hover {
+    border-color: var(--pillar-accent);
+    color: var(--pillar-accent);
+}
+
+.story-entity-tag {
+    padding: 0.14rem 0.46rem;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--ink-muted);
+    font-size: 0.71rem;
+    font-weight: 500;
+}
+
+.story-summary {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+}
+
+/* Accented "Why it matters" Callout Box */
+.why-it-matters-box {
+    background-color: var(--bg-callout);
+    border: 1px solid var(--border-card);
+    border-left: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+}
+
+.why-label {
+    display: inline-block;
+    margin-right: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--pillar-accent);
+}
+
+.why-text {
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-primary);
+}
+
+/* Story Footer & Consolidated Source Attribution Pills */
+.story-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.68rem;
+    border-top: 1px solid var(--border-card);
+}
+
+.sources-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+.consolidated-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--pillar-accent-bg);
+    color: var(--pillar-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.source-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-right: 0.15rem;
+}
+
+.source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-card);
+    color: var(--ink-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.source-pill:hover {
+    border-color: var(--pillar-accent);
+    color: var(--pillar-accent);
+    background-color: var(--bg-card);
+}
+
+.source-arrow {
+    font-size: 0.7rem;
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   7. Empty States & Editorial Footer
+   ========================================================================== */
+.empty-state-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 2.6rem 1.75rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.empty-state-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--ink-primary);
+}
+
+.empty-state-copy {
+    max-width: 540px;
+    margin: 0 auto 1.25rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.editorial-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   8. Responsive Breakpoints & Print Layout
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .sector-pulse-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 920px) {
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .masthead-main {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        padding: 0 1rem 3rem;
+    }
+
+    .sector-pulse-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-controls-right {
+        width: 100%;
+    }
+
+    .search-input-wrap {
+        flex: 1;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .masthead-controls,
+    .btn-scan-primary,
+    .filter-toolbar,
+    .feed-health-drawer,
+    .scan-progress-panel {
+        display: none !important;
+    }
+
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}

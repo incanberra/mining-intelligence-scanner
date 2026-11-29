@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pageTitle | default("Mining & Critical Minerals Intelligence Pulse") }}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d746b'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <!-- Prevent flash of light theme when Night Desk mode was persisted in localStorage -->
+    <script>
+        (function () {
+            try {
+                var saved = window.localStorage.getItem("miningPulseTheme");
+                if (saved === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (_e) {}
+        })();
+    </script>
+    {% block head_styles %}
+    <link rel="stylesheet" href="/static/styles.css">
+    {% endblock %}
+</head>
+<body>
+    <div class="page-shell">
+        <!-- ==============================================================
+             1. Editorial Masthead, Edition Controls & Scan Telemetry
+             ============================================================== -->
+        <header class="masthead">
+            <div class="masthead-utility">
+                <div class="masthead-kicker-group">
+                    <span class="masthead-kicker">Resources &amp; Commodities Intelligence Desk</span>
+                    <span class="masthead-divider" aria-hidden="true">|</span>
+                    <span class="masthead-edition-date">
+                        {% if viewModel.hasScanRun %}
+                            Edition #{{ viewModel.editionId }} &middot; Updated {{ viewModel.formattedCompletedAt }}
+                        {% else %}
+                            {{ viewModel.formattedNow }} &middot; Ready for Initial 48-Hour Scan
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="masthead-controls">
+                    {% block masthead_controls %}
+                        {% if scanRuns and scanRuns | length > 0 %}
+                        <label for="editionSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Select Briefing Edition</label>
+                        <select id="editionSelect" class="utility-select" title="Switch Briefing Edition">
+                            {% for run in scanRuns %}
+                            <option value="{{ run.id }}" {% if viewModel.editionId == run.id %}selected{% endif %}>
+                                Edition #{{ run.id }} &mdash; {{ run.formattedTime }} ({{ run.storiesPublished }} {{ "story" if run.storiesPublished == 1 else "stories" }}{% if run.storiesPublished == 0 %}, up-to-date check{% endif %})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% endif %}
+
+                        {% if standaloneReportUrl %}
+                        <a href="{{ standaloneReportUrl }}" target="_blank" rel="noopener" class="utility-btn" title="Open offline-ready standalone HTML briefing">
+                            &#8599; Open Standalone HTML
+                        </a>
+                        {% endif %}
+
+                        <button type="button" id="feedHealthToggleBtn" class="utility-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
+                            <span class="health-dot {% if viewModel.errorSourceCount > 0 %}has-issues{% endif %}"></span>
+                            Feed Health &amp; Sources ({{ viewModel.healthySourceCount }}/{{ viewModel.totalSourceCount }})
+                        </button>
+
+                        <button type="button" id="themeToggleBtn" class="utility-btn" aria-pressed="false">
+                            &#9790; Night Desk
+                        </button>
+                    {% endblock %}
+                </div>
+            </div>
+
+            <div class="masthead-main">
+                <div class="masthead-brand">
+                    <h1 class="masthead-title">Mining &amp; Critical Minerals Intelligence Pulse</h1>
+                    <p class="masthead-subtitle">
+                        Cross-feed synthesis &amp; materiality grading across Critical Minerals, Gold, Nickel, and Global Mining Operations
+                    </p>
+                </div>
+
+                <div class="masthead-telemetry-actions">
+                    <div class="telemetry-strip" aria-label="Scan Telemetry">
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">Feeds Polled</span>
+                            <span class="telemetry-value">{{ telemetryRun.feedsChecked | default(0) }}</span>
+                        </div>
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">New Articles</span>
+                            <span class="telemetry-value">{{ viewModel.newItemsProcessed }}</span>
+                        </div>
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">Distinct Developments</span>
+                            <span class="telemetry-value">{{ viewModel.storiesPublished }}</span>
+                        </div>
+                    </div>
+
+                    {% block primary_action %}
+                    <button type="button" id="scanNowBtn" class="btn-scan-primary" {% if scanStatus and scanStatus.running %}disabled{% endif %}>
+                        {% if scanStatus and scanStatus.running %}Scanning Feeds&hellip;{% else %}&#8635; Scan Now{% endif %}
+                    </button>
+                    {% endblock %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Live Background Scan Progress Drawer (Dashboard Mode) -->
+        {% if not isStandalone %}
+        <section id="scanProgressPanel" class="scan-progress-panel" aria-live="polite" {% if not (scanStatus and scanStatus.running) %}hidden{% endif %}>
+            <div class="scan-progress-header">
+                <span class="scan-stage-badge">
+                    <span class="pulse-spinner"></span>
+                    <span id="scanStageLabel">{{ scanStatus.stage if scanStatus and scanStatus.stage else "Initialising" }}</span>
+                </span>
+                <span id="scanDetailLabel" class="scan-detail-text">
+                    {{ scanStatus.detail if scanStatus and scanStatus.detail else "Polling verified mining RSS feeds…" }}
+                </span>
+            </div>
+            <div class="scan-progress-track">
+                <div id="scanProgressFill" class="scan-progress-fill"></div>
+            </div>
+        </section>
+
+        <div id="scanErrorBanner" class="error-banner" role="alert" {% if not (scanStatus and scanStatus.error) %}hidden{% endif %}>
+            {% if scanStatus and scanStatus.error %}Scan error: {{ scanStatus.error }}{% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Up-To-Date Delta Check Banner (when latest scan found 0 new items after an earlier populated edition) -->
+        {% if deltaBanner %}
+        <section class="delta-check-banner" aria-label="Up-to-date scan status">
+            <div class="delta-check-copy">
+                <strong>Checked at {{ deltaBanner.checkedTime }} &mdash; 0 new items since Edition #{{ deltaBanner.populatedRunId }}</strong>
+                <span>
+                    ({{ deltaBanner.feedsChecked }} feeds polled in Scan #{{ deltaBanner.latestRunId }}; all items already seen &amp; deduplicated.)
+                </span>
+            </div>
+            <div class="delta-check-actions">
+                {% if viewModel.editionId != deltaBanner.populatedRunId %}
+                <a href="/?run_id={{ deltaBanner.populatedRunId }}" class="delta-edition-link">
+                    View Edition #{{ deltaBanner.populatedRunId }} ({{ deltaBanner.populatedStoryCount }} developments) &rarr;
+                </a>
+                {% else %}
+                <a href="/?run_id={{ deltaBanner.populatedRunId }}" class="delta-edition-link">
+                    Edition #{{ deltaBanner.populatedRunId }} Active ({{ deltaBanner.populatedStoryCount }} developments)
+                </a>
+                <a href="/?run_id={{ deltaBanner.latestRunId }}" class="delta-edition-link">
+                    Inspect Empty Check #{{ deltaBanner.latestRunId }}
+                </a>
+                {% endif %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ==============================================================
+             2. Collapsible Feed Health & Sources Drawer
+             ============================================================== -->
+        <section id="feedHealthDrawer" class="feed-health-drawer" hidden>
+            <div class="drawer-header">
+                <h2 class="drawer-title">Feed Health &amp; Configured RSS Sources</h2>
+                <span class="drawer-subtitle">
+                    {% if not isStandalone %}
+                        <span id="enabledSourcesCount">{{ viewModel.enabledSourceCount }}</span> of {{ viewModel.totalSourceCount }} feeds enabled &middot;
+                    {% endif %}
+                    Deduplicated via canonical URL, RSS GUID &amp; normalised title stem
+                </span>
+            </div>
+
+            {% if viewModel.sourceRows and viewModel.sourceRows | length > 0 %}
+            <div class="feed-table-wrap">
+                <table class="feed-health-table">
+                    <thead>
+                        <tr>
+                            <th>Publication</th>
+                            <th>Region &amp; Editorial Focus</th>
+                            <th>HTTP Status</th>
+                            <th>Items Fetched</th>
+                            <th>Latency</th>
+                            <th>Last Checked</th>
+                            {% if not isStandalone %}
+                            <th>Ingestion</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for src in viewModel.sourceRows %}
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.sourceName }} &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">{{ src.region }}{% if src.defaultFocus %} &middot; {{ src.defaultFocus }}{% endif %}</span>
+                            </td>
+                            <td>
+                                {% if not src.enabled %}
+                                    <span class="http-badge status-muted">PAUSED</span>
+                                {% elif src.status and src.status >= 200 and src.status < 400 and not src.error %}
+                                    <span class="http-badge status-ok">{{ src.status }} OK</span>
+                                {% elif src.error or (src.status and src.status >= 400) %}
+                                    <span class="http-badge status-err" title="{{ src.error | default('HTTP Error') }}">
+                                        {{ src.status if src.status else "ERR" }}
+                                    </span>
+                                {% else %}
+                                    <span class="http-badge status-muted">PENDING</span>
+                                {% endif %}
+                            </td>
+                            <td class="mono-cell">{{ src.itemsFetched if src.itemsFetched is not none else "—" }}</td>
+                            <td class="mono-cell">{% if src.latencyMs is not none %}{{ src.latencyMs }} ms{% else %}&mdash;{% endif %}</td>
+                            <td class="mono-cell">{{ src.formattedCheckedAt }}</td>
+                            {% if not isStandalone %}
+                            <td>
+                                <button
+                                    type="button"
+                                    class="source-toggle-btn"
+                                    data-source-id="{{ src.sourceId }}"
+                                    data-enabled="{{ 'true' if src.enabled else 'false' }}"
+                                >
+                                    {{ "Enabled" if src.enabled else "Paused" }}
+                                </button>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="drawer-subtitle">No feed health telemetry recorded yet. Run a scan to poll all configured mining feeds.</p>
+            {% endif %}
+        </section>
+
+        <!-- ==============================================================
+             3. Executive Briefing Grid (Lead Takeaway + 4 Sector Pulse Cards)
+             ============================================================== -->
+        <section class="executive-section" aria-label="Executive Briefing">
+            <div class="section-overline">
+                <span>Executive Sector Synthesis</span>
+                <span>Click any sector card to filter developments</span>
+            </div>
+
+            <div class="lead-takeaway-banner">
+                <span class="lead-takeaway-label">Lead Analytical Takeaway</span>
+                <p class="lead-takeaway-text">{{ viewModel.executiveSummary.leadTakeaway }}</p>
+            </div>
+
+            <div class="sector-pulse-grid">
+                {% for pillar in viewModel.pillars %}
+                <div
+                    class="sector-pulse-card"
+                    data-pillar-accent="{{ pillar.key }}"
+                    data-pillar-target="{{ pillar.key }}"
+                    role="button"
+                    tabindex="0"
+                    title="Filter stories to {{ pillar.label }}"
+                >
+                    <div>
+                        <div class="pulse-card-header">
+                            <span class="pulse-pillar-name">
+                                <span class="pillar-dot"></span>
+                                {{ pillar.pulseLabel }}
+                            </span>
+                            <span class="pulse-story-count">{{ viewModel.pillarCounts[pillar.key] }}</span>
+                        </div>
+                        <p class="pulse-card-body">{{ viewModel.executiveSummary[pillar.key] }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             4. Interactive Filter Toolbar
+             ============================================================== -->
+        <section class="filter-toolbar" aria-label="Briefing Filters">
+            <div class="filter-row-primary">
+                <div class="pillar-tabs" role="tablist" aria-label="Commodity Pillars">
+                    <button type="button" class="pillar-tab is-active" role="tab" aria-selected="true" data-pillar="all">
+                        All Developments
+                        <span class="tab-count">{{ viewModel.pillarCounts.all }}</span>
+                    </button>
+                    {% for pillar in viewModel.pillars %}
+                    <button
+                        type="button"
+                        class="pillar-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-pillar="{{ pillar.key }}"
+                        data-pillar-accent="{{ pillar.key }}"
+                    >
+                        {{ pillar.label }}
+                        <span class="tab-count">{{ viewModel.pillarCounts[pillar.key] }}</span>
+                    </button>
+                    {% endfor %}
+                </div>
+
+                <div class="filter-controls-right">
+                    <button type="button" id="highImpactToggle" class="high-impact-toggle" aria-pressed="false">
+                        &#9889; High Impact Only ({{ viewModel.highImpactCount }})
+                    </button>
+
+                    <div class="search-input-wrap">
+                        <label for="storySearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search developments</label>
+                        <input
+                            type="search"
+                            id="storySearchInput"
+                            class="search-input"
+                            placeholder="Search mines, tickers, commodities…"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="searchClearBtn" class="search-clear-btn" title="Clear search" hidden>&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-row-secondary">
+                <div class="commodity-chip-rail" aria-label="Top Commodity Tags">
+                    <span class="chip-rail-label">Commodities &amp; Themes:</span>
+                    {% if viewModel.topCommodities and viewModel.topCommodities | length > 0 %}
+                        {% for tag in viewModel.topCommodities %}
+                        <button
+                            type="button"
+                            class="commodity-filter-chip"
+                            data-commodity="{{ tag.name }}"
+                            aria-pressed="false"
+                        >
+                            {{ tag.name }}
+                            <span class="chip-freq">{{ tag.count }}</span>
+                        </button>
+                        {% endfor %}
+                    {% else %}
+                        <span class="drawer-subtitle">Tags populate automatically when stories are summarised.</span>
+                    {% endif %}
+                </div>
+
+                <div class="filter-meta-status">
+                    <span id="visibleStoryCount">
+                        Showing {{ viewModel.stories | length }} of {{ viewModel.stories | length }} developments
+                    </span>
+                    <button type="button" id="resetFiltersBtn" class="reset-filters-btn" data-action="reset-filters" hidden>
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             5. Categorised & Consolidated Story Cards
+             ============================================================== -->
+        <main aria-label="Intelligence Developments">
+            {% if viewModel.stories and viewModel.stories | length > 0 %}
+            <div id="storiesGrid" class="stories-grid">
+                {% for story in viewModel.stories %}
+                <article
+                    class="story-card"
+                    data-pillar="{{ story.pillar }}"
+                    data-pillar-accent="{{ story.pillar }}"
+                    data-impact="{{ story.impactLevel }}"
+                    data-commodities="{{ story.commoditiesPipe }}"
+                    data-search-text="{{ story.searchBlob }}"
+                >
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">{{ story.pillarLabel }}</span>
+                                <span class="impact-badge {{ story.impactCssClass }}">{{ story.impactBadgeLabel }}</span>
+                            </div>
+                            <time class="story-timestamp" datetime="{{ story.publishedAt }}">{{ story.formattedPublishedAt }}</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="{{ story.primaryUrl }}" target="_blank" rel="noopener noreferrer">
+                                {{ story.headline }}
+                            </a>
+                        </h3>
+
+                        {% if (story.commodities and story.commodities | length > 0) or (story.entities and story.entities | length > 0) %}
+                        <div class="story-tags-row">
+                            {% for commodity in story.commodities %}
+                            <button type="button" class="story-commodity-chip" data-commodity="{{ commodity }}" title="Filter by {{ commodity }}">
+                                {{ commodity }}
+                            </button>
+                            {% endfor %}
+                            {% for entity in story.entities %}
+                            <span class="story-entity-tag">{{ entity }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <p class="story-summary">{{ story.summary }}</p>
+
+                        {% if story.whyItMatters %}
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">{{ story.whyItMatters }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            {% if story.sources and story.sources | length > 1 %}
+                            <span class="consolidated-pill" title="Cross-publication duplicate coverage merged into a single briefing card">
+                                Consolidated &middot; {{ story.sources | length }} Sources
+                            </span>
+                            {% else %}
+                            <span class="source-label">Source:</span>
+                            {% endif %}
+
+                            {% for src in story.sources %}
+                            <a
+                                href="{{ src.url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="{{ src.title }}{% if src.formattedPublishedAt %} ({{ src.formattedPublishedAt }}){% endif %}"
+                            >
+                                <span>{{ src.sourceName }}</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </footer>
+                </article>
+                {% endfor %}
+            </div>
+
+            <!-- Shown dynamically when active client-side filters match 0 cards -->
+            <div id="noMatchingStories" class="empty-state-card" hidden>
+                <h3 class="empty-state-title">No developments match your active filter criteria</h3>
+                <p class="empty-state-copy">
+                    Try clearing the search term, switching back to All Developments, or disabling the High Impact Only filter.
+                </p>
+                <button type="button" class="utility-btn" data-action="reset-filters">Reset All Filters</button>
+            </div>
+
+            {% elif viewModel.hasScanRun %}
+            <div class="empty-state-card">
+                <h3 class="empty-state-title">Zero New Mining Developments in Scan #{{ viewModel.editionId }}</h3>
+                <p class="empty-state-copy">
+                    All articles fetched across {{ telemetryRun.feedsChecked | default(0) }} mining RSS feeds had already been seen and processed in earlier editions, or fell outside mining coverage.
+                </p>
+                {% if deltaBanner and deltaBanner.populatedRunId %}
+                <a href="/?run_id={{ deltaBanner.populatedRunId }}" class="btn-scan-primary">
+                    View Latest Populated Briefing (Edition #{{ deltaBanner.populatedRunId }}) &rarr;
+                </a>
+                {% endif %}
+            </div>
+
+            {% else %}
+            <div class="empty-state-card">
+                <h3 class="empty-state-title">No Intelligence Scans Recorded Yet</h3>
+                <p class="empty-state-copy">
+                    Click <strong>Scan Now</strong> in the masthead (or run <code>python app.py --scan-only</code>) to poll all 13 verified global &amp; Australian mining feeds, deduplicate syndicated coverage, and synthesise your initial 48-hour commodity briefing.
+                </p>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer class="editorial-footer">
+            <span>Mining &amp; Critical Minerals Intelligence Pulse &middot; Automated RSS Ingestion &amp; Gemini Summariser</span>
+            <span>Strict URL, GUID &amp; Title-Stem Deduplication &middot; Australian English Edition</span>
+        </footer>
+    </div>
+
+    {% block footer_scripts %}
+    <script>
+        window.__INITIAL_SCAN_RUNNING__ = {{ "true" if scanStatus and scanStatus.running else "false" }};
+    </script>
+    <script src="/static/app.js"></script>
+    {% endblock %}
+</body>
+</html>
