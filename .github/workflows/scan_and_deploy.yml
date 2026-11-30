@@ -19,23 +19,24 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: "mining-scanner-pages"
   cancel-in-progress: false
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
   scan-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
 
     steps:
       - name: Checkout main application source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -66,7 +67,7 @@ jobs:
           TZ: Australia/Sydney
         run: |
           WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/workflows/scan_and_deploy.yml"
-          EXTRA_ARGS=()
+          EXTRA_ARGS=(--graceful-ci)
           if [ "${{ inputs.render_only }}" = "true" ]; then
             EXTRA_ARGS+=(--render-only)
           elif [ -n "${{ inputs.lookback_hours }}" ]; then
@@ -94,24 +95,41 @@ jobs:
           git add scanner.db
           if ! git diff --cached --quiet; then
             git commit -m "Update seen-items ledger and scan history ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push origin scanner-state
+            for attempt in 1 2 3; do
+              git push origin scanner-state && break
+              echo "git push scanner-state attempt $attempt failed; retrying in $((attempt * 3))s..."
+              sleep $((attempt * 3))
+              git pull --rebase origin scanner-state || true
+            done
           else
             echo "scanner.db unchanged."
           fi
           popd
           git worktree remove --force _state
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload static briefing artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
-      - name: Allow GitHub artifact index to settle
-        run: sleep 6
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish static site directly to gh-pages branch
+        run: |
+          test -f dist/index.html
+          touch dist/.nojekyll
+          pushd dist
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Mining Intelligence Pulse ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          REMOTE_URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push --force "$REMOTE_URL" gh-pages:gh-pages; then
+              pushed=1
+              break
+            fi
+            echo "git push gh-pages attempt $attempt failed; retrying in $((attempt * 4))s..."
+            sleep $((attempt * 4))
+          done
+          popd
+          if [ "$pushed" -ne 1 ]; then
+            echo "Failed to push gh-pages after 3 attempts."
+            exit 1
+          fi
+          echo "Published static site directly to gh-pages -> https://${{ github.repository_owner }}.github.io/mining-intelligence-scanner/"

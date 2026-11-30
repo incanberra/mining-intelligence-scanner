@@ -245,6 +245,15 @@ def buildCliParser() -> argparse.ArgumentParser:
         default=None,
         help="Optional GitHub Actions workflow URL for the masthead status badge.",
     )
+    parser.add_argument(
+        "--graceful-ci",
+        action="store_true",
+        help=(
+            "If an upstream feed/LLM outage occurs during a scheduled CI run, "
+            "preserve unseen items for the next run and still compile the static site "
+            "from the last healthy edition instead of failing the workflow."
+        ),
+    )
     return parser
 
 
@@ -257,10 +266,29 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{ts}] [{stage}] {detail}", flush=True)
 
     if not args.render_only:
-        runScanPipeline(
-            lookbackHours=args.hours,
-            progressCallback=logProgress,
-        )
+        backupDbPath: Path | None = None
+        if args.graceful_ci and DB_PATH.exists():
+            backupDbPath = DB_PATH.with_suffix(".db.ci_bak")
+            shutil.copyfile(DB_PATH, backupDbPath)
+        try:
+            runScanPipeline(
+                lookbackHours=args.hours,
+                progressCallback=logProgress,
+            )
+        except Exception as exc:
+            if not args.graceful_ci:
+                raise
+            print(
+                f"[WARNING] Transient scan error encountered ({exc}); "
+                "restoring pre-run seen-items ledger so unseen items retry on the next run "
+                "and compiling site from latest healthy edition.",
+                flush=True,
+            )
+            if backupDbPath and backupDbPath.exists():
+                shutil.copyfile(backupDbPath, DB_PATH)
+        finally:
+            if backupDbPath and backupDbPath.exists():
+                backupDbPath.unlink(missing_ok=True)
 
     indexPath = buildStaticSite(
         outputDir=args.output_dir,

@@ -133,7 +133,7 @@ Follow these analytical rules strictly:
        * "Watch": Early-stage exploration results, minor corporate/board updates, routine permitting milestones, or general market commentary.
    - commodities: 1 to 4 clean Title Case tags (e.g. ["Gold"], ["Nickel", "Indonesia"], ["Rare Earths", "Critical Minerals"], ["Copper", "M&A"]).
    - entities: Up to 5 key companies, projects/mines, or government agencies mentioned.
-   - PRIORITY WATCHLIST ALERT ENTITIES: If an input article mentions any of **Lynas (Lynas Rare Earths), Arafura (Arafura Rare Earths), Nolans Bore (or Nolans project), Northern Minerals, Iluka Resources (Iluka), Browns Range, Energy Minerals, or Mountain Pass**, ALWAYS retain the mining story, explicitly name that watched company/project in `entities`, and mention its role in `summary` so downstream News Alerts trigger reliably.
+   - PRIORITY WATCHLIST ALERT ENTITIES: If an input article mentions any of **Lynas (Lynas Rare Earths), Arafura (Arafura Rare Earths), Nolans Bore (or Nolans project), Northern Minerals, Iluka Resources (Iluka), Browns Range, Energy Minerals, Energy Fuels, MP Materials, or Mountain Pass**, ALWAYS retain the mining story, explicitly name that watched company/project in `entities`, and mention its role in `summary` so downstream News Alerts trigger reliably.
 
 6. MUTUAL EXCLUSIVITY:
    - Every input articleIndex in the batch must be accounted for in AT MOST ONE bucket: either cited in a story's articleIndices, listed in irrelevantIndices, or listed in duplicateOfRecentIndices."""

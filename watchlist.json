@@ -62,6 +62,23 @@
         ]
     },
     {
+        "id": "energy-fuels",
+        "label": "Energy Fuels",
+        "type": "Company",
+        "aliases": [
+            "Energy Fuels",
+            "Energy Fuels Inc"
+        ]
+    },
+    {
+        "id": "mp-materials",
+        "label": "MP Materials",
+        "type": "Company",
+        "aliases": [
+            "MP Materials"
+        ]
+    },
+    {
         "id": "mountain-pass",
         "label": "Mountain Pass",
         "type": "Project",

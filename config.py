@@ -134,6 +134,8 @@ DEFAULT_WATCHLIST: list[dict] = [
     {"id": "iluka-resources", "label": "Iluka Resources", "type": "Company", "aliases": ["Iluka Resources", "Iluka"]},
     {"id": "browns-range", "label": "Browns Range", "type": "Project", "aliases": ["Browns Range"]},
     {"id": "energy-minerals", "label": "Energy Minerals", "type": "Company", "aliases": ["Energy Minerals"]},
+    {"id": "energy-fuels", "label": "Energy Fuels", "type": "Company", "aliases": ["Energy Fuels", "Energy Fuels Inc"]},
+    {"id": "mp-materials", "label": "MP Materials", "type": "Company", "aliases": ["MP Materials"]},
     {"id": "mountain-pass", "label": "Mountain Pass", "type": "Project", "aliases": ["Mountain Pass"]},
 ]
 
