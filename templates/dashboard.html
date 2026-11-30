@@ -233,6 +233,64 @@
         </section>
 
         <!-- ==============================================================
+             2B. Priority Company & Project Watchlist News Alerts
+             ============================================================== -->
+        {% if viewModel.watchlist and viewModel.watchlist | length > 0 %}
+        <section class="watchlist-alerts-section {% if viewModel.alertCount > 0 %}has-active-alerts{% else %}is-quiet{% endif %}" aria-label="Priority Watchlist News Alerts">
+            {% if viewModel.alertCount > 0 %}
+            <div class="watchlist-alerts-header">
+                <div class="watchlist-alerts-title-wrap">
+                    <span class="watchlist-bell-pill">&#128276; News {{ "Alert" if viewModel.alertCount == 1 else "Alerts" }} ({{ viewModel.alertCount }})</span>
+                    <h2 class="watchlist-alerts-heading">Priority Watchlist Mentions Detected</h2>
+                </div>
+                <button type="button" id="filterToAlertsBtn" class="watchlist-filter-jump-btn">
+                    Filter Feed to Alerts
+                </button>
+            </div>
+
+            <div class="watchlist-alert-items">
+                {% for alertStory in viewModel.alertStories %}
+                <div class="watchlist-alert-row">
+                    <div class="watchlist-alert-row-main">
+                        <div class="watchlist-matched-tags">
+                            {% for matchLabel in alertStory.alertMatches %}
+                            <span class="watchlist-hit-badge">{{ matchLabel }}</span>
+                            {% endfor %}
+                            <span class="watchlist-row-pillar">{{ alertStory.pillarLabel }}</span>
+                        </div>
+                        <a href="{{ alertStory.primaryUrl }}" target="_blank" rel="noopener noreferrer" class="watchlist-alert-headline">
+                            {{ alertStory.headline }}
+                        </a>
+                    </div>
+                    <div class="watchlist-alert-row-meta">
+                        <span class="story-timestamp">{{ alertStory.formattedPublishedAt }}</span>
+                        <a href="#{{ alertStory.domId }}" class="watchlist-jump-link" data-jump-card="{{ alertStory.domId }}">Read summary &darr;</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="watchlist-monitored-bar">
+                <span class="watchlist-monitored-label">
+                    {% if viewModel.alertCount == 0 %}
+                    &#128276; 0 Watchlist Alerts in this edition &middot; Monitoring:
+                    {% else %}
+                    Monitored Watchlist:
+                    {% endif %}
+                </span>
+                <div class="watchlist-monitored-chips">
+                    {% for item in viewModel.watchlist %}
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="{{ item.label }}" title="Search stories mentioning {{ item.label }} ({{ item.type }})">
+                        {{ item.label }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ==============================================================
              3. Executive Briefing Grid (Lead Takeaway + 4 Sector Pulse Cards)
              ============================================================== -->
         <section class="executive-section" aria-label="Executive Briefing">
@@ -297,6 +355,10 @@
                 </div>
 
                 <div class="filter-controls-right">
+                    <button type="button" id="alertsOnlyToggle" class="alerts-only-toggle {% if viewModel.alertCount > 0 %}has-alerts{% endif %}" aria-pressed="false">
+                        &#128276; News Alerts ({{ viewModel.alertCount }})
+                    </button>
+
                     <button type="button" id="highImpactToggle" class="high-impact-toggle" aria-pressed="false">
                         &#9889; High Impact Only ({{ viewModel.highImpactCount }})
                     </button>
@@ -354,13 +416,21 @@
             <div id="storiesGrid" class="stories-grid">
                 {% for story in viewModel.stories %}
                 <article
-                    class="story-card"
+                    id="{{ story.domId }}"
+                    class="story-card {% if story.isAlert %}is-watchlist-alert{% endif %}"
                     data-pillar="{{ story.pillar }}"
                     data-pillar-accent="{{ story.pillar }}"
                     data-impact="{{ story.impactLevel }}"
+                    data-alert="{{ 'true' if story.isAlert else 'false' }}"
                     data-commodities="{{ story.commoditiesPipe }}"
                     data-search-text="{{ story.searchBlob }}"
                 >
+                    {% if story.isAlert %}
+                    <div class="story-alert-ribbon">
+                        <span class="story-alert-ribbon-icon">&#128276; NEWS ALERT</span>
+                        <span class="story-alert-ribbon-targets">{{ story.alertMatches | join(" · ") }}</span>
+                    </div>
+                    {% endif %}
                     <div class="story-card-top">
                         <div class="story-meta-bar">
                             <div class="story-badges-left">

@@ -443,6 +443,22 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
             "gold",
         )
 
+        # Verify Watchlist News Alert matching across all 8 priority companies and projects.
+        from config import matchWatchlistAlerts
+
+        self.assertEqual(
+            matchWatchlistAlerts(["Lynas Rare Earths and Arafura advance Nolans Bore discussions"]),
+            ["Lynas", "Arafura", "Nolans Bore"],
+        )
+        self.assertEqual(
+            matchWatchlistAlerts(["Northern Minerals expands Browns Range dysprosium drilling"]),
+            ["Northern Minerals", "Browns Range"],
+        )
+        self.assertEqual(
+            matchWatchlistAlerts(["Iluka refinery update alongside Mountain Pass and Energy Minerals"]),
+            ["Iluka Resources", "Energy Minerals", "Mountain Pass"],
+        )
+
     def testRenderStandaloneReportGeneratesSelfContainedHtml(self) -> None:
         from renderer import renderStandaloneReport
 
@@ -478,6 +494,8 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
             self.assertIn("Gold", unescapedHtml)
             self.assertIn("Industrial Minerals", unescapedHtml)
             self.assertIn("Broad Mining", unescapedHtml)
+            self.assertIn("Priority Watchlist Mentions Detected", unescapedHtml)
+            self.assertIn("NEWS ALERT", unescapedHtml)
             self.assertIn("Lynas Commissions Expanded Kalgoorlie", unescapedHtml)
             self.assertIn("Northern Star Lifts KCGM Mill Expansion", unescapedHtml)
             self.assertIn("Indonesian RKAB Quota Tightening", unescapedHtml)

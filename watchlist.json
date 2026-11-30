@@ -1,0 +1,72 @@
+[
+    {
+        "id": "lynas",
+        "label": "Lynas",
+        "type": "Company",
+        "aliases": [
+            "Lynas",
+            "Lynas Rare Earths"
+        ]
+    },
+    {
+        "id": "arafura",
+        "label": "Arafura",
+        "type": "Company",
+        "aliases": [
+            "Arafura",
+            "Arafura Rare Earths"
+        ]
+    },
+    {
+        "id": "nolans-bore",
+        "label": "Nolans Bore",
+        "type": "Project",
+        "aliases": [
+            "Nolans Bore",
+            "Nolans Project",
+            "Nolans Rare Earths",
+            "Nolans Rare Earth"
+        ]
+    },
+    {
+        "id": "northern-minerals",
+        "label": "Northern Minerals",
+        "type": "Company",
+        "aliases": [
+            "Northern Minerals"
+        ]
+    },
+    {
+        "id": "iluka-resources",
+        "label": "Iluka Resources",
+        "type": "Company",
+        "aliases": [
+            "Iluka Resources",
+            "Iluka"
+        ]
+    },
+    {
+        "id": "browns-range",
+        "label": "Browns Range",
+        "type": "Project",
+        "aliases": [
+            "Browns Range"
+        ]
+    },
+    {
+        "id": "energy-minerals",
+        "label": "Energy Minerals",
+        "type": "Company",
+        "aliases": [
+            "Energy Minerals"
+        ]
+    },
+    {
+        "id": "mountain-pass",
+        "label": "Mountain Pass",
+        "type": "Project",
+        "aliases": [
+            "Mountain Pass"
+        ]
+    }
+]

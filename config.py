@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 
 # Resolve paths relative to this module so CLI scripts and Flask routes behave
 # identically regardless of the shell's current working directory.
@@ -17,6 +18,7 @@ DATA_DIR: Path = BASE_DIR / "data"
 DB_PATH: Path = DATA_DIR / "scanner.db"
 REPORTS_DIR: Path = BASE_DIR / "reports"
 SOURCES_PATH: Path = BASE_DIR / "sources.json"
+WATCHLIST_PATH: Path = BASE_DIR / "watchlist.json"
 
 # On the very first scan run (when no completed runs exist in SQLite yet), limit
 # Gemini processing to items published within the past 48 hours while seeding
@@ -117,3 +119,72 @@ def saveSources(sources: list[dict], sourcesPath: Path = SOURCES_PATH) -> None:
         json.dump(sources, handle, indent=4, ensure_ascii=False)
         handle.write("\n")
     tempPath.replace(resolvedPath)
+
+
+DEFAULT_WATCHLIST: list[dict] = [
+    {"id": "lynas", "label": "Lynas", "type": "Company", "aliases": ["Lynas", "Lynas Rare Earths"]},
+    {"id": "arafura", "label": "Arafura", "type": "Company", "aliases": ["Arafura", "Arafura Rare Earths"]},
+    {
+        "id": "nolans-bore",
+        "label": "Nolans Bore",
+        "type": "Project",
+        "aliases": ["Nolans Bore", "Nolans Project", "Nolans Rare Earths", "Nolans Rare Earth"],
+    },
+    {"id": "northern-minerals", "label": "Northern Minerals", "type": "Company", "aliases": ["Northern Minerals"]},
+    {"id": "iluka-resources", "label": "Iluka Resources", "type": "Company", "aliases": ["Iluka Resources", "Iluka"]},
+    {"id": "browns-range", "label": "Browns Range", "type": "Project", "aliases": ["Browns Range"]},
+    {"id": "energy-minerals", "label": "Energy Minerals", "type": "Company", "aliases": ["Energy Minerals"]},
+    {"id": "mountain-pass", "label": "Mountain Pass", "type": "Project", "aliases": ["Mountain Pass"]},
+]
+
+
+def loadWatchlist(watchlistPath: Path = WATCHLIST_PATH) -> list[dict]:
+    """Load the priority company and project alert watchlist from JSON on disk.
+
+    Falls back to `DEFAULT_WATCHLIST` if `watchlist.json` is missing (for example
+    inside isolated unit-test temporary directories).
+    """
+    resolvedPath = Path(watchlistPath)
+    if not resolvedPath.exists():
+        return list(DEFAULT_WATCHLIST)
+    with resolvedPath.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    if not isinstance(data, list):
+        return list(DEFAULT_WATCHLIST)
+    return data
+
+
+def matchWatchlistAlerts(
+    textParts: list[str],
+    watchlist: list[dict] | None = None,
+) -> list[str]:
+    """Return canonical watchlist labels matched across story/article text fragments.
+
+    Uses case-insensitive word-boundary regexes (allowing trailing possessives like
+    `Lynas's`) so watched companies and projects match accurately without partial-word
+    false positives.
+    """
+    activeWatchlist = watchlist if watchlist is not None else loadWatchlist()
+    combinedText = " \n ".join(str(part) for part in textParts if part)
+    if not combinedText.strip():
+        return []
+
+    matchedLabels: list[str] = []
+    for entry in activeWatchlist:
+        if not isinstance(entry, dict):
+            continue
+        label = str(entry.get("label") or "").strip()
+        if not label:
+            continue
+        rawAliases = entry.get("aliases") or [label]
+        aliases = [str(a).strip() for a in rawAliases if str(a).strip()]
+        if label not in aliases:
+            aliases.insert(0, label)
+
+        for alias in aliases:
+            pattern = rf"(?<!\w){re.escape(alias)}(?:'s|\u2019s)?(?!\w)"
+            if re.search(pattern, combinedText, flags=re.IGNORECASE):
+                matchedLabels.append(label)
+                break
+
+    return matchedLabels

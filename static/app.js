@@ -20,6 +20,7 @@
      */
     const filterState = {
         pillar: "all",
+        alertsOnly: false,
         highImpactOnly: false,
         commodity: null,
         query: ""
@@ -103,6 +104,12 @@
      * @returns {boolean} True when the card passes non-pillar filters.
      */
     function matchesSecondaryFilters(card) {
+        if (filterState.alertsOnly) {
+            if (card.getAttribute("data-alert") !== "true") {
+                return false;
+            }
+        }
+
         if (filterState.highImpactOnly) {
             const impact = card.getAttribute("data-impact") || "";
             if (impact !== "High") {
@@ -193,7 +200,18 @@
             pulseCard.classList.toggle("is-active-filter", pulsePillar === filterState.pillar);
         });
 
-        /* Synchronise High Impact button state */
+        /* Synchronise News Alerts & High Impact button states */
+        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
+        if (alertsOnlyBtn) {
+            alertsOnlyBtn.setAttribute("aria-pressed", filterState.alertsOnly ? "true" : "false");
+        }
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.textContent = filterState.alertsOnly
+                ? "Showing Alerts Only (Show All)"
+                : "Filter Feed to Alerts";
+        }
+
         const highImpactBtn = document.getElementById("highImpactToggle");
         if (highImpactBtn) {
             highImpactBtn.setAttribute("aria-pressed", filterState.highImpactOnly ? "true" : "false");
@@ -218,6 +236,7 @@
 
         const hasActiveFilter =
             filterState.pillar !== "all" ||
+            filterState.alertsOnly ||
             filterState.highImpactOnly ||
             filterState.commodity !== null ||
             filterState.query.length > 0;
@@ -245,6 +264,7 @@
      */
     function resetAllFilters() {
         filterState.pillar = "all";
+        filterState.alertsOnly = false;
         filterState.highImpactOnly = false;
         filterState.commodity = null;
         filterState.query = "";
@@ -279,6 +299,57 @@
                 }
                 filterState.pillar = filterState.pillar === targetPillar ? "all" : targetPillar;
                 applyStoryFilters();
+            });
+        });
+
+        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
+        if (alertsOnlyBtn) {
+            alertsOnlyBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        /* Clicking a monitored watchlist target chip searches for that company/project */
+        document.querySelectorAll(".watchlist-target-chip").forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                const targetQuery = (chip.getAttribute("data-watchlist-query") || "").trim();
+                if (!targetQuery) {
+                    return;
+                }
+                const searchBox = document.getElementById("storySearchInput");
+                if (filterState.query === targetQuery.toLowerCase()) {
+                    filterState.query = "";
+                    if (searchBox) {
+                        searchBox.value = "";
+                    }
+                } else {
+                    filterState.pillar = "all";
+                    filterState.query = targetQuery.toLowerCase();
+                    if (searchBox) {
+                        searchBox.value = targetQuery;
+                    }
+                }
+                applyStoryFilters();
+            });
+        });
+
+        /* Ensure 'Read summary ↓' jump links reveal the target card even if another filter hid it */
+        document.querySelectorAll("[data-jump-card]").forEach(function (jumpLink) {
+            jumpLink.addEventListener("click", function () {
+                const cardId = jumpLink.getAttribute("data-jump-card");
+                const targetCard = cardId ? document.getElementById(cardId) : null;
+                if (targetCard && targetCard.hidden) {
+                    resetAllFilters();
+                }
             });
         });
 

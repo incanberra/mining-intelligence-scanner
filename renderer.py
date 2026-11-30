@@ -26,7 +26,14 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 # Safe import of shared config constants with identical fallbacks so `renderer.py`
 # remains testable in isolation even before upstream config files are initialised.
 try:
-    from config import BASE_DIR, PILLAR_META, REPORTS_DIR, loadSources
+    from config import (
+        BASE_DIR,
+        PILLAR_META,
+        REPORTS_DIR,
+        loadSources,
+        loadWatchlist,
+        matchWatchlistAlerts,
+    )
 except ImportError:
     BASE_DIR = Path(__file__).resolve().parent
     REPORTS_DIR = BASE_DIR / "reports"
@@ -55,6 +62,14 @@ except ImportError:
 
     def loadSources(*_args: Any, **_kwargs: Any) -> list[dict[str, Any]]:
         """Fallback source loader returning an empty list when config is absent."""
+        return []
+
+    def loadWatchlist(*_args: Any, **_kwargs: Any) -> list[dict[str, Any]]:
+        """Fallback watchlist loader returning an empty list when config is absent."""
+        return []
+
+    def matchWatchlistAlerts(*_args: Any, **_kwargs: Any) -> list[str]:
+        """Fallback watchlist matcher returning an empty list when config is absent."""
         return []
 
 
@@ -288,6 +303,7 @@ def buildBriefingViewModel(
     """
     pillars = buildPillarDefinitions(pillarMeta)
     pillarLabels = {p["key"]: p["label"] for p in pillars}
+    activeWatchlist = loadWatchlist()
 
     pillarCounts: dict[str, int] = {key: 0 for key in PILLAR_ORDER}
     commodityCounter: Counter[str] = Counter()
@@ -355,6 +371,19 @@ def buildBriefingViewModel(
         whyItMatters = str(rawStory.get("whyItMatters") or "")
         publishedAt = str(rawStory.get("publishedAt") or "")
 
+        alertMatches = matchWatchlistAlerts(
+            [
+                headline,
+                summary,
+                whyItMatters,
+                *entities,
+                *(s["title"] for s in normalisedSources),
+            ],
+            watchlist=activeWatchlist,
+        )
+        isAlert = bool(alertMatches)
+        domId = f"story-{rawStory.get('id') or (len(normalisedStories) + 1)}"
+
         # Precompute a single lowercased search string so client-side instant
         # filtering runs in O(N) substring checks without DOM text thrashing.
         searchParts = [
@@ -364,12 +393,15 @@ def buildBriefingViewModel(
             pillarLabels[pillarKey],
             " ".join(commodities),
             " ".join(entities),
+            " ".join(alertMatches),
+            "news alert watchlist" if isAlert else "",
             " ".join(s["sourceName"] + " " + s["title"] for s in normalisedSources),
         ]
 
         normalisedStories.append(
             {
                 "id": rawStory.get("id"),
+                "domId": domId,
                 "pillar": pillarKey,
                 "pillarLabel": pillarLabels[pillarKey],
                 "headline": headline,
@@ -381,6 +413,9 @@ def buildBriefingViewModel(
                 "commodities": commodities,
                 "commoditiesPipe": "|".join(commodities),
                 "entities": entities,
+                "isAlert": isAlert,
+                "alertMatches": alertMatches,
+                "alertMatchesPipe": "|".join(alertMatches),
                 "sources": normalisedSources,
                 "primaryUrl": primaryUrl,
                 "publishedAt": publishedAt,
@@ -388,6 +423,11 @@ def buildBriefingViewModel(
                 "searchBlob": " ".join(searchParts).lower(),
             }
         )
+
+    # Float Watchlist News Alerts to the top of the feed while preserving
+    # materiality and recency ordering (Python's Timsort is guaranteed stable).
+    normalisedStories.sort(key=lambda item: 0 if item["isAlert"] else 1)
+    alertStories = [item for item in normalisedStories if item["isAlert"]]
 
     pillarCounts["all"] = len(normalisedStories)
 
@@ -467,6 +507,9 @@ def buildBriefingViewModel(
         "pillars": pillars,
         "pillarCounts": pillarCounts,
         "highImpactCount": highImpactCount,
+        "watchlist": activeWatchlist,
+        "alertStories": alertStories,
+        "alertCount": len(alertStories),
         "topCommodities": topCommodities,
         "executiveSummary": executiveSummary,
         "stories": normalisedStories,

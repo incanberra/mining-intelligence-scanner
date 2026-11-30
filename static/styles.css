@@ -1442,3 +1442,311 @@ select {
         box-shadow: none;
     }
 }
+
+/* ==========================================================================
+   6. Priority Company & Project Watchlist News Alerts
+   ========================================================================== */
+.watchlist-alerts-section {
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.watchlist-alerts-section.has-active-alerts {
+    border: 1.5px solid #d97706;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 58%);
+}
+
+[data-theme="dark"] .watchlist-alerts-section.has-active-alerts {
+    border-color: rgba(251, 191, 36, 0.55);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, var(--bg-card) 65%);
+}
+
+.watchlist-alerts-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.15rem 0.7rem;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+}
+
+.watchlist-alerts-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.watchlist-bell-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: #b45309;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .watchlist-bell-pill {
+    background-color: #f59e0b;
+    color: #0e1116;
+}
+
+.watchlist-alerts-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.watchlist-filter-jump-btn {
+    padding: 0.34rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    background-color: var(--bg-card);
+    color: #b45309;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+[data-theme="dark"] .watchlist-filter-jump-btn {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.45);
+}
+
+.watchlist-filter-jump-btn:hover {
+    background-color: #b45309;
+    color: #ffffff;
+}
+
+.watchlist-alert-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.watchlist-alert-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding: 0.72rem 1.15rem;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.watchlist-alert-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.watchlist-matched-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.watchlist-hit-badge {
+    padding: 0.16rem 0.52rem;
+    border-radius: var(--radius-sm);
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .watchlist-hit-badge {
+    background-color: rgba(245, 158, 11, 0.2);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+}
+
+.watchlist-row-pillar {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+}
+
+.watchlist-alert-headline {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-decoration: none;
+}
+
+.watchlist-alert-headline:hover {
+    color: #b45309;
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .watchlist-alert-headline:hover {
+    color: #fbbf24;
+}
+
+.watchlist-alert-row-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.watchlist-jump-link {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #b45309;
+    text-decoration: none;
+}
+
+[data-theme="dark"] .watchlist-jump-link {
+    color: #fbbf24;
+}
+
+.watchlist-jump-link:hover {
+    text-decoration: underline;
+}
+
+.watchlist-monitored-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    padding: 0.58rem 1.15rem;
+    background-color: var(--bg-subtle);
+}
+
+.watchlist-monitored-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.watchlist-monitored-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.watchlist-target-chip {
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    color: var(--ink-secondary);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.watchlist-target-chip:hover {
+    border-color: #d97706;
+    color: #b45309;
+}
+
+[data-theme="dark"] .watchlist-target-chip:hover {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+/* Toolbar News Alerts Toggle Button */
+.alerts-only-toggle {
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.alerts-only-toggle.has-alerts {
+    border-color: rgba(217, 119, 6, 0.55);
+    color: #b45309;
+}
+
+[data-theme="dark"] .alerts-only-toggle.has-alerts {
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fbbf24;
+}
+
+.alerts-only-toggle:hover {
+    border-color: #b45309;
+    color: #b45309;
+}
+
+.alerts-only-toggle[aria-pressed="true"] {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+}
+
+[data-theme="dark"] .alerts-only-toggle[aria-pressed="true"] {
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    border-color: #fbbf24;
+}
+
+/* Story Card Watchlist Alert Highlighting */
+.story-card.is-watchlist-alert {
+    border: 1.5px solid #d97706;
+    box-shadow: 0 2px 12px rgba(217, 119, 6, 0.12);
+}
+
+[data-theme="dark"] .story-card.is-watchlist-alert {
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 2px 14px rgba(245, 158, 11, 0.18);
+}
+
+.story-alert-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.38rem 1.15rem;
+    background-color: #fef3c7;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #92400e;
+}
+
+[data-theme="dark"] .story-alert-ribbon {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-bottom-color: rgba(251, 191, 36, 0.3);
+    color: #fde68a;
+}
+
+.story-alert-ribbon-targets {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}

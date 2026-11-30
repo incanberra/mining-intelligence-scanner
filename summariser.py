@@ -42,9 +42,19 @@ from pydantic import BaseModel, Field
 # Allow summariser.py to run standalone (e.g. isolated smoke tests) even before
 # config.py is present or when invoked outside the full application package.
 try:
-    from config import GEMINI_MODEL as CONFIG_GEMINI_MODEL
+    from config import (
+        GEMINI_MODEL as CONFIG_GEMINI_MODEL,
+        loadWatchlist,
+        matchWatchlistAlerts,
+    )
 except ImportError:
     CONFIG_GEMINI_MODEL = "gemini-2.5-flash"
+
+    def loadWatchlist(*_args: Any, **_kwargs: Any) -> list[dict[str, Any]]:
+        return []
+
+    def matchWatchlistAlerts(*_args: Any, **_kwargs: Any) -> list[str]:
+        return []
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +133,7 @@ Follow these analytical rules strictly:
        * "Watch": Early-stage exploration results, minor corporate/board updates, routine permitting milestones, or general market commentary.
    - commodities: 1 to 4 clean Title Case tags (e.g. ["Gold"], ["Nickel", "Indonesia"], ["Rare Earths", "Critical Minerals"], ["Copper", "M&A"]).
    - entities: Up to 5 key companies, projects/mines, or government agencies mentioned.
+   - PRIORITY WATCHLIST ALERT ENTITIES: If an input article mentions any of **Lynas (Lynas Rare Earths), Arafura (Arafura Rare Earths), Nolans Bore (or Nolans project), Northern Minerals, Iluka Resources (Iluka), Browns Range, Energy Minerals, or Mountain Pass**, ALWAYS retain the mining story, explicitly name that watched company/project in `entities`, and mention its role in `summary` so downstream News Alerts trigger reliably.
 
 6. MUTUAL EXCLUSIVITY:
    - Every input articleIndex in the batch must be accounted for in AT MOST ONE bucket: either cited in a story's articleIndices, listed in irrelevantIndices, or listed in duplicateOfRecentIndices."""
@@ -1671,6 +1682,23 @@ def summariseUnseenArticles(
             else "Medium"
         )
 
+        # Ensure any watched company/project mentioned anywhere in the underlying
+        # source articles is explicitly preserved in `entities` for News Alerts.
+        rawSourceTextParts = [headlineAu, summaryAu, whyAu]
+        for srcArt in contributingArticles:
+            rawSourceTextParts.extend(
+                [
+                    str(srcArt.get("title") or ""),
+                    str(srcArt.get("rssText") or ""),
+                    str(srcArt.get("fullText") or ""),
+                ]
+            )
+        watchlistHits = matchWatchlistAlerts(rawSourceTextParts)
+        mergedEntities = normaliseEntities(list(draftObj.entities or []) + watchlistHits)
+        for hit in watchlistHits:
+            if hit.lower() not in {e.lower() for e in mergedEntities}:
+                mergedEntities.append(hit)
+
         allStoryDrafts.append(
             {
                 "_articleIndices": sorted(resolvedIndices),
@@ -1681,7 +1709,7 @@ def summariseUnseenArticles(
                 "whyItMatters": whyAu,
                 "impactLevel": impact,
                 "commodities": normaliseCommodities(cleanedCommodities, pillar),
-                "entities": normaliseEntities(draftObj.entities),
+                "entities": mergedEntities,
                 "sources": sources,
                 "publishedAt": newestPublishedAt,
             }
