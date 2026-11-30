@@ -543,6 +543,23 @@ def buildConsolidationPrompt(candidateStories: list[dict[str, Any]]) -> str:
     )
 
 
+def sanitiseApiKey(rawKey: str | None) -> str:
+    """
+    Strip whitespace, UTF-8 byte-order marks (`\\ufeff`), zero-width characters,
+    and stray wrapping quotes from an API key before HTTP header serialisation.
+
+    Why explicit BOM stripping is necessary:
+    - Python's `str.strip()` does NOT strip `U+FEFF` (`ZERO WIDTH NO-BREAK SPACE`),
+      which Windows PowerShell pipelines prepend when piping secrets into `gh secret set`.
+    - `httpx` strictly encodes `x-goog-api-key` as ASCII, raising `UnicodeEncodeError`
+      if a leading BOM or invisible Unicode character survives.
+    """
+    if not rawKey:
+        return ""
+    cleaned = rawKey.strip().strip("\ufeff\u200b\u200c\u200d\"'").strip()
+    return "".join(ch for ch in cleaned if 33 <= ord(ch) <= 126)
+
+
 def createGeminiClient(apiKey: str) -> genai.Client:
     """
     Instantiate a Gemini client with bounded per-request timeout and single SDK attempt.
@@ -553,7 +570,7 @@ def createGeminiClient(apiKey: str) -> genai.Client:
     connection state across `ThreadPoolExecutor` workers.
     """
     return genai.Client(
-        api_key=apiKey,
+        api_key=sanitiseApiKey(apiKey),
         http_options=types.HttpOptions(
             timeout=35000,
             retry_options=types.HttpRetryOptions(attempts=1),
@@ -1457,9 +1474,9 @@ def summariseUnseenArticles(
         emitProgress(progressCallback, "No unseen articles to summarise.")
         return buildEmptyResult()
 
-    apiKey = (
+    apiKey = sanitiseApiKey(
         os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
-    ).strip()
+    )
     if not apiKey:
         logger.warning(
             "GEMINI_API_KEY not found in environment; using offline heuristic summariser."
