@@ -642,7 +642,11 @@ class ScannerStorage:
                 (executiveSummary or {}).get("critical_minerals") or ""
             ),
             "gold": str((executiveSummary or {}).get("gold") or ""),
-            "nickel": str((executiveSummary or {}).get("nickel") or ""),
+            "industrial_minerals": str(
+                (executiveSummary or {}).get("industrial_minerals")
+                or (executiveSummary or {}).get("nickel")
+                or ""
+            ),
             "mining_broad": str((executiveSummary or {}).get("mining_broad") or ""),
         }
 
@@ -731,10 +735,13 @@ class ScannerStorage:
             "leadTakeaway": "",
             "critical_minerals": "",
             "gold": "",
-            "nickel": "",
+            "industrial_minerals": "",
             "mining_broad": "",
         }
-        defaultExec.update(execSummary if isinstance(execSummary, dict) else {})
+        if isinstance(execSummary, dict):
+            defaultExec.update(execSummary)
+            if not defaultExec.get("industrial_minerals") and execSummary.get("nickel"):
+                defaultExec["industrial_minerals"] = str(execSummary["nickel"])
 
         storyRows = conn.execute(
             """

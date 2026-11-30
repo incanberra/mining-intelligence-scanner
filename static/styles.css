@@ -160,6 +160,7 @@
     --pillar-accent-border: var(--pillar-gold-border);
 }
 
+[data-pillar-accent="industrial_minerals"],
 [data-pillar-accent="nickel"] {
     --pillar-accent: var(--pillar-nickel);
     --pillar-accent-bg: var(--pillar-nickel-bg);

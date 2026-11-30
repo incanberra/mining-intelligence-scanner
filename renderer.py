@@ -34,17 +34,17 @@ except ImportError:
         "critical_minerals": {
             "label": "Critical Minerals",
             "accent": "#0d746b",
-            "description": "Lithium, rare earths, copper, cobalt, graphite, uranium & supply chains",
+            "description": "Lithium, rare earths, cobalt, graphite, antimony, uranium & supply chains",
         },
         "gold": {
             "label": "Gold",
             "accent": "#b45309",
             "description": "Gold exploration, bullion macro, production & precious metals M&A",
         },
-        "nickel": {
-            "label": "Nickel",
+        "industrial_minerals": {
+            "label": "Industrial Minerals",
             "accent": "#1d4ed8",
-            "description": "Nickel mines, Indonesian & WA supply, smelters & battery-grade sulphate",
+            "description": "Copper, lead, tin & nickel mines, smelting/HPAL & supply balances",
         },
         "mining_broad": {
             "label": "Broad Mining",
@@ -62,7 +62,7 @@ except ImportError:
 PILLAR_ORDER: tuple[str, ...] = (
     "critical_minerals",
     "gold",
-    "nickel",
+    "industrial_minerals",
     "mining_broad",
 )
 
@@ -77,9 +77,9 @@ DEFAULT_PILLAR_DISPLAY: dict[str, dict[str, str]] = {
         "pulseLabel": "Gold",
         "accent": "#b45309",
     },
-    "nickel": {
-        "label": "Nickel",
-        "pulseLabel": "Nickel",
+    "industrial_minerals": {
+        "label": "Industrial Minerals",
+        "pulseLabel": "Industrial Minerals",
         "accent": "#1d4ed8",
     },
     "mining_broad": {
@@ -300,6 +300,8 @@ def buildBriefingViewModel(
             continue
 
         pillarKey = str(rawStory.get("pillar") or "mining_broad").strip().lower()
+        if pillarKey == "nickel":
+            pillarKey = "industrial_minerals"
         if pillarKey not in pillarLabels:
             pillarKey = "mining_broad"
         pillarCounts[pillarKey] += 1
@@ -420,7 +422,11 @@ def buildBriefingViewModel(
         "leadTakeaway": str(rawExec.get("leadTakeaway") or defaultLead),
         "critical_minerals": str(rawExec.get("critical_minerals") or defaultSector),
         "gold": str(rawExec.get("gold") or defaultSector),
-        "nickel": str(rawExec.get("nickel") or defaultSector),
+        "industrial_minerals": str(
+            rawExec.get("industrial_minerals")
+            or rawExec.get("nickel")
+            or defaultSector
+        ),
         "mining_broad": str(rawExec.get("mining_broad") or defaultSector),
     }
 

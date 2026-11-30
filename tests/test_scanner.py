@@ -71,7 +71,7 @@ def buildSampleScanRun(runId: int = 1) -> dict:
             "leadTakeaway": "Australian critical minerals and gold M&A dominated the 48-hour window.",
             "critical_minerals": "Lithium and rare earths processing capacity expanded in Western Australia.",
             "gold": "Bullion producers reported stronger all-in sustaining margins across Kalgoorlie.",
-            "nickel": "Indonesian laterite supply discipline supported battery-grade sulphate pricing.",
+            "industrial_minerals": "Indonesian laterite supply discipline and copper expansions shaped industrial metals.",
             "mining_broad": "Major diversified miners maintained capital discipline across iron ore operations.",
         },
         "stories": [
@@ -115,7 +115,7 @@ def buildSampleScanRun(runId: int = 1) -> dict:
             },
             {
                 "id": 103,
-                "pillar": "nickel",
+                "pillar": "industrial_minerals",
                 "headline": "Indonesian RKAB Quota Tightening Trims Class-1 Nickel Surplus Forecast",
                 "summary": "Delayed mining work-plan approvals in Sulawesi curtailed high-grade saprolite ore availability to domestic HPAL plants.",
                 "whyItMatters": "Narrows the projected global nickel surplus that pressured Western Australian sulphide operations.",
@@ -408,13 +408,40 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
     """
 
     def testSummariserEmptyFastPathSkipsApiCall(self) -> None:
-        from summariser import summariseUnseenArticles
+        from summariser import normaliseStoryPillar, summariseUnseenArticles
 
         result = summariseUnseenArticles([])
         self.assertEqual(result["stories"], [])
         self.assertIn("leadTakeaway", result["executiveSummary"])
-        for pillarKey in ("critical_minerals", "gold", "nickel", "mining_broad"):
+        for pillarKey in ("critical_minerals", "gold", "industrial_minerals", "mining_broad"):
             self.assertIn(pillarKey, result["executiveSummary"])
+
+        # Verify Copper, Lead, Tin, and Nickel stories deterministically route to industrial_minerals.
+        self.assertEqual(
+            normaliseStoryPillar("critical_minerals", ["Copper"], "BHP expands Copper SA"),
+            "industrial_minerals",
+        )
+        self.assertEqual(
+            normaliseStoryPillar("mining_broad", ["Lead", "Zinc"], "Broken Hill lead-zinc update"),
+            "industrial_minerals",
+        )
+        self.assertEqual(
+            normaliseStoryPillar("critical_minerals", ["Tin"], "Alphamin boosts Bisie tin output"),
+            "industrial_minerals",
+        )
+        self.assertEqual(
+            normaliseStoryPillar("nickel", ["Nickel"], "Indonesian HPAL capacity warning"),
+            "industrial_minerals",
+        )
+        # Verify Lithium & Rare Earths stay in critical_minerals and pure Gold stays in gold.
+        self.assertEqual(
+            normaliseStoryPillar("critical_minerals", ["Lithium", "Rare Earths"], "Lynas Kalgoorlie update"),
+            "critical_minerals",
+        )
+        self.assertEqual(
+            normaliseStoryPillar("gold", ["Gold"], "Northern Star lifts KCGM gold guidance"),
+            "gold",
+        )
 
     def testRenderStandaloneReportGeneratesSelfContainedHtml(self) -> None:
         from renderer import renderStandaloneReport
@@ -449,7 +476,7 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
             self.assertIn(sampleRun["executiveSummary"]["leadTakeaway"], unescapedHtml)
             self.assertIn("Critical Minerals", unescapedHtml)
             self.assertIn("Gold", unescapedHtml)
-            self.assertIn("Nickel", unescapedHtml)
+            self.assertIn("Industrial Minerals", unescapedHtml)
             self.assertIn("Broad Mining", unescapedHtml)
             self.assertIn("Lynas Commissions Expanded Kalgoorlie", unescapedHtml)
             self.assertIn("Northern Star Lifts KCGM Mill Expansion", unescapedHtml)
@@ -471,7 +498,7 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
                     "leadTakeaway": "No new mining articles were published since the previous scan.",
                     "critical_minerals": "No new developments in this window.",
                     "gold": "No new developments in this window.",
-                    "nickel": "No new developments in this window.",
+                    "industrial_minerals": "No new developments in this window.",
                     "mining_broad": "No new developments in this window.",
                 },
                 "stories": [],

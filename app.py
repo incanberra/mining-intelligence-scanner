@@ -294,7 +294,7 @@ def runScanPipeline(
                 "leadTakeaway": f"Scan #{runId} encountered an error: {exc}",
                 "critical_minerals": "",
                 "gold": "",
-                "nickel": "",
+                "industrial_minerals": "",
                 "mining_broad": "",
             },
             stories=[],

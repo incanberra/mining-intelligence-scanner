@@ -148,7 +148,7 @@
             all: 0,
             critical_minerals: 0,
             gold: 0,
-            nickel: 0,
+            industrial_minerals: 0,
             mining_broad: 0
         };
 

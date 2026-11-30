@@ -57,7 +57,7 @@ PILLAR_META: dict[str, dict[str, str]] = {
         "label": "Critical Minerals",
         "accent": "#0d746b",
         "description": (
-            "Lithium, rare earths, copper, cobalt, graphite, antimony, uranium, "
+            "Lithium, rare earths, cobalt, graphite, antimony, tungsten, uranium, "
             "and strategic supply-chain policy."
         ),
     },
@@ -69,12 +69,12 @@ PILLAR_META: dict[str, dict[str, str]] = {
             "and precious metals M&A."
         ),
     },
-    "nickel": {
-        "label": "Nickel",
+    "industrial_minerals": {
+        "label": "Industrial Minerals",
         "accent": "#1d4ed8",
         "description": (
-            "Western Australian and Indonesian supply shifts, battery-grade "
-            "sulphides, smelters, and mine curtailments."
+            "Copper, lead, tin, and nickel exploration, mine production, "
+            "smelting/HPAL refining, and base-metal supply shifts."
         ),
     },
     "mining_broad": {

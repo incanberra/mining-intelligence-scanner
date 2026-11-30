@@ -2,10 +2,10 @@
 
 A local Python + Flask mining news scanner and executive briefing generator. It monitors **11 leading global and Australian mining publications (13 RSS feeds)** comparable to *MINING.com*, filters strictly to unseen items via a local SQLite ledger, extracts full article text where needed, merges duplicate cross-outlet coverage of the same event, and uses the **Gemini API** (`google-genai`) to generate analyst-grade updates in Australian English across four pillars:
 
-- **Critical Minerals** (lithium, rare earths, copper, cobalt, graphite, antimony, uranium & supply-chain policy)
+- **Critical Minerals** (lithium, rare earths, cobalt, graphite, antimony, tungsten, uranium & supply-chain policy)
 - **Gold** (exploration, operations, M&A & bullion market drivers)
-- **Nickel** (mine supply, Indonesian HPAL/smelters, WA operations & battery-grade nickel)
-- **Broad Mining Industry** (iron ore, diversified majors, capex, permitting & safety)
+- **Industrial Minerals** (copper, lead, tin & nickel exploration, mine production, smelting/HPAL & market shifts)
+- **Broad Mining Industry** (iron ore, coal, diversified majors, capex, permitting & safety)
 
 ---
 

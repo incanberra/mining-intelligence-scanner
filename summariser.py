@@ -80,7 +80,7 @@ PREFERRED_WORKING_MODEL: list[str] = []
 VALID_PILLARS: tuple[str, ...] = (
     "critical_minerals",
     "gold",
-    "nickel",
+    "industrial_minerals",
     "mining_broad",
 )
 VALID_IMPACT_LEVELS: tuple[str, ...] = ("High", "Medium", "Watch")
@@ -108,10 +108,10 @@ Follow these analytical rules strictly:
    - Two different articles from the SAME `sourceName` are separate editorial stories from that publication — do NOT merge articles sharing the same `sourceName` unless they report on the exact same named company/project transaction.
 
 4. PILLAR CLASSIFICATION (choose strictly ONE per story):
-   - "gold": Gold exploration/drilling, gold mine production/guidance, bullion prices & central bank buying, gold M&A, gold royalties/streaming. (Always route gold-specific stories here so the dedicated Gold pillar is well-served.)
-   - "nickel": Nickel mining, WA/Canadian/Indonesian nickel supply, HPAL & matte/smelter operations, battery-grade nickel market balances, mine suspensions/closures. (Always route nickel-specific stories here so the dedicated Nickel pillar is well-served.)
-   - "critical_minerals": Lithium, rare earths, copper, cobalt, graphite, antimony, tungsten, vanadium, uranium, manganese, tin, scandium, gallium/germanium, battery/magnet supply chains, government critical-minerals strategies, mineral export controls, and critical-mineral offtakes/financing.
-   - "mining_broad": Iron ore, metallurgical & thermal coal, bauxite/alumina/aluminium, potash/fertilisers, PGMs/silver/zinc, diversified major corporate news (e.g. group-wide BHP, Rio Tinto, Glencore, Vale, Anglo American developments not focused on gold/nickel/critical minerals), mining equipment/automation/safety, and general sector-wide permitting/taxation/finance.
+   - "gold": Gold exploration/drilling, gold mine production/guidance, bullion prices & central bank buying, gold M&A, gold royalties/streaming. (Route primary gold stories here unless the story is specifically about shifting into copper/nickel/tin/lead.)
+   - "industrial_minerals": Stories about **Copper, Lead, Tin, or Nickel** — including copper/lead/tin/nickel exploration, mine production, smelting/refining/HPAL, concentrates, offtakes, M&A, mine closures/restarts, and market supply-demand balances. IMPORTANT: Always classify Copper, Lead, Tin, and Nickel stories under `"industrial_minerals"` (NOT `"critical_minerals"` and NOT `"mining_broad"`).
+   - "critical_minerals": Lithium, rare earths, cobalt, graphite, antimony, tungsten, vanadium, uranium, manganese, scandium, gallium/germanium, battery/magnet supply chains (excluding copper, lead, tin, and nickel), government critical-minerals strategies, mineral export controls, and critical-mineral offtakes/financing.
+   - "mining_broad": Iron ore, metallurgical & thermal coal, bauxite/alumina/aluminium, potash/fertilisers, PGMs/silver/zinc (when not primarily lead/copper/tin/nickel), diversified major corporate news, mining equipment/automation/safety, and general sector-wide permitting/taxation/finance.
 
 5. EDITORIAL QUALITY & METRIC PRESERVATION:
    - headline: Crisp, active-voice, single-event analytical headline in Australian English (`mineralisation`, `sulphur`, `aluminium`, `programme`; maximum 14 words; zero clickbait).
@@ -139,8 +139,8 @@ class StoryDraftSchema(BaseModel):
     articleIndices: list[int] = Field(
         description="Global integer indices of the input articles merged into this story."
     )
-    pillar: Literal["critical_minerals", "gold", "nickel", "mining_broad"] = Field(
-        description="Primary commodity/sector pillar for this development."
+    pillar: Literal["critical_minerals", "gold", "industrial_minerals", "mining_broad"] = Field(
+        description="Primary commodity/sector pillar for this development ('industrial_minerals' for Copper, Lead, Tin, and Nickel)."
     )
     headline: str = Field(
         description="Crisp, active-voice analytical headline in Australian English (max 14 words)."
@@ -174,8 +174,8 @@ class ExecutiveSummarySchema(BaseModel):
     gold: str = Field(
         description="1-2 analytical sentences synthesising Gold stories in this scan, or explicitly stating no new developments occurred."
     )
-    nickel: str = Field(
-        description="1-2 analytical sentences synthesising Nickel stories in this scan, or explicitly stating no new developments occurred."
+    industrial_minerals: str = Field(
+        description="1-2 analytical sentences synthesising Industrial Minerals (Copper, Lead, Tin, and Nickel) stories in this scan, or explicitly stating no new developments occurred."
     )
     mining_broad: str = Field(
         description="1-2 analytical sentences synthesising Broad Mining stories in this scan, or explicitly stating no new developments occurred."
@@ -205,7 +205,7 @@ class ConsolidatedStorySchema(BaseModel):
     candidateIndices: list[int] = Field(
         description="Strictly 2 or more candidateIndices (len >= 2) from candidate stories that cover the exact same underlying event."
     )
-    pillar: Literal["critical_minerals", "gold", "nickel", "mining_broad"]
+    pillar: Literal["critical_minerals", "gold", "industrial_minerals", "mining_broad"]
     headline: str
     summary: str
     whyItMatters: str
@@ -251,7 +251,7 @@ def buildEmptyResult() -> dict[str, Any]:
             "leadTakeaway": "No new mining articles were published since the previous scan.",
             "critical_minerals": NO_DEVELOPMENTS_TEXT,
             "gold": NO_DEVELOPMENTS_TEXT,
-            "nickel": NO_DEVELOPMENTS_TEXT,
+            "industrial_minerals": NO_DEVELOPMENTS_TEXT,
             "mining_broad": NO_DEVELOPMENTS_TEXT,
         },
         "irrelevantUrls": [],
@@ -385,11 +385,93 @@ def normaliseCommodities(tags: list[str] | None, fallbackPillar: str) -> list[st
         pillarDefaults = {
             "critical_minerals": ["Critical Minerals"],
             "gold": ["Gold"],
-            "nickel": ["Nickel"],
+            "industrial_minerals": ["Industrial Minerals"],
             "mining_broad": ["Mining"],
         }
         return pillarDefaults.get(fallbackPillar, ["Mining"])
     return cleanedTags
+
+
+INDUSTRIAL_MINERAL_TAGS: frozenset[str] = frozenset(
+    {
+        "copper",
+        "lead",
+        "tin",
+        "nickel",
+        "copper cathode",
+        "copper concentrate",
+        "nickel sulphate",
+        "battery nickel",
+        "class 1 nickel",
+        "refined tin",
+        "refined lead",
+    }
+)
+
+INDUSTRIAL_HEADLINE_PATTERN = re.compile(
+    r"\b(copper|nickel|hpal|tin\b|cassiterite|lead[-\s]zinc|lead[-\s]silver|lead mine|lead smelter|lead concentrate|refined lead)",
+    re.IGNORECASE,
+)
+
+
+def normaliseStoryPillar(
+    rawPillar: str,
+    commodities: list[str] | None,
+    headline: str = "",
+    summary: str = "",
+) -> str:
+    """
+    Deterministically enforce Industrial Minerals routing for Copper, Lead, Tin, and Nickel.
+
+    Why post-validate LLM pillar assignments:
+    - Because government critical-mineral lists often include copper, nickel, and tin,
+      LLMs occasionally classify those stories under `critical_minerals` out of prior habit.
+    - Checking normalized commodity tags and headline mineral terms guarantees that
+      Copper, Lead, Tin, and Nickel stories consistently land in `industrial_minerals`
+      (while preserving pure Gold stories that merely carry minor by-product credits).
+    """
+    pillar = (rawPillar or "mining_broad").strip().lower()
+    if pillar == "nickel":
+        return "industrial_minerals"
+    if pillar not in VALID_PILLARS:
+        pillar = "mining_broad"
+
+    tagLowers = [str(t).strip().lower() for t in (commodities or []) if str(t).strip()]
+    hasIndustrialTag = any(
+        t in INDUSTRIAL_MINERAL_TAGS
+        or any(
+            metal in re.split(r"[\s/\-]+", t)
+            for metal in ("copper", "lead", "tin", "nickel")
+        )
+        for t in tagLowers
+    )
+    headlineHasIndustrial = bool(INDUSTRIAL_HEADLINE_PATTERN.search(headline or ""))
+    headlineHasGold = bool(re.search(r"\b(gold|bullion)\b", headline or "", re.IGNORECASE))
+
+    # Preserve pure gold stories where Gold is the lead tag and headline subject without an industrial metal in the headline.
+    if (
+        pillar == "gold"
+        and tagLowers
+        and tagLowers[0] == "gold"
+        and headlineHasGold
+        and not headlineHasIndustrial
+    ):
+        return "gold"
+
+    if hasIndustrialTag or headlineHasIndustrial:
+        return "industrial_minerals"
+
+    if re.search(
+        r"\b(copper\s+(?:mine|project|output|production|smelter|deposit|cathode|concentrate|price|prices|deficit|surplus)|"
+        r"nickel\s+(?:mine|project|output|production|smelter|hpal|sulphate|laterite|sulphide|price|prices)|"
+        r"tin\s+(?:mine|project|output|production|smelter|concentrate|price|prices)|"
+        r"lead[-\s]zinc|lead\s+(?:mine|smelter|concentrate|production))\b",
+        summary or "",
+        re.IGNORECASE,
+    ) and not headlineHasGold:
+        return "industrial_minerals"
+
+    return pillar
 
 
 def normaliseEntities(entities: list[str] | None) -> list[str]:
@@ -531,8 +613,8 @@ def buildConsolidationPrompt(candidateStories: list[dict[str, Any]]) -> str:
         "exist, return `\"mergedGroups\": []`.\n"
         "3. Never reuse the same candidateIndex in more than one mergedGroup.\n"
         "4. Maintain strict Australian English (`mineralisation`, `organisation`, `prioritise`, `programme`, `sulphur`, `aluminium`) "
-        "in headlines and summaries, and strict pillar routing ('gold', 'nickel', 'critical_minerals', 'mining_broad').\n"
-        "5. Write a unified `executiveSummary` (`leadTakeaway`, `critical_minerals`, `gold`, `nickel`, "
+        "in headlines and summaries, and strict pillar routing ('gold', 'industrial_minerals' for Copper/Lead/Tin/Nickel, 'critical_minerals', 'mining_broad').\n"
+        "5. Write a unified `executiveSummary` (`leadTakeaway`, `critical_minerals`, `gold`, `industrial_minerals`, "
         "`mining_broad`) synthesising ALL stories across the entire scan (using the PILLAR HIGHLIGHTS below — "
         "NOT just `mergedGroups`! Every pillar with >=1 story MUST receive a substantive 1-2 sentence analytical "
         "summary; use 'No new developments in this window.' ONLY when a pillar has ZERO stories).\n\n"
@@ -1144,7 +1226,7 @@ def enforceGroundedExecutiveSummary(
             "leadTakeaway": "No material new mining developments were identified in the latest feed items.",
             "critical_minerals": NO_DEVELOPMENTS_TEXT,
             "gold": NO_DEVELOPMENTS_TEXT,
-            "nickel": NO_DEVELOPMENTS_TEXT,
+            "industrial_minerals": NO_DEVELOPMENTS_TEXT,
             "mining_broad": NO_DEVELOPMENTS_TEXT,
         }
 
@@ -1310,15 +1392,28 @@ def summariseOfflineHeuristic(
             continue
 
         textLower = cluster["combinedLower"]
-        # Classify into the four pillars with explicit priority for dedicated Nickel & Gold tabs.
-        if re.search(r"\bnickel\b|\bhpal\b", textLower):
-            pillar = "nickel"
-            commodities = ["Nickel"]
+        # Classify into the four pillars with explicit priority for Industrial Minerals (Cu/Pb/Sn/Ni) & Gold.
+        if re.search(
+            r"\bnickel\b|\bhpal\b|\bcopper\b|\btin\b|\blead[-\s]zinc\b|\blead mine\b|\blead smelter\b",
+            textLower,
+        ):
+            pillar = "industrial_minerals"
+            commodities = []
+            for label, pat in [
+                ("Copper", r"\bcopper\b"),
+                ("Nickel", r"\bnickel\b|\bhpal\b"),
+                ("Tin", r"\btin\b"),
+                ("Lead", r"\blead[-\s]zinc\b|\blead mine\b|\blead smelter\b"),
+            ]:
+                if re.search(pat, textLower) and len(commodities) < 3:
+                    commodities.append(label)
+            if not commodities:
+                commodities = ["Industrial Minerals"]
         elif re.search(r"\bgold\b|\bbullion\b|\bg/t au\b", textLower):
             pillar = "gold"
             commodities = ["Gold"]
         elif re.search(
-            r"\blithium\b|\brare earth|\bcopper\b|\bcobalt\b|\bgraphite\b|\bantimony\b|\buranium\b|\btungsten\b|\bvanadium\b|\bcritical mineral",
+            r"\blithium\b|\brare earth|\bcobalt\b|\bgraphite\b|\bantimony\b|\buranium\b|\btungsten\b|\bvanadium\b|\bcritical mineral",
             textLower,
         ):
             pillar = "critical_minerals"
@@ -1326,7 +1421,6 @@ def summariseOfflineHeuristic(
             for label, pat in [
                 ("Lithium", r"\blithium\b"),
                 ("Rare Earths", r"\brare earth"),
-                ("Copper", r"\bcopper\b"),
                 ("Cobalt", r"\bcobalt\b"),
                 ("Graphite", r"\bgraphite\b"),
                 ("Uranium", r"\buranium\b"),
@@ -1561,8 +1655,15 @@ def summariseUnseenArticles(
             return False
 
         usedStoryArticleIndices.update(resolvedIndices)
-        pillar = (
+        rawPillar = (
             draftObj.pillar if draftObj.pillar in VALID_PILLARS else "mining_broad"
+        )
+        cleanedCommodities = normaliseCommodities(draftObj.commodities, rawPillar)
+        pillar = normaliseStoryPillar(
+            rawPillar,
+            cleanedCommodities,
+            headline=headlineAu,
+            summary=summaryAu,
         )
         impact = (
             draftObj.impactLevel
@@ -1579,7 +1680,7 @@ def summariseUnseenArticles(
                 "summary": summaryAu,
                 "whyItMatters": whyAu,
                 "impactLevel": impact,
-                "commodities": normaliseCommodities(draftObj.commodities, pillar),
+                "commodities": normaliseCommodities(cleanedCommodities, pillar),
                 "entities": normaliseEntities(draftObj.entities),
                 "sources": sources,
                 "publishedAt": newestPublishedAt,
@@ -1741,10 +1842,25 @@ def summariseUnseenArticles(
                 if not sources:
                     continue
 
-                pillar = (
+                rawMergedPillar = (
                     merged.pillar
                     if merged.pillar in VALID_PILLARS
                     else anchorDraft["pillar"]
+                )
+                mergedHeadlineAu = normaliseAustralianEnglish(
+                    cleanTextSnippet(merged.headline, 180)
+                )
+                mergedSummaryAu = normaliseAustralianEnglish(
+                    cleanTextSnippet(merged.summary, 900)
+                )
+                mergedCommodities = normaliseCommodities(
+                    merged.commodities, rawMergedPillar
+                )
+                pillar = normaliseStoryPillar(
+                    rawMergedPillar,
+                    mergedCommodities,
+                    headline=mergedHeadlineAu,
+                    summary=mergedSummaryAu,
                 )
                 impact = (
                     merged.impactLevel
@@ -1755,18 +1871,14 @@ def summariseUnseenArticles(
                 finalStories.append(
                     {
                         "pillar": pillar,
-                        "headline": normaliseAustralianEnglish(
-                            cleanTextSnippet(merged.headline, 180)
-                        ),
-                        "summary": normaliseAustralianEnglish(
-                            cleanTextSnippet(merged.summary, 900)
-                        ),
+                        "headline": mergedHeadlineAu,
+                        "summary": mergedSummaryAu,
                         "whyItMatters": normaliseAustralianEnglish(
                             cleanTextSnippet(merged.whyItMatters, 360)
                         ),
                         "impactLevel": impact,
                         "commodities": normaliseCommodities(
-                            merged.commodities, pillar
+                            mergedCommodities, pillar
                         ),
                         "entities": normaliseEntities(merged.entities),
                         "sources": sources,
