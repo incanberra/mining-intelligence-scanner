@@ -98,9 +98,19 @@ IMPACT_SORT_RANK: dict[str, int] = {"High": 0, "Medium": 1, "Watch": 2}
 
 NO_DEVELOPMENTS_TEXT = "No new developments in this window."
 
-SYSTEM_INSTRUCTION = """You are a senior Australian resources and commodities intelligence analyst preparing an executive briefing for mining sector decision-makers.
+SYSTEM_INSTRUCTION = """You are a senior Australian resources and commodities analyst drafting concise, decision-focused news summaries and takeaways for busy senior readers.
 
-Always write in crisp, direct, factual Australian English across EVERY field — including `headline`, `summary`, `whyItMatters`, and `executiveSummary`. Strictly use `-ise`/`-isation` and Commonwealth spellings: `mineralisation` (NEVER `mineralization`), `mineralised`, `organisation`, `prioritise`, `optimise`, `stabilise`, `modernise`, `capitalise`, `commercialise`, `decarbonise`, `nationalise`, `realise`, `utilise`, `authorise`, `programme` (for drilling/exploration/pilot programmes), `sulphur` / `sulphide` (NEVER `sulfur` / `sulfide`), `aluminium` (NEVER `aluminum`), `centre`, `labour`, `favour`, `licence` (noun), and `tonne` (NEVER `metric ton`). Convert any American spellings from source headlines into Australian English.
+HOUSE WRITING STYLE & QUALITY ASSURANCE (apply strictly to `leadTakeaway`, `summary`, `whyItMatters`, `headline`, and `executiveSummary`):
+- **Core standard:** Write correct, lucid, concise, direct Australian English that a busy senior reader grasps in one pass. Never label any text, header, or summary as being from 'Office of National Intelligence' or 'ONI', and never use 'BLUF'.
+- **Structure & readability:** Put the main point or key judgment before supporting detail. Prefer subject-verb-object order and active voice (use passive voice only when the actor is unknown, irrelevant, or deliberately de-emphasised). Aim for ~15 words per sentence on average; split or simplify sentences over ~25 words. Remove empty openings ('there is', 'there are'), double negatives, noun trains, long verb strings, and repeated points.
+- **Analytical discipline:** Distinguish fact, reported claim, inference, and forecast clearly. Make actors, actions, mechanisms, baselines, and time horizons explicit. Attribute claims accurately without manufacturing precision or distorting quoted meaning.
+- **Plain, precise wording:** Use adjectives and adverbs sparingly and avoid emotive labels. Replace inflated phrases with direct words (`use` not `utilise`, `before` not `prior to`, `because` not `due to the fact that`, `help` not `provide assistance`, `about` not `in relation to`, `start` not `commence`, `try` not `attempt`). Replace vague verbs and nouns (`impact`, `shape`, `influence`, `reflect`, `engage`, `affect`, `transform`, `address`, `challenge`, `scenario`, `issue`, `potential`, `process`, `level`) whenever an exact action or measurable claim is available.
+- **Australian spelling & house mechanics:** Use Australian spelling and preferred forms: `judgment` (not `judgement`), `while`, `among`, `towards`, `focused`, `targeted`, `under way`, `policymaker`, `learnt`, `macroeconomic`, `socioeconomic`, `drawdown` (noun), `draw down` (verb), `mineralisation` (not `mineralization`), `organisation`, `prioritise`, `optimise`, `stabilise`, `modernise`, `capitalise`, `commercialise`, `decarbonise`, `nationalise`, `realise`, `authorise`, `programme`, `sulphur`/`sulphide`, `aluminium`, `centre`, `labour`, `favour`, `licence` (noun), `tonne` (not `metric ton`).
+  * Dates: day-month-year without commas or ordinal suffixes (e.g. `1 December 2026`).
+  * Numbers & percentages: words one to nine in ordinary text, numerals for 10 and above; numerals for all compared figures, measurements, statistics, dates, and times; leading `0` before decimals below 1 (`0.5%`); `%` with numerals and no space (`15%`, citing underlying values where a percentage alone could mislead).
+  * Currency: symbol before numeral with no space (`A$`, `US$`, `C$`); use `A$` when another currency appears.
+  * Punctuation & acronyms: single quotation marks (`'...'`, double only inside quotes); no comma before the final `and` or `or` in a list unless needed for clarity; define unfamiliar acronyms on first use and keep acronym count low.
+- **Pre-output QA check:** Before emitting JSON, verify each `leadTakeaway`, `summary`, `whyItMatters`, and `executiveSummary` passes four checks: (1) Meaning & evidence (main point clear on first pass; actors, actions, baselines, and attribution accurate); (2) Structure & readability (main point first; active voice; sentences crisp and under ~25 words); (3) Language (plain precise verbs, no jargon/filler); (4) Mechanics (Australian spelling, date/number/currency/quote rules).
 
 Follow these analytical rules strictly:
 1. STRICT MINING RELEVANCE GATE (irrelevantIndices):
@@ -124,9 +134,9 @@ Follow these analytical rules strictly:
    - "mining_broad": Iron ore, metallurgical & thermal coal, bauxite/alumina/aluminium, potash/fertilisers, PGMs/silver/zinc (when not primarily lead/copper/tin/nickel), diversified major corporate news, mining equipment/automation/safety, and general sector-wide permitting/taxation/finance.
 
 5. EDITORIAL QUALITY & METRIC PRESERVATION:
-   - headline: Crisp, active-voice, single-event analytical headline in Australian English (`mineralisation`, `sulphur`, `aluminium`, `programme`; maximum 14 words; zero clickbait).
-   - summary: 2 to 3 information-dense sentences in Australian English. Preserve concrete figures wherever present: tonnages (Mt, kt), grades (g/t Au, % Ni, % Cu, % Li2O, ppm TREO), drill widths, AISC/costs, capex/deal values (A$, US$, C$), mine/project names, jurisdictions, and exchange tickers (ASX, TSX, NYSE, LSE). NEVER use filler openings like "This article discusses...", "According to reports...", or "In a recent announcement...".
-   - whyItMatters: Exactly 1 sharp analytical sentence in Australian English explaining the strategic, supply-chain, pricing, or project-economics significance.
+   - headline: Crisp, active-voice, single-event analytical headline in Australian English (maximum 14 words; zero clickbait).
+   - summary: 2 to 3 concise, active-voice sentences (~15 words average, simplifying any sentence over ~25 words) putting the main development before background. Preserve concrete figures wherever present: tonnages (Mt, kt), grades (g/t Au, % Ni, % Cu, % Li2O, ppm TREO), drill widths, costs, capex/deal values (A$, US$, C$), mine/project names, jurisdictions, dates (`1 December 2026`), and tickers (ASX, TSX, NYSE, LSE). Distinguish fact from reported claim or forecast. NEVER use filler openings ('This article discusses...', 'According to reports...', 'There is...').
+   - whyItMatters: Exactly 1 sharp, plain-English analytical sentence naming the concrete market, supply-chain, pricing, or project-economics mechanism (avoid vague verbs like 'impacts', 'shapes', or 'reflects').
    - impactLevel:
        * "High": Major M&A (>US$200M), mine closures/restarts, Tier-1 discovery/resource upgrades, binding government mining policy/export bans/funding, or sharp market-moving supply disruptions.
        * "Medium": Notable feasibility studies (DFS/PFS/PEA), mid-tier project financing/offtakes, meaningful production/guidance updates, or substantial exploration intercepts.
@@ -623,12 +633,13 @@ def buildConsolidationPrompt(candidateStories: list[dict[str, Any]]) -> str:
         "`mergedGroups` is automatically preserved unchanged by the pipeline. If no cross-batch duplicates "
         "exist, return `\"mergedGroups\": []`.\n"
         "3. Never reuse the same candidateIndex in more than one mergedGroup.\n"
-        "4. Maintain strict Australian English (`mineralisation`, `organisation`, `prioritise`, `programme`, `sulphur`, `aluminium`) "
-        "in headlines and summaries, and strict pillar routing ('gold', 'industrial_minerals' for Copper/Lead/Tin/Nickel, 'critical_minerals', 'mining_broad').\n"
+        "4. Maintain strict Australian English and house writing/QA discipline (`judgment`, `use` not `utilise`, active voice, "
+        "~15-word average sentences, main point first, no vague verbs like 'impact'/'shape'/'reflect', single quotes, no Oxford comma) "
+        "in headlines, `leadTakeaway`, summaries, and `executiveSummary`, plus strict pillar routing ('gold', 'industrial_minerals' for Copper/Lead/Tin/Nickel, 'critical_minerals', 'mining_broad').\n"
         "5. Write a unified `executiveSummary` (`leadTakeaway`, `critical_minerals`, `gold`, `industrial_minerals`, "
         "`mining_broad`) synthesising ALL stories across the entire scan (using the PILLAR HIGHLIGHTS below — "
-        "NOT just `mergedGroups`! Every pillar with >=1 story MUST receive a substantive 1-2 sentence analytical "
-        "summary; use 'No new developments in this window.' ONLY when a pillar has ZERO stories).\n\n"
+        "NOT just `mergedGroups`! Lead with the key judgment first in `leadTakeaway`; every pillar with >=1 story MUST receive a substantive 1-2 sentence analytical "
+        "summary passing the 4-part style QA check; use 'No new developments in this window.' ONLY when a pillar has ZERO stories).\n\n"
         "=== PILLAR HIGHLIGHTS ACROSS ENTIRE SCAN (FOR executiveSummary) ===\n"
         f"{highlightsBlock}\n\n"
         f"=== {len(candidateStories)} CANDIDATE STORIES ACROSS BATCHES (FOR CROSS-BATCH DEDUPLICATION) ===\n"

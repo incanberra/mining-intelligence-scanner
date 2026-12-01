@@ -171,7 +171,7 @@ def buildStaticSite(
             else ""
         )
         return template.render(
-            pageTitle=f"Mining & Critical Minerals Intelligence Pulse{editionSuffix}",
+            pageTitle=f"Latest Minerals News{editionSuffix}",
             isStandalone=True,
             scanRun=runData,
             telemetryRun=telemetryRun or (runData or {}),

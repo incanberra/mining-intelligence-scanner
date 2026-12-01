@@ -575,7 +575,7 @@ def renderStandaloneReport(
     )
 
     renderedHtml = template.render(
-        pageTitle=f"Mining & Critical Minerals Intelligence Pulse{editionSuffix}",
+        pageTitle=f"Latest Minerals News{editionSuffix}",
         isStandalone=True,
         scanRun=scanRun,
         telemetryRun=scanRun or {},

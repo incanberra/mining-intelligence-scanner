@@ -406,7 +406,7 @@ def dashboardView() -> str:
 
     return render_template(
         "dashboard.html",
-        pageTitle="Mining & Critical Minerals Intelligence Pulse",
+        pageTitle="Latest Minerals News",
         isStandalone=False,
         scanRun=displayRun,
         telemetryRun=telemetryRun,
