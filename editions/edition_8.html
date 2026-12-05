@@ -1,0 +1,3685 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Minerals News — Edition #8</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d746b'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <!-- Prevent flash of light theme when Night Desk mode was persisted in localStorage -->
+    <script>
+        (function () {
+            try {
+                var saved = window.localStorage.getItem("miningPulseTheme");
+                if (saved === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (_e) {}
+        })();
+    </script>
+    
+<style>
+/* ==========================================================================
+   Mining & Critical Minerals Intelligence Pulse — Editorial Stylesheet
+   --------------------------------------------------------------------------
+   Design Rationale:
+   - Inspired by Financial Times & Bloomberg Commodity Pulse editorial desks:
+     warm newsprint-stone canvas (#f6f4ef) reduces eye strain during dense
+     morning intelligence reading while crisp white cards (#ffffff) and
+     1px architectural rules (#e4e0d8) create clear visual hierarchy.
+   - Four dedicated commodity pillar colour tokens distinguish Critical
+     Minerals, Gold, Nickel, and Broad Mining at a glance across both light
+     and dark ("Night Desk") themes while maintaining WCAG AA legibility.
+   ========================================================================== */
+
+:root {
+    /* Warm Editorial Light Palette */
+    --bg-canvas: #f6f4ef;
+    --bg-card: #ffffff;
+    --bg-subtle: #ede9df;
+    --bg-elevated: #faf8f4;
+    --bg-callout: #f8f6f0;
+    --bg-drawer: #f2efe7;
+
+    --border-card: #e4e0d8;
+    --border-strong: #cdc7ba;
+    --border-masthead: #16181d;
+
+    --ink-primary: #16181d;
+    --ink-secondary: #3f4450;
+    --ink-muted: #68707e;
+    --ink-inverse: #ffffff;
+
+    /* Commodity Pillar Colour System (Light Mode) */
+    --pillar-critical: #0d746b;
+    --pillar-critical-bg: rgba(13, 116, 107, 0.10);
+    --pillar-critical-border: rgba(13, 116, 107, 0.28);
+
+    --pillar-gold: #b45309;
+    --pillar-gold-bg: rgba(180, 83, 9, 0.10);
+    --pillar-gold-border: rgba(180, 83, 9, 0.28);
+
+    --pillar-nickel: #1d4ed8;
+    --pillar-nickel-bg: rgba(29, 78, 216, 0.10);
+    --pillar-nickel-border: rgba(29, 78, 216, 0.28);
+
+    --pillar-broad: #9a3412;
+    --pillar-broad-bg: rgba(154, 52, 18, 0.10);
+    --pillar-broad-border: rgba(154, 52, 18, 0.28);
+
+    /* Materiality & Telemetry Status Colours */
+    --impact-high-ink: #991b1b;
+    --impact-high-bg: #fef2f2;
+    --impact-high-border: #fecaca;
+
+    --impact-medium-ink: #57534e;
+    --impact-medium-bg: #f5f5f4;
+    --impact-medium-border: #d6d3d1;
+
+    --impact-watch-ink: #475569;
+    --impact-watch-bg: #f1f5f9;
+    --impact-watch-border: #cbd5e1;
+
+    --status-ok-ink: #065f46;
+    --status-ok-bg: #ecfdf5;
+    --status-ok-border: #a7f3d0;
+
+    --status-err-ink: #991b1b;
+    --status-err-bg: #fef2f2;
+    --status-err-border: #fecaca;
+
+    --banner-info-ink: #1e3a5f;
+    --banner-info-bg: #eef4fb;
+    --banner-info-border: #bfd4ec;
+
+    /* Typography Stacks — System-first editorial fonts for zero-latency offline fidelity */
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+
+    /* Elevation & Radii */
+    --shadow-card: 0 1px 2px rgba(22, 24, 29, 0.04), 0 3px 10px rgba(22, 24, 29, 0.025);
+    --shadow-card-hover: 0 4px 16px rgba(22, 24, 29, 0.08);
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+}
+
+/* Night Desk Dark Theme — calibrated so pillar accents keep high contrast on dark slate */
+[data-theme="dark"] {
+    --bg-canvas: #0e1116;
+    --bg-card: #161b23;
+    --bg-subtle: #1e2530;
+    --bg-elevated: #1b212b;
+    --bg-callout: #131820;
+    --bg-drawer: #131821;
+
+    --border-card: #283140;
+    --border-strong: #3a4659;
+    --border-masthead: #e5e9f0;
+
+    --ink-primary: #f1f4f9;
+    --ink-secondary: #c5ccd8;
+    --ink-muted: #8d97a8;
+    --ink-inverse: #0e1116;
+
+    --pillar-critical: #2dd4bf;
+    --pillar-critical-bg: rgba(45, 212, 191, 0.13);
+    --pillar-critical-border: rgba(45, 212, 191, 0.34);
+
+    --pillar-gold: #fbbf24;
+    --pillar-gold-bg: rgba(251, 191, 36, 0.13);
+    --pillar-gold-border: rgba(251, 191, 36, 0.34);
+
+    --pillar-nickel: #60a5fa;
+    --pillar-nickel-bg: rgba(96, 165, 250, 0.14);
+    --pillar-nickel-border: rgba(96, 165, 250, 0.34);
+
+    --pillar-broad: #fb923c;
+    --pillar-broad-bg: rgba(251, 146, 60, 0.14);
+    --pillar-broad-border: rgba(251, 146, 60, 0.34);
+
+    --impact-high-ink: #fca5a5;
+    --impact-high-bg: rgba(239, 68, 68, 0.16);
+    --impact-high-border: rgba(239, 68, 68, 0.38);
+
+    --impact-medium-ink: #d6d3d1;
+    --impact-medium-bg: rgba(168, 162, 158, 0.14);
+    --impact-medium-border: rgba(168, 162, 158, 0.30);
+
+    --impact-watch-ink: #cbd5e1;
+    --impact-watch-bg: rgba(148, 163, 184, 0.14);
+    --impact-watch-border: rgba(148, 163, 184, 0.28);
+
+    --status-ok-ink: #6ee7b7;
+    --status-ok-bg: rgba(16, 185, 129, 0.15);
+    --status-ok-border: rgba(16, 185, 129, 0.35);
+
+    --status-err-ink: #fca5a5;
+    --status-err-bg: rgba(239, 68, 68, 0.15);
+    --status-err-border: rgba(239, 68, 68, 0.35);
+
+    --banner-info-ink: #bfdbfe;
+    --banner-info-bg: rgba(37, 99, 235, 0.16);
+    --banner-info-border: rgba(96, 165, 250, 0.35);
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+/* Pillar Dynamic Variable Mapping — allows cards & tabs to inherit pillar accents cleanly */
+[data-pillar-accent="critical_minerals"] {
+    --pillar-accent: var(--pillar-critical);
+    --pillar-accent-bg: var(--pillar-critical-bg);
+    --pillar-accent-border: var(--pillar-critical-border);
+}
+
+[data-pillar-accent="gold"] {
+    --pillar-accent: var(--pillar-gold);
+    --pillar-accent-bg: var(--pillar-gold-bg);
+    --pillar-accent-border: var(--pillar-gold-border);
+}
+
+[data-pillar-accent="industrial_minerals"],
+[data-pillar-accent="nickel"] {
+    --pillar-accent: var(--pillar-nickel);
+    --pillar-accent-bg: var(--pillar-nickel-bg);
+    --pillar-accent-border: var(--pillar-nickel-border);
+}
+
+[data-pillar-accent="mining_broad"] {
+    --pillar-accent: var(--pillar-broad);
+    --pillar-accent-bg: var(--pillar-broad-bg);
+    --pillar-accent-border: var(--pillar-broad-border);
+}
+
+/* Base Reset & Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Centred Editorial Container */
+.page-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+}
+
+/* ==========================================================================
+   1. Masthead & Telemetry Strip
+   ========================================================================== */
+.masthead {
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px double var(--border-strong);
+}
+
+.masthead-utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-card);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+.masthead-kicker-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.masthead-kicker {
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+}
+
+.masthead-divider {
+    color: var(--border-strong);
+}
+
+.masthead-edition-date {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.masthead-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Utility Controls: Archive Select, Standalone Link, Drawer Toggle, Theme Toggle */
+.utility-select {
+    appearance: none;
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem 1.75rem 0.32rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+        linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+    background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.utility-select:hover,
+.utility-btn:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
+}
+
+.utility-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem 0.68rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.utility-btn[aria-expanded="true"] {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.health-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
+}
+
+.health-dot.has-issues {
+    background-color: #f59e0b;
+}
+
+/* Main Masthead Title & Action Row */
+.masthead-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 0 1.1rem;
+}
+
+.masthead-brand {
+    max-width: 700px;
+}
+
+.masthead-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--ink-primary);
+}
+
+.masthead-subtitle {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.masthead-telemetry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.telemetry-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.telemetry-pill {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 0.4rem 0.75rem;
+    min-width: 108px;
+}
+
+.telemetry-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+    line-height: 1.25;
+}
+
+/* Primary Scan Now Button */
+.btn-scan-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border: 1px solid var(--ink-primary);
+    border-radius: var(--radius-md);
+    padding: 0.68rem 1.15rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-scan-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.btn-scan-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-scan-primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.standalone-edition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   2. Live Scan Progress Bar & Status Banners
+   ========================================================================== */
+.scan-progress-panel {
+    margin-bottom: 1.25rem;
+    padding: 0.95rem 1.15rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--pillar-critical);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.scan-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.scan-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pillar-critical);
+}
+
+.pulse-spinner {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--pillar-critical);
+    animation: editorialPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes editorialPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+    }
+}
+
+.scan-detail-text {
+    font-size: 0.83rem;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 7px;
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.scan-progress-fill {
+    height: 100%;
+    width: 18%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+        90deg,
+        var(--pillar-critical) 0%,
+        var(--pillar-nickel) 50%,
+        var(--pillar-critical) 100%
+    );
+    background-size: 200% 100%;
+    animation: progressShimmer 1.8s linear infinite;
+    transition: width 0.4s ease;
+}
+
+@keyframes progressShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Up-to-Date Delta Check Banner & Error Alerts */
+.delta-check-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--banner-info-bg);
+    border: 1px solid var(--banner-info-border);
+    border-left: 4px solid var(--pillar-nickel);
+    border-radius: var(--radius-md);
+    color: var(--banner-info-ink);
+    font-size: 0.88rem;
+}
+
+.delta-check-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delta-check-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delta-edition-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-card);
+    border: 1px solid var(--banner-info-border);
+    color: var(--ink-primary);
+    font-size: 0.79rem;
+    font-weight: 700;
+    transition: border-color 0.15s ease;
+}
+
+.delta-edition-link:hover {
+    border-color: var(--pillar-nickel);
+}
+
+.error-banner {
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--status-err-bg);
+    border: 1px solid var(--status-err-border);
+    border-left: 4px solid var(--status-err-ink);
+    border-radius: var(--radius-md);
+    color: var(--status-err-ink);
+    font-size: 0.87rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Collapsible Feed Health & Sources Drawer
+   ========================================================================== */
+.feed-health-drawer {
+    margin-bottom: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--bg-drawer);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.drawer-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.drawer-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.drawer-subtitle {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.feed-table-wrap {
+    overflow-x: auto;
+}
+
+.feed-health-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.feed-health-table th {
+    text-align: left;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.feed-health-table td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border-card);
+    vertical-align: middle;
+}
+
+.feed-health-table tr:last-child td {
+    border-bottom: none;
+}
+
+.feed-name-cell {
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.feed-focus-meta {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.http-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.http-badge.status-ok {
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok-ink);
+    border: 1px solid var(--status-ok-border);
+}
+
+.http-badge.status-err {
+    background-color: var(--status-err-bg);
+    color: var(--status-err-ink);
+    border: 1px solid var(--status-err-border);
+}
+
+.http-badge.status-muted {
+    background-color: var(--bg-subtle);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-card);
+}
+
+.mono-cell {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+}
+
+/* Source Enable/Disable Switch */
+.source-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    color: var(--ink-secondary);
+    transition: all 0.15s ease;
+}
+
+.source-toggle-btn[data-enabled="true"] {
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok-ink);
+    border-color: var(--status-ok-border);
+}
+
+.source-toggle-btn[data-enabled="false"] {
+    background-color: var(--bg-subtle);
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   4. Executive Briefing Grid (Lead Takeaway + 4 Sector Pulse Cards)
+   ========================================================================== */
+.executive-section {
+    margin-bottom: 1.75rem;
+}
+
+.section-overline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.lead-takeaway-banner {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-left: 4px solid var(--ink-primary);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 0.95rem;
+    box-shadow: var(--shadow-card);
+}
+
+.lead-takeaway-label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pillar-critical);
+}
+
+.lead-takeaway-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--ink-primary);
+}
+
+.sector-pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.sector-pulse-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-top: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sector-pulse-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.sector-pulse-card.is-active-filter {
+    outline: 2px solid var(--pillar-accent);
+    outline-offset: -1px;
+}
+
+.pulse-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.pulse-pillar-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pillar-accent);
+}
+
+.pillar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--pillar-accent);
+    flex-shrink: 0;
+}
+
+.pulse-story-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--pillar-accent-bg);
+    color: var(--pillar-accent);
+}
+
+.pulse-card-body {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   5. Filter Toolbar (Pillar Tabs, High Impact Toggle, Commodity Chips, Search)
+   ========================================================================== */
+.filter-toolbar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.35rem;
+    box-shadow: var(--shadow-card);
+}
+
+.filter-row-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pillar-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pillar-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pillar-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.pillar-tab.is-active {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.pillar-tab[data-pillar-accent].is-active {
+    background-color: var(--pillar-accent);
+    border-color: var(--pillar-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .pillar-tab[data-pillar-accent].is-active {
+    color: #0e1116;
+}
+
+.tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.05rem 0.38rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.pillar-tab.is-active .tab-count {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .pillar-tab[data-pillar-accent].is-active .tab-count {
+    background-color: rgba(14, 17, 22, 0.22);
+}
+
+.filter-controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.high-impact-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.high-impact-toggle:hover {
+    border-color: var(--impact-high-border);
+    color: var(--impact-high-ink);
+}
+
+.high-impact-toggle[aria-pressed="true"] {
+    background-color: var(--impact-high-bg);
+    color: var(--impact-high-ink);
+    border-color: var(--impact-high-ink);
+}
+
+.search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 280px;
+    min-width: 270px;
+    padding: 0.42rem 1.9rem 0.42rem 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-elevated);
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--pillar-critical);
+    background-color: var(--bg-card);
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 0.45rem;
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.3rem;
+}
+
+/* Commodity Chips Secondary Row */
+.filter-row-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-card);
+}
+
+.commodity-chip-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+.chip-rail-label {
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-right: 0.2rem;
+}
+
+.commodity-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.commodity-filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.commodity-filter-chip.is-active {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-color: var(--ink-primary);
+}
+
+.chip-freq {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    opacity: 0.75;
+}
+
+.filter-meta-status {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.reset-filters-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--pillar-critical);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. Story Cards Grid
+   ========================================================================== */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.story-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-top: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.story-card:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.story-card[data-impact="High"] {
+    border-color: var(--pillar-accent-border);
+    border-top: 3px solid var(--pillar-accent);
+}
+
+.story-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+}
+
+.story-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+}
+
+.story-badges-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+}
+
+.pillar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.18rem 0.56rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--pillar-accent-bg);
+    border: 1px solid var(--pillar-accent-border);
+    color: var(--pillar-accent);
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.impact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.54rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.impact-badge.impact-high {
+    background-color: var(--impact-high-bg);
+    color: var(--impact-high-ink);
+    border: 1px solid var(--impact-high-border);
+}
+
+.impact-badge.impact-medium {
+    background-color: var(--impact-medium-bg);
+    color: var(--impact-medium-ink);
+    border: 1px solid var(--impact-medium-border);
+}
+
+.impact-badge.impact-watch {
+    background-color: var(--impact-watch-bg);
+    color: var(--impact-watch-ink);
+    border: 1px solid var(--impact-watch-border);
+}
+
+.story-timestamp {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.story-headline {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+}
+
+.story-headline a:hover {
+    color: var(--pillar-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Commodity & Entity Tags inside Story Card */
+.story-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.story-commodity-chip {
+    padding: 0.14rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-card);
+    color: var(--ink-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.14s ease;
+}
+
+.story-commodity-chip:hover {
+    border-color: var(--pillar-accent);
+    color: var(--pillar-accent);
+}
+
+.story-entity-tag {
+    padding: 0.14rem 0.46rem;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--ink-muted);
+    font-size: 0.71rem;
+    font-weight: 500;
+}
+
+.story-summary {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+}
+
+/* Accented "Why it matters" Callout Box */
+.why-it-matters-box {
+    background-color: var(--bg-callout);
+    border: 1px solid var(--border-card);
+    border-left: 3px solid var(--pillar-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+}
+
+.why-label {
+    display: inline-block;
+    margin-right: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--pillar-accent);
+}
+
+.why-text {
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-primary);
+}
+
+/* Story Footer & Consolidated Source Attribution Pills */
+.story-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.68rem;
+    border-top: 1px solid var(--border-card);
+}
+
+.sources-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+.consolidated-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--pillar-accent-bg);
+    color: var(--pillar-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.source-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-right: 0.15rem;
+}
+
+.source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-card);
+    color: var(--ink-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.source-pill:hover {
+    border-color: var(--pillar-accent);
+    color: var(--pillar-accent);
+    background-color: var(--bg-card);
+}
+
+.source-arrow {
+    font-size: 0.7rem;
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   7. Empty States & Editorial Footer
+   ========================================================================== */
+.empty-state-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 2.6rem 1.75rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.empty-state-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--ink-primary);
+}
+
+.empty-state-copy {
+    max-width: 540px;
+    margin: 0 auto 1.25rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.editorial-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   8. Responsive Breakpoints & Print Layout
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .sector-pulse-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 920px) {
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .masthead-main {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        padding: 0 1rem 3rem;
+    }
+
+    .sector-pulse-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-controls-right {
+        width: 100%;
+    }
+
+    .search-input-wrap {
+        flex: 1;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .masthead-controls,
+    .btn-scan-primary,
+    .filter-toolbar,
+    .feed-health-drawer,
+    .scan-progress-panel {
+        display: none !important;
+    }
+
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================================
+   6. Priority Company & Project Watchlist News Alerts
+   ========================================================================== */
+.watchlist-alerts-section {
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.watchlist-alerts-section.has-active-alerts {
+    border: 1.5px solid #d97706;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 58%);
+}
+
+[data-theme="dark"] .watchlist-alerts-section.has-active-alerts {
+    border-color: rgba(251, 191, 36, 0.55);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, var(--bg-card) 65%);
+}
+
+.watchlist-alerts-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.15rem 0.7rem;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+}
+
+.watchlist-alerts-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.watchlist-bell-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: #b45309;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .watchlist-bell-pill {
+    background-color: #f59e0b;
+    color: #0e1116;
+}
+
+.watchlist-alerts-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.watchlist-filter-jump-btn {
+    padding: 0.34rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    background-color: var(--bg-card);
+    color: #b45309;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+[data-theme="dark"] .watchlist-filter-jump-btn {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.45);
+}
+
+.watchlist-filter-jump-btn:hover {
+    background-color: #b45309;
+    color: #ffffff;
+}
+
+.watchlist-alert-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.watchlist-alert-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding: 0.72rem 1.15rem;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.watchlist-alert-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.watchlist-matched-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.watchlist-hit-badge {
+    padding: 0.16rem 0.52rem;
+    border-radius: var(--radius-sm);
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .watchlist-hit-badge {
+    background-color: rgba(245, 158, 11, 0.2);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+}
+
+.watchlist-row-pillar {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+}
+
+.watchlist-alert-headline {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-decoration: none;
+}
+
+.watchlist-alert-headline:hover {
+    color: #b45309;
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .watchlist-alert-headline:hover {
+    color: #fbbf24;
+}
+
+.watchlist-alert-row-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.watchlist-jump-link {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #b45309;
+    text-decoration: none;
+}
+
+[data-theme="dark"] .watchlist-jump-link {
+    color: #fbbf24;
+}
+
+.watchlist-jump-link:hover {
+    text-decoration: underline;
+}
+
+.watchlist-monitored-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    padding: 0.58rem 1.15rem;
+    background-color: var(--bg-subtle);
+}
+
+.watchlist-monitored-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.watchlist-monitored-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.watchlist-target-chip {
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-card);
+    color: var(--ink-secondary);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.watchlist-target-chip:hover {
+    border-color: #d97706;
+    color: #b45309;
+}
+
+[data-theme="dark"] .watchlist-target-chip:hover {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+/* Toolbar News Alerts Toggle Button */
+.alerts-only-toggle {
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-card);
+    background-color: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.alerts-only-toggle.has-alerts {
+    border-color: rgba(217, 119, 6, 0.55);
+    color: #b45309;
+}
+
+[data-theme="dark"] .alerts-only-toggle.has-alerts {
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fbbf24;
+}
+
+.alerts-only-toggle:hover {
+    border-color: #b45309;
+    color: #b45309;
+}
+
+.alerts-only-toggle[aria-pressed="true"] {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+}
+
+[data-theme="dark"] .alerts-only-toggle[aria-pressed="true"] {
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    border-color: #fbbf24;
+}
+
+/* Story Card Watchlist Alert Highlighting */
+.story-card.is-watchlist-alert {
+    border: 1.5px solid #d97706;
+    box-shadow: 0 2px 12px rgba(217, 119, 6, 0.12);
+}
+
+[data-theme="dark"] .story-card.is-watchlist-alert {
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 2px 14px rgba(245, 158, 11, 0.18);
+}
+
+.story-alert-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.38rem 1.15rem;
+    background-color: #fef3c7;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #92400e;
+}
+
+[data-theme="dark"] .story-alert-ribbon {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-bottom-color: rgba(251, 191, 36, 0.3);
+    color: #fde68a;
+}
+
+.story-alert-ribbon-targets {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+</style>
+
+</head>
+<body>
+    <div class="page-shell">
+        <!-- ==============================================================
+             1. Editorial Masthead, Edition Controls & Scan Telemetry
+             ============================================================== -->
+        <header class="masthead">
+            <div class="masthead-utility">
+                <div class="masthead-kicker-group">
+                    <span class="masthead-kicker">Resources &amp; Commodities News Monitor</span>
+                    <span class="masthead-divider" aria-hidden="true">|</span>
+                    <span class="masthead-edition-date">
+                        
+                            Edition #8 &middot; Updated 1 Dec 2026, 08:27 AEDT
+                        
+                    </span>
+                </div>
+
+                <div class="masthead-controls">
+                    
+
+<label for="editionSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Select Briefing Edition</label>
+<select id="editionSelect" class="utility-select" title="Switch Briefing Edition">
+    
+    <option value="18" data-static-url="../index.html" >
+        Edition #18 &mdash; 6 Dec 2026, 01:34 AEDT (1 story)
+    </option>
+    
+    <option value="17" data-static-url="edition_17.html" >
+        Edition #17 &mdash; 5 Dec 2026, 13:01 AEDT (22 stories)
+    </option>
+    
+    <option value="16" data-static-url="edition_16.html" >
+        Edition #16 &mdash; 4 Dec 2026, 17:09 AEDT (13 stories)
+    </option>
+    
+    <option value="15" data-static-url="edition_15.html" >
+        Edition #15 &mdash; 4 Dec 2026, 07:18 AEDT (40 stories)
+    </option>
+    
+    <option value="14" data-static-url="edition_14.html" >
+        Edition #14 &mdash; 3 Dec 2026, 16:22 AEDT (21 stories)
+    </option>
+    
+    <option value="13" data-static-url="edition_13.html" >
+        Edition #13 &mdash; 3 Dec 2026, 02:46 AEDT (20 stories)
+    </option>
+    
+    <option value="12" data-static-url="edition_12.html" >
+        Edition #12 &mdash; 2 Dec 2026, 11:04 AEDT (30 stories)
+    </option>
+    
+    <option value="11" data-static-url="edition_11.html" >
+        Edition #11 &mdash; 1 Dec 2026, 20:03 AEDT (1 story)
+    </option>
+    
+    <option value="10" data-static-url="edition_10.html" >
+        Edition #10 &mdash; 1 Dec 2026, 19:54 AEDT (1 story)
+    </option>
+    
+    <option value="9" data-static-url="edition_9.html" >
+        Edition #9 &mdash; 1 Dec 2026, 18:46 AEDT (17 stories)
+    </option>
+    
+    <option value="8" data-static-url="edition_8.html" selected>
+        Edition #8 &mdash; 1 Dec 2026, 08:27 AEDT (6 stories)
+    </option>
+    
+    <option value="7" data-static-url="edition_7.html" >
+        Edition #7 &mdash; 1 Dec 2026, 06:07 AEDT (4 stories)
+    </option>
+    
+    <option value="6" data-static-url="edition_6.html" >
+        Edition #6 &mdash; 1 Dec 2026, 04:59 AEDT (39 stories)
+    </option>
+    
+    <option value="4" data-static-url="edition_4.html" >
+        Edition #4 &mdash; 30 Nov 2026, 03:18 AEDT (48 stories)
+    </option>
+    
+    <option value="3" data-static-url="edition_3.html" >
+        Edition #3 &mdash; 27 Nov 2026, 06:28 AEDT (3 stories)
+    </option>
+    
+    <option value="1" data-static-url="edition_1.html" >
+        Edition #1 &mdash; 27 Nov 2026, 05:47 AEDT (119 stories)
+    </option>
+    
+</select>
+
+
+<button type="button" id="feedHealthToggleBtn" class="utility-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
+    <span class="health-dot has-issues"></span>
+    Feed Health (12/13)
+</button>
+
+<button type="button" id="themeToggleBtn" class="utility-btn" aria-pressed="false">
+    &#9790; Night Desk
+</button>
+
+                </div>
+            </div>
+
+            <div class="masthead-main">
+                <div class="masthead-brand">
+                    <h1 class="masthead-title">Latest Minerals News</h1>
+                    <p class="masthead-subtitle">
+                        Critical Minerals, Gold, Nickel, and Global Mining Operations
+                    </p>
+                </div>
+
+                <div class="masthead-telemetry-actions">
+                    <div class="telemetry-strip" aria-label="Scan Telemetry">
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">Feeds Polled</span>
+                            <span class="telemetry-value">13</span>
+                        </div>
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">New Articles</span>
+                            <span class="telemetry-value">9</span>
+                        </div>
+                        <div class="telemetry-pill">
+                            <span class="telemetry-label">Distinct Developments</span>
+                            <span class="telemetry-value">6</span>
+                        </div>
+                    </div>
+
+                    
+
+<a href="https://github.com/incanberra/mining-intelligence-scanner/actions/workflows/scan_and_deploy.yml" target="_blank" rel="noopener" class="utility-btn" title="Auto-updated twice daily via GitHub Actions — repository owner can trigger an on-demand scan there">
+    &#8635; Auto-Updated &middot; Actions &#8599;
+</a>
+
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Live Background Scan Progress Drawer (Dashboard Mode) -->
+        
+
+        <!-- Up-To-Date Delta Check Banner (when latest scan found 0 new items after an earlier populated edition) -->
+        
+
+        <!-- ==============================================================
+             2. Collapsible Feed Health & Sources Drawer
+             ============================================================== -->
+        <section id="feedHealthDrawer" class="feed-health-drawer" hidden>
+            <div class="drawer-header">
+                <h2 class="drawer-title">Feed Health &amp; Configured RSS Sources</h2>
+                <span class="drawer-subtitle">
+                    
+                    Deduplicated via canonical URL, RSS GUID &amp; normalised title stem
+                </span>
+            </div>
+
+            
+            <div class="feed-table-wrap">
+                <table class="feed-health-table">
+                    <thead>
+                        <tr>
+                            <th>Publication</th>
+                            <th>Region &amp; Editorial Focus</th>
+                            <th>HTTP Status</th>
+                            <th>Items Fetched</th>
+                            <th>Latency</th>
+                            <th>Last Checked</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.mining.com/feed/" target="_blank" rel="noopener">MINING.com &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Broad Mining</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">36</td>
+                            <td class="mono-cell">224 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.mining.com/commodity/gold/feed/" target="_blank" rel="noopener">MINING.com (Gold) &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Gold</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">36</td>
+                            <td class="mono-cell">291 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.mining.com/commodity/nickel/feed/" target="_blank" rel="noopener">MINING.com (Nickel) &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Nickel</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">36</td>
+                            <td class="mono-cell">136 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.northernminer.com/feed/" target="_blank" rel="noopener">The Northern Miner &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">North America / Global &middot; Finance &amp; Critical Minerals</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">20</td>
+                            <td class="mono-cell">390 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.miningweekly.com/page/latest-news/feed" target="_blank" rel="noopener">Mining Weekly &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Projects &amp; Commodities</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">36</td>
+                            <td class="mono-cell">427 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.australianmining.com.au/feed/" target="_blank" rel="noopener">Australian Mining &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Australia &middot; Operations &amp; Critical Minerals</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">5</td>
+                            <td class="mono-cell">88 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.canadianminingjournal.com/feed/" target="_blank" rel="noopener">Canadian Mining Journal &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Americas &middot; Exploration &amp; Nickel/Gold</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">12</td>
+                            <td class="mono-cell">311 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://im-mining.com/feed/" target="_blank" rel="noopener">International Mining &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Operations &amp; Processing</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">12</td>
+                            <td class="mono-cell">853 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://www.kitco.com/news/rss/kitconewsfeedextended.xml" target="_blank" rel="noopener">Kitco News &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Gold &amp; Precious Metals</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">10</td>
+                            <td class="mono-cell">251 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://investingnews.com/feed/" target="_blank" rel="noopener">Investing News Network &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Critical Minerals, Gold &amp; Nickel</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">30</td>
+                            <td class="mono-cell">100 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://stockhead.com.au/resources/feed/" target="_blank" rel="noopener">Stockhead (Resources) &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Australia &middot; ASX Critical Minerals &amp; Gold</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">50</td>
+                            <td class="mono-cell">319 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://resourceworld.com/feed/" target="_blank" rel="noopener">Resource World Magazine &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Junior Exploration</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="mono-cell">12</td>
+                            <td class="mono-cell">1443 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="feed-name-cell">
+                                <a href="https://theoregongroup.substack.com/feed" target="_blank" rel="noopener">The Oregon Group &#8599;</a>
+                            </td>
+                            <td>
+                                <span class="feed-focus-meta">Global &middot; Critical Minerals &amp; Gold Strategy</span>
+                            </td>
+                            <td>
+                                
+                                    <span class="http-badge status-err" title="HTTP 403">
+                                        403
+                                    </span>
+                                
+                            </td>
+                            <td class="mono-cell">0</td>
+                            <td class="mono-cell">27 ms</td>
+                            <td class="mono-cell">6 Dec 2026, 01:34 AEDT</td>
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            
+        </section>
+
+        <!-- ==============================================================
+             2B. Priority Company & Project Watchlist News Alerts
+             ============================================================== -->
+        
+        <section class="watchlist-alerts-section is-quiet" aria-label="Priority Watchlist News Alerts">
+            
+
+            <div class="watchlist-monitored-bar">
+                <span class="watchlist-monitored-label">
+                    
+                    &#128276; 0 Watchlist Alerts in this edition &middot; Monitoring:
+                    
+                </span>
+                <div class="watchlist-monitored-chips">
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Lynas" title="Search stories mentioning Lynas (Company)">
+                        Lynas
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Arafura" title="Search stories mentioning Arafura (Company)">
+                        Arafura
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Nolans Bore" title="Search stories mentioning Nolans Bore (Project)">
+                        Nolans Bore
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Northern Minerals" title="Search stories mentioning Northern Minerals (Company)">
+                        Northern Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Iluka Resources" title="Search stories mentioning Iluka Resources (Company)">
+                        Iluka Resources
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Browns Range" title="Search stories mentioning Browns Range (Project)">
+                        Browns Range
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Energy Minerals" title="Search stories mentioning Energy Minerals (Company)">
+                        Energy Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Energy Fuels" title="Search stories mentioning Energy Fuels (Company)">
+                        Energy Fuels
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="MP Materials" title="Search stories mentioning MP Materials (Company)">
+                        MP Materials
+                    </button>
+                    
+                    <button type="button" class="watchlist-target-chip" data-watchlist-query="Mountain Pass" title="Search stories mentioning Mountain Pass (Project)">
+                        Mountain Pass
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- ==============================================================
+             3. Executive Briefing Grid (Lead Takeaway + 4 Sector Pulse Cards)
+             ============================================================== -->
+        <section class="executive-section" aria-label="Executive Briefing">
+            <div class="section-overline">
+                <span>Executive Sector Synthesis</span>
+                <span>Click any sector card to filter developments</span>
+            </div>
+
+            <div class="lead-takeaway-banner">
+                <span class="lead-takeaway-label">Lead Analytical Takeaway</span>
+                <p class="lead-takeaway-text">Caravel Minerals released its definitive feasibility study for its Western Australian copper project, projecting higher capital costs of A$2.79 billion amid broader industry inflation.</p>
+            </div>
+
+            <div class="sector-pulse-grid">
+                
+                <div
+                    class="sector-pulse-card"
+                    data-pillar-accent="critical_minerals"
+                    data-pillar-target="critical_minerals"
+                    role="button"
+                    tabindex="0"
+                    title="Filter stories to Critical Minerals"
+                >
+                    <div>
+                        <div class="pulse-card-header">
+                            <span class="pulse-pillar-name">
+                                <span class="pillar-dot"></span>
+                                Critical Minerals
+                            </span>
+                            <span class="pulse-story-count">0</span>
+                        </div>
+                        <p class="pulse-card-body">No new developments in this window.</p>
+                    </div>
+                </div>
+                
+                <div
+                    class="sector-pulse-card"
+                    data-pillar-accent="gold"
+                    data-pillar-target="gold"
+                    role="button"
+                    tabindex="0"
+                    title="Filter stories to Gold"
+                >
+                    <div>
+                        <div class="pulse-card-header">
+                            <span class="pulse-pillar-name">
+                                <span class="pillar-dot"></span>
+                                Gold
+                            </span>
+                            <span class="pulse-story-count">1</span>
+                        </div>
+                        <p class="pulse-card-body">Gold prices continued downward pressure heading into the end of November, weighed down by a resilient US dollar and rate-hike expectations.</p>
+                    </div>
+                </div>
+                
+                <div
+                    class="sector-pulse-card"
+                    data-pillar-accent="industrial_minerals"
+                    data-pillar-target="industrial_minerals"
+                    role="button"
+                    tabindex="0"
+                    title="Filter stories to Industrial Minerals"
+                >
+                    <div>
+                        <div class="pulse-card-header">
+                            <span class="pulse-pillar-name">
+                                <span class="pillar-dot"></span>
+                                Industrial Minerals
+                            </span>
+                            <span class="pulse-story-count">5</span>
+                        </div>
+                        <p class="pulse-card-body">Caravel tabled its updated copper DFS, and Gunnison partnered with Guardian Metal Resources to explore defence-grade copper-tungsten manufacturing applications.</p>
+                    </div>
+                </div>
+                
+                <div
+                    class="sector-pulse-card"
+                    data-pillar-accent="mining_broad"
+                    data-pillar-target="mining_broad"
+                    role="button"
+                    tabindex="0"
+                    title="Filter stories to Broad Mining"
+                >
+                    <div>
+                        <div class="pulse-card-header">
+                            <span class="pulse-pillar-name">
+                                <span class="pillar-dot"></span>
+                                Broad Industry
+                            </span>
+                            <span class="pulse-story-count">0</span>
+                        </div>
+                        <p class="pulse-card-body">No new developments in this window.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             4. Interactive Filter Toolbar
+             ============================================================== -->
+        <section class="filter-toolbar" aria-label="Briefing Filters">
+            <div class="filter-row-primary">
+                <div class="pillar-tabs" role="tablist" aria-label="Commodity Pillars">
+                    <button type="button" class="pillar-tab is-active" role="tab" aria-selected="true" data-pillar="all">
+                        All Developments
+                        <span class="tab-count">6</span>
+                    </button>
+                    
+                    <button
+                        type="button"
+                        class="pillar-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-pillar="critical_minerals"
+                        data-pillar-accent="critical_minerals"
+                    >
+                        Critical Minerals
+                        <span class="tab-count">0</span>
+                    </button>
+                    
+                    <button
+                        type="button"
+                        class="pillar-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-pillar="gold"
+                        data-pillar-accent="gold"
+                    >
+                        Gold
+                        <span class="tab-count">1</span>
+                    </button>
+                    
+                    <button
+                        type="button"
+                        class="pillar-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-pillar="industrial_minerals"
+                        data-pillar-accent="industrial_minerals"
+                    >
+                        Industrial Minerals
+                        <span class="tab-count">5</span>
+                    </button>
+                    
+                    <button
+                        type="button"
+                        class="pillar-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-pillar="mining_broad"
+                        data-pillar-accent="mining_broad"
+                    >
+                        Broad Mining
+                        <span class="tab-count">0</span>
+                    </button>
+                    
+                </div>
+
+                <div class="filter-controls-right">
+                    <button type="button" id="alertsOnlyToggle" class="alerts-only-toggle " aria-pressed="false">
+                        &#128276; News Alerts (0)
+                    </button>
+
+                    <button type="button" id="highImpactToggle" class="high-impact-toggle" aria-pressed="false">
+                        &#9889; High Impact Only (1)
+                    </button>
+
+                    <div class="search-input-wrap">
+                        <label for="storySearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search developments</label>
+                        <input
+                            type="search"
+                            id="storySearchInput"
+                            class="search-input"
+                            placeholder="Search mines, tickers, commodities…"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="searchClearBtn" class="search-clear-btn" title="Clear search" hidden>&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-row-secondary">
+                <div class="commodity-chip-rail" aria-label="Top Commodity Tags">
+                    <span class="chip-rail-label">Commodities &amp; Themes:</span>
+                    
+                        
+                        <button
+                            type="button"
+                            class="commodity-filter-chip"
+                            data-commodity="Copper"
+                            aria-pressed="false"
+                        >
+                            Copper
+                            <span class="chip-freq">5</span>
+                        </button>
+                        
+                        <button
+                            type="button"
+                            class="commodity-filter-chip"
+                            data-commodity="Gold"
+                            aria-pressed="false"
+                        >
+                            Gold
+                            <span class="chip-freq">3</span>
+                        </button>
+                        
+                        <button
+                            type="button"
+                            class="commodity-filter-chip"
+                            data-commodity="Tungsten"
+                            aria-pressed="false"
+                        >
+                            Tungsten
+                            <span class="chip-freq">2</span>
+                        </button>
+                        
+                        <button
+                            type="button"
+                            class="commodity-filter-chip"
+                            data-commodity="Tin"
+                            aria-pressed="false"
+                        >
+                            Tin
+                            <span class="chip-freq">1</span>
+                        </button>
+                        
+                    
+                </div>
+
+                <div class="filter-meta-status">
+                    <span id="visibleStoryCount">
+                        Showing 6 of 6 developments
+                    </span>
+                    <button type="button" id="resetFiltersBtn" class="reset-filters-btn" data-action="reset-filters" hidden>
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             5. Categorised & Consolidated Story Cards
+             ============================================================== -->
+        <main aria-label="Intelligence Developments">
+            
+            <div id="storiesGrid" class="stories-grid">
+                
+                <article
+                    id="story-214"
+                    class="story-card "
+                    data-pillar="industrial_minerals"
+                    data-pillar-accent="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="caravel minerals releases definitive feasibility study for western australian copper project caravel minerals has updated its definitive feasibility study for the caravel copper project in western australia, projecting initial capital expenditure of a$2.79 billion (us$1.84 billion). the 27-year operation targets annual production of 61,700 tonnes of copper, boasting an estimated net present value of a$2.85 billion and an internal rate of return of 17% with a final investment decision slated for july 2028. escalating capital and operating costs highlight broader inflationary pressures facing major undeveloped australian base metal projects ahead of construction. industrial minerals copper caravel minerals   mining.com caravel study puts copper project’s cost at $1.8 billion"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Industrial Minerals</span>
+                                <span class="impact-badge impact-high">HIGH IMPACT</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T14:01:24+00:00">1 Dec 2026, 01:01 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://www.mining.com/caravel-study-puts-copper-projects-cost-at-1-8b/" target="_blank" rel="noopener noreferrer">
+                                Caravel Minerals releases definitive feasibility study for Western Australian copper project
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Copper" title="Filter by Copper">
+                                Copper
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">Caravel Minerals</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Caravel Minerals has updated its definitive feasibility study for the Caravel copper project in Western Australia, projecting initial capital expenditure of A$2.79 billion (US$1.84 billion). The 27-year operation targets annual production of 61,700 tonnes of copper, boasting an estimated net present value of A$2.85 billion and an internal rate of return of 17% with a final investment decision slated for July 2028.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Escalating capital and operating costs highlight broader inflationary pressures facing major undeveloped Australian base metal projects ahead of construction.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://www.mining.com/caravel-study-puts-copper-projects-cost-at-1-8b/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="Caravel study puts copper project’s cost at $1.8 billion (1 Dec 2026, 01:01 AEDT)"
+                            >
+                                <span>MINING.com</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+                <article
+                    id="story-215"
+                    class="story-card "
+                    data-pillar="gold"
+                    data-pillar-accent="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="gold prices head for third monthly loss amid dollar strength and rate bets spot gold declined 0.7% to us$3,629.55 an ounce, tracking toward its third consecutive monthly drop amid a resurgent us dollar and expectations of persistent monetary tightening by the federal reserve. bullion has retreated over 6% during november from recent highs, with traders closely monitoring upcoming us employment data for further directional cues. persistent macroeconomic headwinds and high opportunity costs continue to weigh on non-yielding bullion prices despite long-term central bank support. gold gold federal reserve   mining.com (gold) gold price heads for third monthly drop on higher dollar and rate-hike bets"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Gold</span>
+                                <span class="impact-badge impact-medium">MEDIUM</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T21:06:49+00:00">1 Dec 2026, 08:06 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/" target="_blank" rel="noopener noreferrer">
+                                Gold prices head for third monthly loss amid dollar strength and rate bets
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Gold" title="Filter by Gold">
+                                Gold
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">Federal Reserve</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Spot gold declined 0.7% to US$3,629.55 an ounce, tracking toward its third consecutive monthly drop amid a resurgent US dollar and expectations of persistent monetary tightening by the Federal Reserve. Bullion has retreated over 6% during November from recent highs, with traders closely monitoring upcoming US employment data for further directional cues.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Persistent macroeconomic headwinds and high opportunity costs continue to weigh on non-yielding bullion prices despite long-term central bank support.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://www.mining.com/web/gold-price-heads-for-third-monthly-drop-on-higher-dollar-and-rate-hike-bets/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="Gold price heads for third monthly drop on higher dollar and rate-hike bets (1 Dec 2026, 08:06 AEDT)"
+                            >
+                                <span>MINING.com (Gold)</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+                <article
+                    id="story-216"
+                    class="story-card "
+                    data-pillar="industrial_minerals"
+                    data-pillar-accent="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Copper|Tungsten"
+                    data-search-text="gunnison and guardian partner to evaluate defence-grade copper-tungsten alloys gunnison copper and guardian metal resources have established a 24-month research framework to test specialised copper and tungsten alloy powders for military additive manufacturing. gunnison will supply cathode material from its johnson camp mine in arizona, while guardian contributes prospective tungsten concentrate from its nevada projects. strategic manufacturing collaborations aim to secure domestic us supply chains for critical defence applications and specialised metal powders. industrial minerals copper tungsten gunnison copper guardian metal resources johnson camp mine   the northern miner gunnison, guardian study metals for us defence"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Industrial Minerals</span>
+                                <span class="impact-badge impact-medium">MEDIUM</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T20:30:00+00:00">1 Dec 2026, 07:30 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://www.northernminer.com/news/gunnison-guardian-study-metals-for-us-defence/1003898444/" target="_blank" rel="noopener noreferrer">
+                                Gunnison and Guardian partner to evaluate defence-grade copper-tungsten alloys
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Copper" title="Filter by Copper">
+                                Copper
+                            </button>
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Tungsten" title="Filter by Tungsten">
+                                Tungsten
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">Gunnison Copper</span>
+                            
+                            <span class="story-entity-tag">Guardian Metal Resources</span>
+                            
+                            <span class="story-entity-tag">Johnson Camp Mine</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Gunnison Copper and Guardian Metal Resources have established a 24-month research framework to test specialised copper and tungsten alloy powders for military additive manufacturing. Gunnison will supply cathode material from its Johnson Camp mine in Arizona, while Guardian contributes prospective tungsten concentrate from its Nevada projects.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Strategic manufacturing collaborations aim to secure domestic US supply chains for critical defence applications and specialised metal powders.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://www.northernminer.com/news/gunnison-guardian-study-metals-for-us-defence/1003898444/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="Gunnison, Guardian study metals for US defence (1 Dec 2026, 07:30 AEDT)"
+                            >
+                                <span>The Northern Miner</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+                <article
+                    id="story-217"
+                    class="story-card "
+                    data-pillar="industrial_minerals"
+                    data-pillar-accent="industrial_minerals"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Copper|Gold"
+                    data-search-text="artemis resources initiates frontier drilling programme in western australia artemis resources has commenced a 2,250-metre initial drilling programme targeting copper and gold mineralisation at the sharon dam prospect within the madura province, 440 kilometres east of kalgoorlie. backed by an $8 million placement, the junior explorer is testing high-risk, high-reward frontier targets beneath the nullarbor. successful greenfields exploration in underexplored undercover terranes offers transformative upside potential for junior resource equities. industrial minerals copper gold artemis resources   stockhead (resources) true width: true frontier exploration in western australia"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Industrial Minerals</span>
+                                <span class="impact-badge impact-watch">WATCH</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T19:55:31+00:00">1 Dec 2026, 06:55 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://stockhead.com.au/resources/true-width-true-frontier-exploration-in-western-australia/" target="_blank" rel="noopener noreferrer">
+                                Artemis Resources initiates frontier drilling programme in Western Australia
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Copper" title="Filter by Copper">
+                                Copper
+                            </button>
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Gold" title="Filter by Gold">
+                                Gold
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">Artemis Resources</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Artemis Resources has commenced a 2,250-metre initial drilling programme targeting copper and gold mineralisation at the Sharon Dam prospect within the Madura province, 440 kilometres east of Kalgoorlie. Backed by an $8 million placement, the junior explorer is testing high-risk, high-reward frontier targets beneath the Nullarbor.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Successful greenfields exploration in underexplored undercover terranes offers transformative upside potential for junior resource equities.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://stockhead.com.au/resources/true-width-true-frontier-exploration-in-western-australia/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="True Width: True frontier exploration in Western Australia (1 Dec 2026, 06:55 AEDT)"
+                            >
+                                <span>Stockhead (Resources)</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+                <article
+                    id="story-218"
+                    class="story-card "
+                    data-pillar="industrial_minerals"
+                    data-pillar-accent="industrial_minerals"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="crews lower caterpillar lhd underground at resolution copper project engineering teams from redpath usa and resolution copper successfully disassembled and transported a 52,000-pound caterpillar r1300 loader nearly 7,000 feet underground via no. 10 shaft in arizona. the heavy machinery was lowered in three modular sections to support ongoing underground development and exploration work on 68 level. complex logistical engineering feats are essential for advancing deep underground mine development and maintaining operational fleets in tier-1 orebodies. industrial minerals copper resolution copper redpath usa caterpillar   international mining cat r1300 lhd finds its way underground thanks to redpath usa, resolution copper collaboration"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Industrial Minerals</span>
+                                <span class="impact-badge impact-watch">WATCH</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T19:52:15+00:00">1 Dec 2026, 06:52 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://im-mining.com/2026/11/30/cat-r1300-lhd-finds-its-way-underground-thanks-to-redpath-usa-resolution-copper-collaboration/" target="_blank" rel="noopener noreferrer">
+                                Crews lower Caterpillar LHD underground at Resolution Copper project
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Copper" title="Filter by Copper">
+                                Copper
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">Resolution Copper</span>
+                            
+                            <span class="story-entity-tag">Redpath USA</span>
+                            
+                            <span class="story-entity-tag">Caterpillar</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Engineering teams from Redpath USA and Resolution Copper successfully disassembled and transported a 52,000-pound Caterpillar R1300 loader nearly 7,000 feet underground via No. 10 Shaft in Arizona. The heavy machinery was lowered in three modular sections to support ongoing underground development and exploration work on 68 Level.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Complex logistical engineering feats are essential for advancing deep underground mine development and maintaining operational fleets in Tier-1 orebodies.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://im-mining.com/2026/11/30/cat-r1300-lhd-finds-its-way-underground-thanks-to-redpath-usa-resolution-copper-collaboration/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="Cat R1300 LHD finds its way underground thanks to Redpath USA, Resolution Copper collaboration (1 Dec 2026, 06:52 AEDT)"
+                            >
+                                <span>International Mining</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+                <article
+                    id="story-219"
+                    class="story-card "
+                    data-pillar="industrial_minerals"
+                    data-pillar-accent="industrial_minerals"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Tungsten|Tin|Gold|Copper"
+                    data-search-text="explorers revive historical mining districts across far north queensland modern exploration programmes are breathing new life into historical mining districts in far north queensland, targeting gold, tin, tungsten, silver, and copper. companies including eq resources, tungsten mining, and tartana minerals are advancing brownfield assets to capitalise on renewed demand for critical minerals and precious metals. targeted brownfield exploration in established australian mining provinces provides rapid pathways to rebuild domestic critical mineral and base metal inventories. industrial minerals tungsten tin gold copper eq resources tungsten mining tartana minerals   stockhead (resources) explorers breathe new life into far north queensland’s forgotten mining districts"
+                >
+                    
+                    <div class="story-card-top">
+                        <div class="story-meta-bar">
+                            <div class="story-badges-left">
+                                <span class="pillar-badge">Industrial Minerals</span>
+                                <span class="impact-badge impact-watch">WATCH</span>
+                            </div>
+                            <time class="story-timestamp" datetime="2026-11-30T19:40:43+00:00">1 Dec 2026, 06:40 AEDT</time>
+                        </div>
+
+                        <h3 class="story-headline">
+                            <a href="https://stockhead.com.au/resources/explorers-breathe-new-life-into-far-north-queenslands-forgotten-mining-districts/" target="_blank" rel="noopener noreferrer">
+                                Explorers revive historical mining districts across Far North Queensland
+                            </a>
+                        </h3>
+
+                        
+                        <div class="story-tags-row">
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Tungsten" title="Filter by Tungsten">
+                                Tungsten
+                            </button>
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Tin" title="Filter by Tin">
+                                Tin
+                            </button>
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Gold" title="Filter by Gold">
+                                Gold
+                            </button>
+                            
+                            <button type="button" class="story-commodity-chip" data-commodity="Copper" title="Filter by Copper">
+                                Copper
+                            </button>
+                            
+                            
+                            <span class="story-entity-tag">EQ Resources</span>
+                            
+                            <span class="story-entity-tag">Tungsten Mining</span>
+                            
+                            <span class="story-entity-tag">Tartana Minerals</span>
+                            
+                        </div>
+                        
+
+                        <p class="story-summary">Modern exploration programmes are breathing new life into historical mining districts in Far North Queensland, targeting gold, tin, tungsten, silver, and copper. Companies including EQ Resources, Tungsten Mining, and Tartana Minerals are advancing brownfield assets to capitalise on renewed demand for critical minerals and precious metals.</p>
+
+                        
+                        <div class="why-it-matters-box">
+                            <span class="why-label">Why it matters:</span>
+                            <span class="why-text">Targeted brownfield exploration in established Australian mining provinces provides rapid pathways to rebuild domestic critical mineral and base metal inventories.</span>
+                        </div>
+                        
+                    </div>
+
+                    <footer class="story-footer">
+                        <div class="sources-list">
+                            
+                            <span class="source-label">Source:</span>
+                            
+
+                            
+                            <a
+                                href="https://stockhead.com.au/resources/explorers-breathe-new-life-into-far-north-queenslands-forgotten-mining-districts/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-pill"
+                                title="Explorers breathe new life into Far North Queensland’s forgotten mining districts (1 Dec 2026, 06:40 AEDT)"
+                            >
+                                <span>Stockhead (Resources)</span>
+                                <span class="source-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                            
+                        </div>
+                    </footer>
+                </article>
+                
+            </div>
+
+            <!-- Shown dynamically when active client-side filters match 0 cards -->
+            <div id="noMatchingStories" class="empty-state-card" hidden>
+                <h3 class="empty-state-title">No developments match your active filter criteria</h3>
+                <p class="empty-state-copy">
+                    Try clearing the search term, switching back to All Developments, or disabling the High Impact Only filter.
+                </p>
+                <button type="button" class="utility-btn" data-action="reset-filters">Reset All Filters</button>
+            </div>
+
+            
+        </main>
+
+        <footer class="editorial-footer">
+            <span>Latest Minerals News &middot; Automated RSS Ingestion &amp; Gemini Summariser</span>
+            <span>Strict URL, GUID &amp; Title-Stem Deduplication &middot; Australian English Edition</span>
+        </footer>
+    </div>
+
+    
+<script>
+/**
+ * Mining & Critical Minerals Intelligence Pulse — Client Interaction Controller
+ *
+ * Why a single vanilla JS controller powers both Dashboard & Standalone HTML:
+ * - Keeping zero external JS runtime dependencies guarantees that exported
+ *   standalone `.html` briefings work 100% offline from disk or email attachments
+ *   with identical filtering, search, commodity tag drills, and dark mode.
+ * - Server-connected actions (Scan Now polling, Edition switching, Source toggling)
+ *   progressively enhance when their DOM controls are present in Flask mode.
+ */
+
+(function () {
+    "use strict";
+
+    const THEME_STORAGE_KEY = "miningPulseTheme";
+
+    /**
+     * Active client-side filter state across pillar tabs, materiality, commodity
+     * tag chips, and instant full-text search.
+     */
+    const filterState = {
+        pillar: "all",
+        alertsOnly: false,
+        highImpactOnly: false,
+        commodity: null,
+        query: ""
+    };
+
+    let scanPollTimer = null;
+
+    /**
+     * Safely read a key from localStorage without throwing in restricted `file://`
+     * standalone contexts.
+     * @param {string} key - Storage key to retrieve.
+     * @returns {string|null} Stored value or null if unavailable.
+     */
+    function safeGetStorage(key) {
+        try {
+            return window.localStorage.getItem(key);
+        } catch (_err) {
+            return null;
+        }
+    }
+
+    /**
+     * Safely persist a key-value pair to localStorage.
+     * @param {string} key - Storage key to write.
+     * @param {string} value - Value to store.
+     * @returns {void}
+     */
+    function safeSetStorage(key, value) {
+        try {
+            window.localStorage.setItem(key, value);
+        } catch (_err) {
+            /* Ignore storage errors in sandboxed standalone viewers */
+        }
+    }
+
+    /**
+     * Apply either "light" or "dark" editorial theme to the root document element
+     * and synchronise the toggle button copy.
+     * @param {string} theme - Target theme ("light" or "dark").
+     * @param {boolean} persist - Whether to save the user's preference.
+     * @returns {void}
+     */
+    function applyTheme(theme, persist) {
+        const normalisedTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalisedTheme);
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.setAttribute("aria-pressed", normalisedTheme === "dark" ? "true" : "false");
+            themeBtn.textContent = normalisedTheme === "dark" ? "☀ Light Desk" : "☾ Night Desk";
+        }
+
+        if (persist) {
+            safeSetStorage(THEME_STORAGE_KEY, normalisedTheme);
+        }
+    }
+
+    /**
+     * Initialise theme preference from localStorage (falling back to warm editorial
+     * light palette by default as specified for the briefing aesthetic).
+     * @returns {void}
+     */
+    function initTheme() {
+        const savedTheme = safeGetStorage(THEME_STORAGE_KEY);
+        applyTheme(savedTheme || "light", false);
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", function () {
+                const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(currentTheme === "dark" ? "light" : "dark", true);
+            });
+        }
+    }
+
+    /**
+     * Evaluate whether a story card matches the secondary filters (High Impact,
+     * active commodity tag, and search query), independent of pillar selection,
+     * so pillar tabs can display accurate live counts!
+     * @param {HTMLElement} card - Story card DOM element.
+     * @returns {boolean} True when the card passes non-pillar filters.
+     */
+    function matchesSecondaryFilters(card) {
+        if (filterState.alertsOnly) {
+            if (card.getAttribute("data-alert") !== "true") {
+                return false;
+            }
+        }
+
+        if (filterState.highImpactOnly) {
+            const impact = card.getAttribute("data-impact") || "";
+            if (impact !== "High") {
+                return false;
+            }
+        }
+
+        if (filterState.commodity) {
+            const rawCommodities = card.getAttribute("data-commodities") || "";
+            const commodities = rawCommodities.split("|").filter(Boolean);
+            const targetLower = filterState.commodity.toLowerCase();
+            const hasCommodity = commodities.some(function (c) {
+                return c.toLowerCase() === targetLower;
+            });
+            if (!hasCommodity) {
+                return false;
+            }
+        }
+
+        if (filterState.query) {
+            const searchable = card.getAttribute("data-search-text") || "";
+            if (searchable.indexOf(filterState.query) === -1) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Apply the current `filterState` across all `.story-card` elements, updating
+     * pillar tab counts, active visual states, visible result totals, and empty-filter
+     * messaging in a single synchronous pass.
+     * @returns {void}
+     */
+    function applyStoryFilters() {
+        const cards = Array.prototype.slice.call(document.querySelectorAll(".story-card"));
+        if (cards.length === 0) {
+            return;
+        }
+
+        const pillarCounts = {
+            all: 0,
+            critical_minerals: 0,
+            gold: 0,
+            industrial_minerals: 0,
+            mining_broad: 0
+        };
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const cardPillar = card.getAttribute("data-pillar") || "mining_broad";
+            const passesSecondary = matchesSecondaryFilters(card);
+
+            if (passesSecondary) {
+                pillarCounts.all += 1;
+                if (Object.prototype.hasOwnProperty.call(pillarCounts, cardPillar)) {
+                    pillarCounts[cardPillar] += 1;
+                }
+            }
+
+            const passesPillar = filterState.pillar === "all" || cardPillar === filterState.pillar;
+            const isVisible = passesSecondary && passesPillar;
+
+            card.hidden = !isVisible;
+            if (isVisible) {
+                visibleCount += 1;
+            }
+        });
+
+        /* Synchronise Pillar Filter Tabs & Live Counts */
+        document.querySelectorAll(".pillar-tab").forEach(function (tab) {
+            const tabPillar = tab.getAttribute("data-pillar") || "all";
+            const isActive = tabPillar === filterState.pillar;
+            tab.classList.toggle("is-active", isActive);
+            tab.setAttribute("aria-selected", isActive ? "true" : "false");
+
+            const countEl = tab.querySelector(".tab-count");
+            if (countEl && Object.prototype.hasOwnProperty.call(pillarCounts, tabPillar)) {
+                countEl.textContent = String(pillarCounts[tabPillar]);
+            }
+        });
+
+        /* Synchronise Executive Briefing Sector Pulse Cards active highlight */
+        document.querySelectorAll(".sector-pulse-card").forEach(function (pulseCard) {
+            const pulsePillar = pulseCard.getAttribute("data-pillar-target") || "";
+            pulseCard.classList.toggle("is-active-filter", pulsePillar === filterState.pillar);
+        });
+
+        /* Synchronise News Alerts & High Impact button states */
+        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
+        if (alertsOnlyBtn) {
+            alertsOnlyBtn.setAttribute("aria-pressed", filterState.alertsOnly ? "true" : "false");
+        }
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.textContent = filterState.alertsOnly
+                ? "Showing Alerts Only (Show All)"
+                : "Filter Feed to Alerts";
+        }
+
+        const highImpactBtn = document.getElementById("highImpactToggle");
+        if (highImpactBtn) {
+            highImpactBtn.setAttribute("aria-pressed", filterState.highImpactOnly ? "true" : "false");
+        }
+
+        /* Synchronise Commodity Tag Chips in Toolbar */
+        document.querySelectorAll(".commodity-filter-chip").forEach(function (chip) {
+            const chipCommodity = chip.getAttribute("data-commodity") || "";
+            const isChipActive =
+                filterState.commodity !== null &&
+                chipCommodity.toLowerCase() === filterState.commodity.toLowerCase();
+            chip.classList.toggle("is-active", isChipActive);
+            chip.setAttribute("aria-pressed", isChipActive ? "true" : "false");
+        });
+
+        /* Update Visible Counter & Reset Button */
+        const visibleCountEl = document.getElementById("visibleStoryCount");
+        if (visibleCountEl) {
+            visibleCountEl.textContent =
+                "Showing " + visibleCount + " of " + cards.length + " developments";
+        }
+
+        const hasActiveFilter =
+            filterState.pillar !== "all" ||
+            filterState.alertsOnly ||
+            filterState.highImpactOnly ||
+            filterState.commodity !== null ||
+            filterState.query.length > 0;
+
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        if (resetBtn) {
+            resetBtn.hidden = !hasActiveFilter;
+        }
+
+        const searchClearBtn = document.getElementById("searchClearBtn");
+        if (searchClearBtn) {
+            searchClearBtn.hidden = filterState.query.length === 0;
+        }
+
+        /* Toggle Zero-Match Filter Empty Card */
+        const noMatchCard = document.getElementById("noMatchingStories");
+        if (noMatchCard) {
+            noMatchCard.hidden = visibleCount > 0;
+        }
+    }
+
+    /**
+     * Reset all story filters back to the full unfiltered edition view.
+     * @returns {void}
+     */
+    function resetAllFilters() {
+        filterState.pillar = "all";
+        filterState.alertsOnly = false;
+        filterState.highImpactOnly = false;
+        filterState.commodity = null;
+        filterState.query = "";
+
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.value = "";
+        }
+
+        applyStoryFilters();
+    }
+
+    /**
+     * Bind event listeners for Pillar Tabs, Sector Pulse Cards, High Impact toggle,
+     * Commodity Tag Chips (both toolbar and card-inline), and Instant Search.
+     * @returns {void}
+     */
+    function initFilterControls() {
+        document.querySelectorAll(".pillar-tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                filterState.pillar = tab.getAttribute("data-pillar") || "all";
+                applyStoryFilters();
+            });
+        });
+
+        /* Clicking a Sector Pulse Card toggles quick-filtering to that pillar */
+        document.querySelectorAll(".sector-pulse-card").forEach(function (pulseCard) {
+            pulseCard.addEventListener("click", function () {
+                const targetPillar = pulseCard.getAttribute("data-pillar-target");
+                if (!targetPillar) {
+                    return;
+                }
+                filterState.pillar = filterState.pillar === targetPillar ? "all" : targetPillar;
+                applyStoryFilters();
+            });
+        });
+
+        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
+        if (alertsOnlyBtn) {
+            alertsOnlyBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        /* Clicking a monitored watchlist target chip searches for that company/project */
+        document.querySelectorAll(".watchlist-target-chip").forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                const targetQuery = (chip.getAttribute("data-watchlist-query") || "").trim();
+                if (!targetQuery) {
+                    return;
+                }
+                const searchBox = document.getElementById("storySearchInput");
+                if (filterState.query === targetQuery.toLowerCase()) {
+                    filterState.query = "";
+                    if (searchBox) {
+                        searchBox.value = "";
+                    }
+                } else {
+                    filterState.pillar = "all";
+                    filterState.query = targetQuery.toLowerCase();
+                    if (searchBox) {
+                        searchBox.value = targetQuery;
+                    }
+                }
+                applyStoryFilters();
+            });
+        });
+
+        /* Ensure 'Read summary ↓' jump links reveal the target card even if another filter hid it */
+        document.querySelectorAll("[data-jump-card]").forEach(function (jumpLink) {
+            jumpLink.addEventListener("click", function () {
+                const cardId = jumpLink.getAttribute("data-jump-card");
+                const targetCard = cardId ? document.getElementById(cardId) : null;
+                if (targetCard && targetCard.hidden) {
+                    resetAllFilters();
+                }
+            });
+        });
+
+        const highImpactBtn = document.getElementById("highImpactToggle");
+        if (highImpactBtn) {
+            highImpactBtn.addEventListener("click", function () {
+                filterState.highImpactOnly = !filterState.highImpactOnly;
+                applyStoryFilters();
+            });
+        }
+
+        /* Toolbar commodity filter chips */
+        document.querySelectorAll(".commodity-filter-chip").forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                const selected = chip.getAttribute("data-commodity") || "";
+                if (!selected) {
+                    return;
+                }
+                if (
+                    filterState.commodity &&
+                    filterState.commodity.toLowerCase() === selected.toLowerCase()
+                ) {
+                    filterState.commodity = null;
+                } else {
+                    filterState.commodity = selected;
+                }
+                applyStoryFilters();
+            });
+        });
+
+        /* Inline commodity chips inside Story Cards also drill into that commodity */
+        document.querySelectorAll(".story-commodity-chip").forEach(function (inlineChip) {
+            inlineChip.addEventListener("click", function () {
+                const selected = inlineChip.getAttribute("data-commodity") || "";
+                if (!selected) {
+                    return;
+                }
+                if (
+                    filterState.commodity &&
+                    filterState.commodity.toLowerCase() === selected.toLowerCase()
+                ) {
+                    filterState.commodity = null;
+                } else {
+                    filterState.commodity = selected;
+                }
+                applyStoryFilters();
+            });
+        });
+
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                filterState.query = searchInput.value.trim().toLowerCase();
+                applyStoryFilters();
+            });
+        }
+
+        const searchClearBtn = document.getElementById("searchClearBtn");
+        if (searchClearBtn && searchInput) {
+            searchClearBtn.addEventListener("click", function () {
+                searchInput.value = "";
+                filterState.query = "";
+                searchInput.focus();
+                applyStoryFilters();
+            });
+        }
+
+        document.querySelectorAll("[data-action='reset-filters']").forEach(function (btn) {
+            btn.addEventListener("click", resetAllFilters);
+        });
+    }
+
+    /**
+     * Wire up the collapsible Feed Health & Sources drawer and, when running inside
+     * the interactive Flask dashboard, the per-source enable/disable toggle buttons.
+     * @returns {void}
+     */
+    function initFeedHealthDrawer() {
+        const drawerToggle = document.getElementById("feedHealthToggleBtn");
+        const drawer = document.getElementById("feedHealthDrawer");
+
+        if (drawerToggle && drawer) {
+            drawerToggle.addEventListener("click", function () {
+                const willOpen = drawer.hidden;
+                drawer.hidden = !willOpen;
+                drawerToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            });
+        }
+
+        /* Source enable/disable toggles (present in Flask dashboard mode) */
+        document.querySelectorAll(".source-toggle-btn").forEach(function (btn) {
+            btn.addEventListener("click", async function () {
+                const sourceId = btn.getAttribute("data-source-id");
+                if (!sourceId) {
+                    return;
+                }
+
+                btn.disabled = true;
+                try {
+                    const response = await fetch("/api/sources/toggle", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ sourceId: sourceId })
+                    });
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+                    const payload = await response.json();
+                    const isEnabled = Boolean(payload.enabled);
+                    btn.setAttribute("data-enabled", isEnabled ? "true" : "false");
+                    btn.textContent = isEnabled ? "Enabled" : "Paused";
+
+                    const enabledCounter = document.getElementById("enabledSourcesCount");
+                    if (enabledCounter && typeof payload.enabledCount === "number") {
+                        enabledCounter.textContent = String(payload.enabledCount);
+                    }
+                } catch (err) {
+                    console.error("Failed to toggle source status:", err);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    }
+
+    /**
+     * Wire up the Edition Archive `<select>` dropdown for 1-click historical switching
+     * across both Flask query routes (`/?run_id=N`) and static GitHub Pages builds
+     * (`data-static-url` pointing to pre-rendered `editions/edition_N.html` files).
+     * @returns {void}
+     */
+    function initEditionSelector() {
+        const editionSelect = document.getElementById("editionSelect");
+        if (!editionSelect) {
+            return;
+        }
+        editionSelect.addEventListener("change", function () {
+            const selectedOption = editionSelect.options[editionSelect.selectedIndex];
+            const staticUrl = selectedOption ? selectedOption.getAttribute("data-static-url") : null;
+            if (staticUrl) {
+                window.location.href = staticUrl;
+                return;
+            }
+            const runId = editionSelect.value;
+            if (runId) {
+                window.location.href = "/?run_id=" + encodeURIComponent(runId);
+            } else {
+                window.location.href = "/";
+            }
+        });
+    }
+
+    /**
+     * Map pipeline stage names to an intuitive progress bar percentage so analysts
+     * receive clear visual feedback while feeds are polled and summarised.
+     * @param {string} stage - Current backend pipeline stage label.
+     * @returns {number} Percentage width between 12 and 100.
+     */
+    function computeStageProgressPercent(stage) {
+        const lower = (stage || "").toLowerCase();
+        if (lower.indexOf("init") !== -1 || lower.indexOf("source") !== -1) {
+            return 14;
+        }
+        if (lower.indexOf("fetch") !== -1 || lower.indexOf("poll") !== -1) {
+            return 32;
+        }
+        if (lower.indexOf("dedup") !== -1 || lower.indexOf("filter") !== -1) {
+            return 48;
+        }
+        if (lower.indexOf("enrich") !== -1 || lower.indexOf("article") !== -1) {
+            return 64;
+        }
+        if (lower.indexOf("summar") !== -1 || lower.indexOf("gemini") !== -1 || lower.indexOf("analys") !== -1) {
+            return 84;
+        }
+        if (lower.indexOf("render") !== -1 || lower.indexOf("report") !== -1) {
+            return 95;
+        }
+        if (lower.indexOf("complet") !== -1 || lower.indexOf("done") !== -1) {
+            return 100;
+        }
+        return 25;
+    }
+
+    /**
+     * Update the live scan progress banner DOM elements from `/api/scan/status`.
+     * @param {{running: boolean, stage: string, detail: string, lastRunId: number|null, error: string|null}} status - Backend status payload.
+     * @returns {void}
+     */
+    function renderScanProgress(status) {
+        const panel = document.getElementById("scanProgressPanel");
+        const stageEl = document.getElementById("scanStageLabel");
+        const detailEl = document.getElementById("scanDetailLabel");
+        const fillEl = document.getElementById("scanProgressFill");
+        const scanBtn = document.getElementById("scanNowBtn");
+        const errorBox = document.getElementById("scanErrorBanner");
+
+        if (status.error && errorBox) {
+            errorBox.textContent = "Scan error: " + status.error;
+            errorBox.hidden = false;
+        }
+
+        if (status.running) {
+            if (panel) {
+                panel.hidden = false;
+            }
+            if (scanBtn) {
+                scanBtn.disabled = true;
+                scanBtn.textContent = "Scanning Feeds…";
+            }
+            if (stageEl) {
+                stageEl.textContent = status.stage || "Scanning";
+            }
+            if (detailEl) {
+                detailEl.textContent = status.detail || "Polling verified mining RSS feeds…";
+            }
+            if (fillEl) {
+                fillEl.style.width = computeStageProgressPercent(status.stage) + "%";
+            }
+        } else {
+            if (scanBtn) {
+                scanBtn.disabled = false;
+                scanBtn.textContent = "↻ Scan Now";
+            }
+        }
+    }
+
+    /**
+     * Poll `/api/scan/status` until the background pipeline completes, then navigate
+     * directly to the refreshed dashboard view.
+     * @returns {void}
+     */
+    function startScanPolling() {
+        if (scanPollTimer !== null) {
+            return;
+        }
+
+        scanPollTimer = window.setInterval(async function () {
+            try {
+                const resp = await fetch("/api/scan/status", { cache: "no-store" });
+                if (!resp.ok) {
+                    return;
+                }
+                const status = await resp.json();
+                renderScanProgress(status);
+
+                if (!status.running) {
+                    window.clearInterval(scanPollTimer);
+                    scanPollTimer = null;
+
+                    if (!status.error) {
+                        /* Reload root so the latest edition (or delta banner) renders cleanly */
+                        window.location.href = "/";
+                    } else {
+                        const panel = document.getElementById("scanProgressPanel");
+                        if (panel) {
+                            panel.hidden = true;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Status poll failed:", err);
+            }
+        }, 1000);
+    }
+
+    /**
+     * Wire up the primary "Scan Now" button and resume status polling automatically
+     * if a background scan was already underway when the page loaded.
+     * @returns {void}
+     */
+    function initScanTrigger() {
+        const scanBtn = document.getElementById("scanNowBtn");
+        if (!scanBtn) {
+            return;
+        }
+
+        scanBtn.addEventListener("click", async function () {
+            const errorBox = document.getElementById("scanErrorBanner");
+            if (errorBox) {
+                errorBox.hidden = true;
+            }
+
+            renderScanProgress({
+                running: true,
+                stage: "Initialising",
+                detail: "Starting mining intelligence scan pipeline…",
+                lastRunId: null,
+                error: null
+            });
+
+            try {
+                const resp = await fetch("/api/scan", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({})
+                });
+
+                /* Both 200/202 (started) and 409 (already running) attach live status polling */
+                if (resp.ok || resp.status === 409) {
+                    const initialStatus = await resp.json();
+                    renderScanProgress(initialStatus);
+                    startScanPolling();
+                } else {
+                    const errPayload = await resp.json().catch(function () {
+                        return { error: "HTTP " + resp.status };
+                    });
+                    renderScanProgress({
+                        running: false,
+                        stage: "Failed",
+                        detail: "",
+                        lastRunId: null,
+                        error: errPayload.error || "Unable to start scan."
+                    });
+                }
+            } catch (err) {
+                renderScanProgress({
+                    running: false,
+                    stage: "Failed",
+                    detail: "",
+                    lastRunId: null,
+                    error: err && err.message ? err.message : "Network error starting scan."
+                });
+            }
+        });
+
+        if (window.__INITIAL_SCAN_RUNNING__ === true) {
+            startScanPolling();
+        }
+    }
+
+    /**
+     * Initialise all interactive modules once DOM parsing completes.
+     * @returns {void}
+     */
+    function bootstrapApp() {
+        initTheme();
+        initFilterControls();
+        initFeedHealthDrawer();
+        initEditionSelector();
+        initScanTrigger();
+        applyStoryFilters();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+        bootstrapApp();
+    }
+})();
+
+</script>
+
+</body>
+</html>
