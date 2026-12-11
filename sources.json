@@ -102,5 +102,13 @@
         "region": "Global",
         "defaultFocus": "Critical Minerals & Gold Strategy",
         "enabled": true
+    },
+    {
+        "id": "investor-news",
+        "name": "InvestorNews (CMI)",
+        "url": "https://investornews.com/feed/",
+        "region": "Global",
+        "defaultFocus": "Critical Minerals & Rare Earths",
+        "enabled": true
     }
 ]
