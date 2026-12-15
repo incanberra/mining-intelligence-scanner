@@ -137,6 +137,8 @@ DEFAULT_WATCHLIST: list[dict] = [
     {"id": "energy-fuels", "label": "Energy Fuels", "type": "Company", "aliases": ["Energy Fuels", "Energy Fuels Inc"]},
     {"id": "mp-materials", "label": "MP Materials", "type": "Company", "aliases": ["MP Materials"]},
     {"id": "mountain-pass", "label": "Mountain Pass", "type": "Project", "aliases": ["Mountain Pass"]},
+    {"id": "carester", "label": "Carester", "type": "Company", "aliases": ["Carester"]},
+    {"id": "caremag", "label": "Caremag", "type": "Project", "aliases": ["Caremag"]},
 ]
 
 

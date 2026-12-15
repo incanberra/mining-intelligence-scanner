@@ -85,5 +85,21 @@
         "aliases": [
             "Mountain Pass"
         ]
+    },
+    {
+        "id": "carester",
+        "label": "Carester",
+        "type": "Company",
+        "aliases": [
+            "Carester"
+        ]
+    },
+    {
+        "id": "caremag",
+        "label": "Caremag",
+        "type": "Project",
+        "aliases": [
+            "Caremag"
+        ]
     }
 ]

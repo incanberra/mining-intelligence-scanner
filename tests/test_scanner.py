@@ -462,6 +462,10 @@ class TestSummariserFastPathAndRendererAndFlask(unittest.TestCase):
             matchWatchlistAlerts(["MP Materials and Energy Fuels sign domestic rare earth separation agreement"]),
             ["Energy Fuels", "MP Materials"],
         )
+        self.assertEqual(
+            matchWatchlistAlerts(["Carester advances Caremag rare earth recycling and separation plant in Lacq"]),
+            ["Carester", "Caremag"],
+        )
 
     def testRenderStandaloneReportGeneratesSelfContainedHtml(self) -> None:
         from renderer import renderStandaloneReport
