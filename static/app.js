@@ -1,12 +1,8 @@
 /**
- * Mining & Critical Minerals Intelligence Pulse — Client Interaction Controller
+ * Latest Minerals News — Client Interaction Controller
  *
- * Why a single vanilla JS controller powers both Dashboard & Standalone HTML:
- * - Keeping zero external JS runtime dependencies guarantees that exported
- *   standalone `.html` briefings work 100% offline from disk or email attachments
- *   with identical filtering, search, commodity tag drills, and dark mode.
- * - Server-connected actions (Scan Now polling, Edition switching, Source toggling)
- *   progressively enhance when their DOM controls are present in Flask mode.
+ * Powers both the live Flask dashboard and standalone/GitHub Pages HTML builds
+ * with zero external JS dependencies.
  */
 
 (function () {
@@ -14,26 +10,15 @@
 
     const THEME_STORAGE_KEY = "miningPulseTheme";
 
-    /**
-     * Active client-side filter state across pillar tabs, materiality, commodity
-     * tag chips, and instant full-text search.
-     */
     const filterState = {
         pillar: "all",
         alertsOnly: false,
         highImpactOnly: false,
-        commodity: null,
         query: ""
     };
 
     let scanPollTimer = null;
 
-    /**
-     * Safely read a key from localStorage without throwing in restricted `file://`
-     * standalone contexts.
-     * @param {string} key - Storage key to retrieve.
-     * @returns {string|null} Stored value or null if unavailable.
-     */
     function safeGetStorage(key) {
         try {
             return window.localStorage.getItem(key);
@@ -42,111 +27,56 @@
         }
     }
 
-    /**
-     * Safely persist a key-value pair to localStorage.
-     * @param {string} key - Storage key to write.
-     * @param {string} value - Value to store.
-     * @returns {void}
-     */
     function safeSetStorage(key, value) {
         try {
             window.localStorage.setItem(key, value);
-        } catch (_err) {
-            /* Ignore storage errors in sandboxed standalone viewers */
-        }
+        } catch (_err) {}
     }
 
-    /**
-     * Apply either "light" or "dark" editorial theme to the root document element
-     * and synchronise the toggle button copy.
-     * @param {string} theme - Target theme ("light" or "dark").
-     * @param {boolean} persist - Whether to save the user's preference.
-     * @returns {void}
-     */
     function applyTheme(theme, persist) {
-        const normalisedTheme = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", normalisedTheme);
+        const normalised = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalised);
 
         const themeBtn = document.getElementById("themeToggleBtn");
         if (themeBtn) {
-            themeBtn.setAttribute("aria-pressed", normalisedTheme === "dark" ? "true" : "false");
-            themeBtn.textContent = normalisedTheme === "dark" ? "☀ Light Desk" : "☾ Night Desk";
+            themeBtn.setAttribute("aria-pressed", normalised === "dark" ? "true" : "false");
+            themeBtn.textContent = normalised === "dark" ? "Light desk" : "Night desk";
         }
 
         if (persist) {
-            safeSetStorage(THEME_STORAGE_KEY, normalisedTheme);
+            safeSetStorage(THEME_STORAGE_KEY, normalised);
         }
     }
 
-    /**
-     * Initialise theme preference from localStorage (falling back to warm editorial
-     * light palette by default as specified for the briefing aesthetic).
-     * @returns {void}
-     */
     function initTheme() {
-        const savedTheme = safeGetStorage(THEME_STORAGE_KEY);
-        applyTheme(savedTheme || "light", false);
-
+        applyTheme(safeGetStorage(THEME_STORAGE_KEY) || "light", false);
         const themeBtn = document.getElementById("themeToggleBtn");
         if (themeBtn) {
             themeBtn.addEventListener("click", function () {
-                const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-                applyTheme(currentTheme === "dark" ? "light" : "dark", true);
+                const current = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(current === "dark" ? "light" : "dark", true);
             });
         }
     }
 
-    /**
-     * Evaluate whether a story card matches the secondary filters (High Impact,
-     * active commodity tag, and search query), independent of pillar selection,
-     * so pillar tabs can display accurate live counts!
-     * @param {HTMLElement} card - Story card DOM element.
-     * @returns {boolean} True when the card passes non-pillar filters.
-     */
     function matchesSecondaryFilters(card) {
-        if (filterState.alertsOnly) {
-            if (card.getAttribute("data-alert") !== "true") {
-                return false;
-            }
+        if (filterState.alertsOnly && card.getAttribute("data-alert") !== "true") {
+            return false;
         }
-
-        if (filterState.highImpactOnly) {
-            const impact = card.getAttribute("data-impact") || "";
-            if (impact !== "High") {
-                return false;
-            }
+        if (filterState.highImpactOnly && card.getAttribute("data-impact") !== "High") {
+            return false;
         }
-
-        if (filterState.commodity) {
-            const rawCommodities = card.getAttribute("data-commodities") || "";
-            const commodities = rawCommodities.split("|").filter(Boolean);
-            const targetLower = filterState.commodity.toLowerCase();
-            const hasCommodity = commodities.some(function (c) {
-                return c.toLowerCase() === targetLower;
-            });
-            if (!hasCommodity) {
-                return false;
-            }
-        }
-
         if (filterState.query) {
-            const searchable = card.getAttribute("data-search-text") || "";
-            if (searchable.indexOf(filterState.query) === -1) {
+            const blob = card.getAttribute("data-search-text") || "";
+            if (blob.indexOf(filterState.query) === -1) {
                 return false;
             }
         }
-
         return true;
     }
 
-    /**
-     * Apply the current `filterState` across all `.story-card` elements, updating
-     * pillar tab counts, active visual states, visible result totals, and empty-filter
-     * messaging in a single synchronous pass.
-     * @returns {void}
-     */
     function applyStoryFilters() {
-        const cards = Array.prototype.slice.call(document.querySelectorAll(".story-card"));
+        const cards = Array.prototype.slice.call(document.querySelectorAll(".story-entry"));
         if (cards.length === 0) {
             return;
         }
@@ -174,60 +104,47 @@
 
             const passesPillar = filterState.pillar === "all" || cardPillar === filterState.pillar;
             const isVisible = passesSecondary && passesPillar;
-
             card.hidden = !isVisible;
             if (isVisible) {
                 visibleCount += 1;
             }
         });
 
-        /* Synchronise Pillar Filter Tabs & Live Counts */
-        document.querySelectorAll(".pillar-tab").forEach(function (tab) {
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
             const tabPillar = tab.getAttribute("data-pillar") || "all";
-            const isActive = tabPillar === filterState.pillar;
-            tab.classList.toggle("is-active", isActive);
-            tab.setAttribute("aria-selected", isActive ? "true" : "false");
-
-            const countEl = tab.querySelector(".tab-count");
+            const active = tabPillar === filterState.pillar;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", active ? "true" : "false");
+            const countEl = tab.querySelector(".tab-num");
             if (countEl && Object.prototype.hasOwnProperty.call(pillarCounts, tabPillar)) {
                 countEl.textContent = String(pillarCounts[tabPillar]);
             }
         });
 
-        /* Synchronise Executive Briefing Sector Pulse Cards active highlight */
-        document.querySelectorAll(".sector-pulse-card").forEach(function (pulseCard) {
-            const pulsePillar = pulseCard.getAttribute("data-pillar-target") || "";
-            pulseCard.classList.toggle("is-active-filter", pulsePillar === filterState.pillar);
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.classList.toggle("is-active", col.getAttribute("data-pillar-target") === filterState.pillar);
         });
 
-        /* Synchronise News Alerts & High Impact button states */
-        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
-        if (alertsOnlyBtn) {
-            alertsOnlyBtn.setAttribute("aria-pressed", filterState.alertsOnly ? "true" : "false");
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            const q = (link.getAttribute("data-watch-query") || "").toLowerCase();
+            link.classList.toggle("is-active", q.length > 0 && filterState.query === q);
+        });
+
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.checked = filterState.highImpactOnly;
+        }
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.checked = filterState.alertsOnly;
         }
         const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
         if (filterToAlertsBtn) {
             filterToAlertsBtn.textContent = filterState.alertsOnly
-                ? "Showing Alerts Only (Show All)"
-                : "Filter Feed to Alerts";
+                ? "Showing alerts only (show all)"
+                : "Filter feed to alerts";
         }
 
-        const highImpactBtn = document.getElementById("highImpactToggle");
-        if (highImpactBtn) {
-            highImpactBtn.setAttribute("aria-pressed", filterState.highImpactOnly ? "true" : "false");
-        }
-
-        /* Synchronise Commodity Tag Chips in Toolbar */
-        document.querySelectorAll(".commodity-filter-chip").forEach(function (chip) {
-            const chipCommodity = chip.getAttribute("data-commodity") || "";
-            const isChipActive =
-                filterState.commodity !== null &&
-                chipCommodity.toLowerCase() === filterState.commodity.toLowerCase();
-            chip.classList.toggle("is-active", isChipActive);
-            chip.setAttribute("aria-pressed", isChipActive ? "true" : "false");
-        });
-
-        /* Update Visible Counter & Reset Button */
         const visibleCountEl = document.getElementById("visibleStoryCount");
         if (visibleCountEl) {
             visibleCountEl.textContent =
@@ -238,7 +155,6 @@
             filterState.pillar !== "all" ||
             filterState.alertsOnly ||
             filterState.highImpactOnly ||
-            filterState.commodity !== null ||
             filterState.query.length > 0;
 
         const resetBtn = document.getElementById("resetFiltersBtn");
@@ -246,66 +162,52 @@
             resetBtn.hidden = !hasActiveFilter;
         }
 
-        const searchClearBtn = document.getElementById("searchClearBtn");
-        if (searchClearBtn) {
-            searchClearBtn.hidden = filterState.query.length === 0;
-        }
-
-        /* Toggle Zero-Match Filter Empty Card */
-        const noMatchCard = document.getElementById("noMatchingStories");
-        if (noMatchCard) {
-            noMatchCard.hidden = visibleCount > 0;
+        const noMatchEl = document.getElementById("noMatchingStories");
+        if (noMatchEl) {
+            noMatchEl.hidden = visibleCount > 0;
         }
     }
 
-    /**
-     * Reset all story filters back to the full unfiltered edition view.
-     * @returns {void}
-     */
     function resetAllFilters() {
         filterState.pillar = "all";
         filterState.alertsOnly = false;
         filterState.highImpactOnly = false;
-        filterState.commodity = null;
         filterState.query = "";
-
         const searchInput = document.getElementById("storySearchInput");
         if (searchInput) {
             searchInput.value = "";
         }
-
         applyStoryFilters();
     }
 
-    /**
-     * Bind event listeners for Pillar Tabs, Sector Pulse Cards, High Impact toggle,
-     * Commodity Tag Chips (both toolbar and card-inline), and Instant Search.
-     * @returns {void}
-     */
     function initFilterControls() {
-        document.querySelectorAll(".pillar-tab").forEach(function (tab) {
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
             tab.addEventListener("click", function () {
                 filterState.pillar = tab.getAttribute("data-pillar") || "all";
                 applyStoryFilters();
             });
         });
 
-        /* Clicking a Sector Pulse Card toggles quick-filtering to that pillar */
-        document.querySelectorAll(".sector-pulse-card").forEach(function (pulseCard) {
-            pulseCard.addEventListener("click", function () {
-                const targetPillar = pulseCard.getAttribute("data-pillar-target");
-                if (!targetPillar) {
-                    return;
-                }
-                filterState.pillar = filterState.pillar === targetPillar ? "all" : targetPillar;
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.addEventListener("click", function () {
+                const target = col.getAttribute("data-pillar-target") || "all";
+                filterState.pillar = filterState.pillar === target ? "all" : target;
                 applyStoryFilters();
             });
         });
 
-        const alertsOnlyBtn = document.getElementById("alertsOnlyToggle");
-        if (alertsOnlyBtn) {
-            alertsOnlyBtn.addEventListener("click", function () {
-                filterState.alertsOnly = !filterState.alertsOnly;
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.addEventListener("change", function () {
+                filterState.highImpactOnly = highCheck.checked;
+                applyStoryFilters();
+            });
+        }
+
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.addEventListener("change", function () {
+                filterState.alertsOnly = alertsCheck.checked;
                 applyStoryFilters();
             });
         }
@@ -318,31 +220,32 @@
             });
         }
 
-        /* Clicking a monitored watchlist target chip searches for that company/project */
-        document.querySelectorAll(".watchlist-target-chip").forEach(function (chip) {
-            chip.addEventListener("click", function () {
-                const targetQuery = (chip.getAttribute("data-watchlist-query") || "").trim();
-                if (!targetQuery) {
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                filterState.query = searchInput.value.trim().toLowerCase();
+                applyStoryFilters();
+            });
+        }
+
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const target = (link.getAttribute("data-watch-query") || "").trim();
+                if (!target) {
                     return;
                 }
-                const searchBox = document.getElementById("storySearchInput");
-                if (filterState.query === targetQuery.toLowerCase()) {
+                if (filterState.query === target.toLowerCase()) {
                     filterState.query = "";
-                    if (searchBox) {
-                        searchBox.value = "";
-                    }
+                    if (searchInput) searchInput.value = "";
                 } else {
                     filterState.pillar = "all";
-                    filterState.query = targetQuery.toLowerCase();
-                    if (searchBox) {
-                        searchBox.value = targetQuery;
-                    }
+                    filterState.query = target.toLowerCase();
+                    if (searchInput) searchInput.value = target;
                 }
                 applyStoryFilters();
             });
         });
 
-        /* Ensure 'Read summary ↓' jump links reveal the target card even if another filter hid it */
         document.querySelectorAll("[data-jump-card]").forEach(function (jumpLink) {
             jumpLink.addEventListener("click", function () {
                 const cardId = jumpLink.getAttribute("data-jump-card");
@@ -353,118 +256,41 @@
             });
         });
 
-        const highImpactBtn = document.getElementById("highImpactToggle");
-        if (highImpactBtn) {
-            highImpactBtn.addEventListener("click", function () {
-                filterState.highImpactOnly = !filterState.highImpactOnly;
-                applyStoryFilters();
-            });
-        }
-
-        /* Toolbar commodity filter chips */
-        document.querySelectorAll(".commodity-filter-chip").forEach(function (chip) {
-            chip.addEventListener("click", function () {
-                const selected = chip.getAttribute("data-commodity") || "";
-                if (!selected) {
-                    return;
-                }
-                if (
-                    filterState.commodity &&
-                    filterState.commodity.toLowerCase() === selected.toLowerCase()
-                ) {
-                    filterState.commodity = null;
-                } else {
-                    filterState.commodity = selected;
-                }
-                applyStoryFilters();
-            });
-        });
-
-        /* Inline commodity chips inside Story Cards also drill into that commodity */
-        document.querySelectorAll(".story-commodity-chip").forEach(function (inlineChip) {
-            inlineChip.addEventListener("click", function () {
-                const selected = inlineChip.getAttribute("data-commodity") || "";
-                if (!selected) {
-                    return;
-                }
-                if (
-                    filterState.commodity &&
-                    filterState.commodity.toLowerCase() === selected.toLowerCase()
-                ) {
-                    filterState.commodity = null;
-                } else {
-                    filterState.commodity = selected;
-                }
-                applyStoryFilters();
-            });
-        });
-
-        const searchInput = document.getElementById("storySearchInput");
-        if (searchInput) {
-            searchInput.addEventListener("input", function () {
-                filterState.query = searchInput.value.trim().toLowerCase();
-                applyStoryFilters();
-            });
-        }
-
-        const searchClearBtn = document.getElementById("searchClearBtn");
-        if (searchClearBtn && searchInput) {
-            searchClearBtn.addEventListener("click", function () {
-                searchInput.value = "";
-                filterState.query = "";
-                searchInput.focus();
-                applyStoryFilters();
-            });
-        }
-
-        document.querySelectorAll("[data-action='reset-filters']").forEach(function (btn) {
+        document.querySelectorAll('[data-action="reset-filters"]').forEach(function (btn) {
             btn.addEventListener("click", resetAllFilters);
         });
     }
 
-    /**
-     * Wire up the collapsible Feed Health & Sources drawer and, when running inside
-     * the interactive Flask dashboard, the per-source enable/disable toggle buttons.
-     * @returns {void}
-     */
     function initFeedHealthDrawer() {
-        const drawerToggle = document.getElementById("feedHealthToggleBtn");
+        const toggleBtn = document.getElementById("feedHealthToggleBtn");
         const drawer = document.getElementById("feedHealthDrawer");
-
-        if (drawerToggle && drawer) {
-            drawerToggle.addEventListener("click", function () {
-                const willOpen = drawer.hidden;
-                drawer.hidden = !willOpen;
-                drawerToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (toggleBtn && drawer) {
+            toggleBtn.addEventListener("click", function () {
+                const opening = drawer.hidden;
+                drawer.hidden = !opening;
+                toggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
             });
         }
 
-        /* Source enable/disable toggles (present in Flask dashboard mode) */
         document.querySelectorAll(".source-toggle-btn").forEach(function (btn) {
             btn.addEventListener("click", async function () {
                 const sourceId = btn.getAttribute("data-source-id");
-                if (!sourceId) {
-                    return;
-                }
-
+                if (!sourceId) return;
                 btn.disabled = true;
                 try {
-                    const response = await fetch("/api/sources/toggle", {
+                    const resp = await fetch("/api/sources/toggle", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ sourceId: sourceId })
                     });
-                    if (!response.ok) {
-                        throw new Error("HTTP " + response.status);
-                    }
-                    const payload = await response.json();
+                    if (!resp.ok) throw new Error("HTTP " + resp.status);
+                    const payload = await resp.json();
                     const isEnabled = Boolean(payload.enabled);
                     btn.setAttribute("data-enabled", isEnabled ? "true" : "false");
                     btn.textContent = isEnabled ? "Enabled" : "Paused";
-
-                    const enabledCounter = document.getElementById("enabledSourcesCount");
-                    if (enabledCounter && typeof payload.enabledCount === "number") {
-                        enabledCounter.textContent = String(payload.enabledCount);
+                    const counter = document.getElementById("enabledSourcesCount");
+                    if (counter && typeof payload.enabledCount === "number") {
+                        counter.textContent = String(payload.enabledCount);
                     }
                 } catch (err) {
                     console.error("Failed to toggle source status:", err);
@@ -475,12 +301,6 @@
         });
     }
 
-    /**
-     * Wire up the Edition Archive `<select>` dropdown for 1-click historical switching
-     * across both Flask query routes (`/?run_id=N`) and static GitHub Pages builds
-     * (`data-static-url` pointing to pre-rendered `editions/edition_N.html` files).
-     * @returns {void}
-     */
     function initEditionSelector() {
         const editionSelect = document.getElementById("editionSelect");
         if (!editionSelect) {
@@ -494,51 +314,22 @@
                 return;
             }
             const runId = editionSelect.value;
-            if (runId) {
-                window.location.href = "/?run_id=" + encodeURIComponent(runId);
-            } else {
-                window.location.href = "/";
-            }
+            window.location.href = runId ? "/?run_id=" + encodeURIComponent(runId) : "/";
         });
     }
 
-    /**
-     * Map pipeline stage names to an intuitive progress bar percentage so analysts
-     * receive clear visual feedback while feeds are polled and summarised.
-     * @param {string} stage - Current backend pipeline stage label.
-     * @returns {number} Percentage width between 12 and 100.
-     */
     function computeStageProgressPercent(stage) {
         const lower = (stage || "").toLowerCase();
-        if (lower.indexOf("init") !== -1 || lower.indexOf("source") !== -1) {
-            return 14;
-        }
-        if (lower.indexOf("fetch") !== -1 || lower.indexOf("poll") !== -1) {
-            return 32;
-        }
-        if (lower.indexOf("dedup") !== -1 || lower.indexOf("filter") !== -1) {
-            return 48;
-        }
-        if (lower.indexOf("enrich") !== -1 || lower.indexOf("article") !== -1) {
-            return 64;
-        }
-        if (lower.indexOf("summar") !== -1 || lower.indexOf("gemini") !== -1 || lower.indexOf("analys") !== -1) {
-            return 84;
-        }
-        if (lower.indexOf("render") !== -1 || lower.indexOf("report") !== -1) {
-            return 95;
-        }
-        if (lower.indexOf("complet") !== -1 || lower.indexOf("done") !== -1) {
-            return 100;
-        }
+        if (lower.indexOf("init") !== -1 || lower.indexOf("source") !== -1) return 14;
+        if (lower.indexOf("fetch") !== -1 || lower.indexOf("poll") !== -1) return 32;
+        if (lower.indexOf("dedup") !== -1 || lower.indexOf("filter") !== -1) return 48;
+        if (lower.indexOf("enrich") !== -1 || lower.indexOf("article") !== -1) return 64;
+        if (lower.indexOf("summar") !== -1 || lower.indexOf("gemini") !== -1) return 84;
+        if (lower.indexOf("render") !== -1 || lower.indexOf("report") !== -1) return 95;
+        if (lower.indexOf("complet") !== -1 || lower.indexOf("done") !== -1) return 100;
         return 25;
     }
 
-    /**
-     * Update the live scan progress banner DOM elements from `/api/scan/status`.
-     * @param {{running: boolean, stage: string, detail: string, lastRunId: number|null, error: string|null}} status - Backend status payload.
-     * @returns {void}
-     */
     function renderScanProgress(status) {
         const panel = document.getElementById("scanProgressPanel");
         const stageEl = document.getElementById("scanStageLabel");
@@ -553,61 +344,36 @@
         }
 
         if (status.running) {
-            if (panel) {
-                panel.hidden = false;
-            }
+            if (panel) panel.hidden = false;
             if (scanBtn) {
                 scanBtn.disabled = true;
-                scanBtn.textContent = "Scanning Feeds…";
+                scanBtn.textContent = "Scanning feeds…";
             }
-            if (stageEl) {
-                stageEl.textContent = status.stage || "Scanning";
-            }
-            if (detailEl) {
-                detailEl.textContent = status.detail || "Polling verified mining RSS feeds…";
-            }
-            if (fillEl) {
-                fillEl.style.width = computeStageProgressPercent(status.stage) + "%";
-            }
-        } else {
-            if (scanBtn) {
-                scanBtn.disabled = false;
-                scanBtn.textContent = "↻ Scan Now";
-            }
+            if (stageEl) stageEl.textContent = status.stage || "Scanning";
+            if (detailEl) detailEl.textContent = status.detail || "Polling verified mining RSS feeds…";
+            if (fillEl) fillEl.style.width = computeStageProgressPercent(status.stage) + "%";
+        } else if (scanBtn) {
+            scanBtn.disabled = false;
+            scanBtn.textContent = "↻ Scan now";
         }
     }
 
-    /**
-     * Poll `/api/scan/status` until the background pipeline completes, then navigate
-     * directly to the refreshed dashboard view.
-     * @returns {void}
-     */
     function startScanPolling() {
-        if (scanPollTimer !== null) {
-            return;
-        }
-
+        if (scanPollTimer !== null) return;
         scanPollTimer = window.setInterval(async function () {
             try {
                 const resp = await fetch("/api/scan/status", { cache: "no-store" });
-                if (!resp.ok) {
-                    return;
-                }
+                if (!resp.ok) return;
                 const status = await resp.json();
                 renderScanProgress(status);
-
                 if (!status.running) {
                     window.clearInterval(scanPollTimer);
                     scanPollTimer = null;
-
                     if (!status.error) {
-                        /* Reload root so the latest edition (or delta banner) renders cleanly */
                         window.location.href = "/";
                     } else {
                         const panel = document.getElementById("scanProgressPanel");
-                        if (panel) {
-                            panel.hidden = true;
-                        }
+                        if (panel) panel.hidden = true;
                     }
                 }
             } catch (err) {
@@ -616,23 +382,13 @@
         }, 1000);
     }
 
-    /**
-     * Wire up the primary "Scan Now" button and resume status polling automatically
-     * if a background scan was already underway when the page loaded.
-     * @returns {void}
-     */
     function initScanTrigger() {
         const scanBtn = document.getElementById("scanNowBtn");
-        if (!scanBtn) {
-            return;
-        }
+        if (!scanBtn) return;
 
         scanBtn.addEventListener("click", async function () {
             const errorBox = document.getElementById("scanErrorBanner");
-            if (errorBox) {
-                errorBox.hidden = true;
-            }
-
+            if (errorBox) errorBox.hidden = true;
             renderScanProgress({
                 running: true,
                 stage: "Initialising",
@@ -647,11 +403,8 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({})
                 });
-
-                /* Both 200/202 (started) and 409 (already running) attach live status polling */
                 if (resp.ok || resp.status === 409) {
-                    const initialStatus = await resp.json();
-                    renderScanProgress(initialStatus);
+                    renderScanProgress(await resp.json());
                     startScanPolling();
                 } else {
                     const errPayload = await resp.json().catch(function () {
@@ -681,10 +434,6 @@
         }
     }
 
-    /**
-     * Initialise all interactive modules once DOM parsing completes.
-     * @returns {void}
-     */
     function bootstrapApp() {
         initTheme();
         initFilterControls();
