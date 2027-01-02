@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Minerals News — Edition #69</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6d66'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <!-- Prevent flash of light theme when Night desk mode was persisted in localStorage -->
+    <script>
+        (function () {
+            try {
+                if (window.localStorage.getItem("miningPulseTheme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (_e) {}
+        })();
+    </script>
+    
+<style>
+/* ==========================================================================
+   Latest Minerals News — Minimalist Architectural Gallery Theme
+   --------------------------------------------------------------------------
+   - 2 Font Families: Newsreader (editorial headings) + Inter (body/UI)
+   - Strict 3-Size Body Scale: 20px headings, 15.5px body prose, 13.5px meta
+   - Subdued mineral palette with calibrated Night desk dark-mode tokens
+   ========================================================================== */
+
+:root {
+    --bg-page: #ffffff;
+    --bg-header: #f8faf9;
+    --bg-subtle: #f5f7f9;
+    --bg-lead: #f2f7f6;
+    --bg-watchlist: #faf8f4;
+    --bg-hover: #eef2f3;
+
+    --ink-primary: #111318;
+    --ink-secondary: #373d49;
+    --ink-muted: #586070;
+    --border-hairline: #e2e6ec;
+    --border-strong: #0f6d66;
+
+    --accent-primary: #0f6d66;
+    --accent-primary-tint: rgba(15, 109, 102, 0.055);
+    --accent-gold: #a16207;
+    --accent-gold-tint: rgba(161, 98, 7, 0.055);
+    --accent-industrial: #1e4ea8;
+    --accent-industrial-tint: rgba(30, 78, 168, 0.05);
+    --accent-broad: #7c5138;
+    --accent-broad-tint: rgba(124, 81, 56, 0.05);
+    --accent-high: #a62626;
+    --accent-alert: #a16207;
+    --accent-ok: #0f6d66;
+    --accent-err: #a62626;
+
+    --font-serif: "Newsreader", Georgia, Cambria, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --text-heading: 1.25rem;      /* 20px */
+    --text-body: 0.96875rem;      /* 15.5px */
+    --text-sm: 0.84375rem;        /* 13.5px */
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --max-width: 1180px;
+}
+
+[data-theme="dark"] {
+    --bg-page: #0c0f14;
+    --bg-header: #10151d;
+    --bg-subtle: #141a23;
+    --bg-lead: #101b1b;
+    --bg-watchlist: #171510;
+    --bg-hover: #1b222e;
+
+    --ink-primary: #f2f4f8;
+    --ink-secondary: #c9d0dc;
+    --ink-muted: #939dad;
+    --border-hairline: #232a36;
+    --border-strong: #2dd4bf;
+
+    --accent-primary: #2dd4bf;
+    --accent-primary-tint: rgba(45, 212, 191, 0.08);
+    --accent-gold: #e5a93c;
+    --accent-gold-tint: rgba(229, 169, 60, 0.08);
+    --accent-industrial: #6ca0ff;
+    --accent-industrial-tint: rgba(108, 160, 255, 0.08);
+    --accent-broad: #d4946a;
+    --accent-broad-tint: rgba(212, 148, 106, 0.08);
+    --accent-high: #f87171;
+    --accent-alert: #e5a93c;
+    --accent-ok: #34d399;
+    --accent-err: #f87171;
+}
+
+/* Semantic pillar colour inheritance across tabs, synthesis columns & story accents */
+[data-pillar="critical_minerals"] {
+    --p-color: var(--accent-primary);
+    --p-tint: var(--accent-primary-tint);
+}
+
+[data-pillar="gold"] {
+    --p-color: var(--accent-gold);
+    --p-tint: var(--accent-gold-tint);
+}
+
+[data-pillar="industrial_minerals"] {
+    --p-color: var(--accent-industrial);
+    --p-tint: var(--accent-industrial-tint);
+}
+
+[data-pillar="mining_broad"] {
+    --p-color: var(--accent-broad);
+    --p-tint: var(--accent-broad-tint);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+a {
+    color: inherit;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   1. Single-Line Minimalist Top Bar
+   -------------------------------------------------------------------------- */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--bg-header);
+    border-top: 2px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.top-bar-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.72rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand-mark {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.top-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.edition-select {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.35rem 0.65rem;
+    height: 34px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    max-width: 340px;
+    transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.edition-select:hover,
+.edition-select:focus {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+    outline: none;
+}
+
+.nav-text-btn {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0.25rem 0.15rem;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 180ms var(--ease-out);
+}
+
+.nav-text-btn:hover {
+    color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   2. Page Container & Architectural Masthead
+   -------------------------------------------------------------------------- */
+.page-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+}
+
+.masthead {
+    padding-bottom: 1.65rem;
+    border-bottom: 2px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.masthead-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.15rem, 3.8vw, 3rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+}
+
+.masthead-subtitle {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+    max-width: 60ch;
+}
+
+.masthead-right {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.masthead-meta {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    text-align: right;
+    line-height: 1.5;
+}
+
+.masthead-meta strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.btn-scan-primary {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 4px;
+    padding: 0.5rem 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 180ms var(--ease-out);
+}
+
+[data-theme="dark"] .btn-scan-primary {
+    color: #0c0f14;
+}
+
+.btn-scan-primary:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.btn-scan-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Scan Progress & Delta Banners */
+.scan-progress-panel {
+    padding: 0.9rem 1.15rem;
+    margin-top: 1.25rem;
+    background-color: var(--bg-lead);
+    border-left: 3px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.scan-progress-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: var(--text-sm);
+    margin-bottom: 0.55rem;
+}
+
+.scan-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.pulse-spinner {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    display: inline-block;
+}
+
+.scan-detail-text {
+    color: var(--ink-secondary);
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 4px;
+    background-color: var(--border-hairline);
+    overflow: hidden;
+}
+
+.scan-progress-fill {
+    height: 100%;
+    width: 18%;
+    background-color: var(--accent-primary);
+    transition: width 240ms var(--ease-out);
+}
+
+.error-banner {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--accent-err);
+    background-color: var(--bg-subtle);
+    color: var(--accent-err);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.delta-check-banner {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-subtle);
+    border-left: 3px solid var(--accent-industrial);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: var(--text-sm);
+}
+
+.delta-check-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    color: var(--ink-secondary);
+}
+
+.delta-check-copy strong {
+    color: var(--ink-primary);
+}
+
+.delta-check-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Collapsible Feed Health Drawer (Clean Hairline Table)
+   -------------------------------------------------------------------------- */
+.feed-drawer {
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 1.5rem 0;
+}
+
+.feed-drawer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.feed-drawer-title {
+    margin: 0;
+    font-size: var(--text-heading);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.feed-table-wrap {
+    overflow-x: auto;
+}
+
+.feed-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.feed-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.feed-table td {
+    padding: 0.55rem 0.75rem 0.55rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+}
+
+.feed-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cell-muted {
+    color: var(--ink-muted);
+}
+
+.cell-num {
+    text-align: right;
+    padding-right: 0;
+}
+
+.status-ok {
+    color: var(--accent-ok);
+    font-weight: 500;
+}
+
+.status-err {
+    color: var(--accent-err);
+    font-weight: 500;
+}
+
+.status-muted {
+    color: var(--ink-muted);
+}
+
+.source-toggle-btn {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.source-toggle-btn[data-enabled="true"] {
+    color: var(--accent-ok);
+    border-color: var(--accent-ok);
+}
+
+.source-toggle-btn:hover {
+    border-color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Executive Briefing & 4-Column Hairline Synthesis
+   -------------------------------------------------------------------------- */
+.briefing-section {
+    padding: 1.75rem 0 0;
+}
+
+.lead-takeaway {
+    padding: 1.3rem 1.5rem;
+    background-color: var(--bg-lead);
+    border-left: 3px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+}
+
+.section-heading {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--accent-primary);
+    letter-spacing: -0.01em;
+}
+
+.lead-prose {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+    max-width: 65ch;
+}
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.sector-col {
+    appearance: none;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-top: 2px solid var(--p-color, var(--border-hairline));
+    border-right: 1px solid var(--border-hairline);
+    padding: 1.25rem 1.3rem 1.45rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: background-color 180ms var(--ease-out);
+}
+
+.sector-col:first-child {
+    padding-left: 1rem;
+}
+
+.sector-col:last-child {
+    border-right: none;
+    padding-right: 1rem;
+}
+
+.sector-col:hover,
+.sector-col.is-active {
+    background-color: var(--p-tint, var(--bg-subtle));
+}
+
+.sector-col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.sector-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--p-color, var(--ink-primary));
+}
+
+.sector-count {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-weight: 500;
+}
+
+.sector-prose {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Watchlist News Alerts & Warm-Stone Monitor Strip
+   -------------------------------------------------------------------------- */
+.watchlist-section {
+    margin-top: 1.25rem;
+}
+
+.watchlist-alerts-panel {
+    background-color: var(--bg-watchlist);
+    border-left: 3px solid var(--accent-gold);
+    border-top: 1px solid var(--border-hairline);
+    border-right: 1px solid var(--border-hairline);
+    padding: 1rem 1.25rem;
+}
+
+.watchlist-alerts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.watchlist-alerts-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.watchlist-alert-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.watchlist-alert-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border-hairline);
+    font-size: var(--text-sm);
+}
+
+.watchlist-alert-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.watchlist-alert-link {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-decoration: none;
+}
+
+.watchlist-alert-link:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.watchlist-alert-meta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.watchlist-strip {
+    padding: 0.78rem 1rem;
+    background-color: var(--bg-watchlist);
+    border-left: 2px solid var(--accent-gold);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+    font-size: var(--text-sm);
+}
+
+.watchlist-label {
+    font-weight: 600;
+    color: var(--accent-gold);
+    white-space: nowrap;
+}
+
+.watchlist-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.85rem;
+}
+
+.watchlist-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out);
+}
+
+.watchlist-link:hover,
+.watchlist-link.is-active {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Connected Underlined Filter Bar & Inline Switches
+   -------------------------------------------------------------------------- */
+.filter-bar {
+    padding: 1.15rem 0 0;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.35rem;
+}
+
+.filter-tab {
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0.25rem 0 0.85rem;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out);
+}
+
+.filter-tab:hover {
+    color: var(--ink-primary);
+}
+
+.filter-tab.is-active {
+    color: var(--p-color, var(--accent-primary));
+    font-weight: 600;
+}
+
+.filter-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--p-color, var(--accent-primary));
+}
+
+.tab-num {
+    color: var(--ink-muted);
+    font-weight: 400;
+    margin-left: 0.2rem;
+}
+
+.filter-tools {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding-bottom: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.inline-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.inline-check input {
+    accent-color: var(--accent-primary);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.search-field {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    width: 245px;
+    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.search-field:focus {
+    outline: none;
+    border-color: var(--ink-primary);
+    background-color: var(--bg-page);
+}
+
+.results-bar {
+    padding: 0.9rem 0 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.reset-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent-primary);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.reset-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Editorial 2-Column Story Stream (Zero Card Cages, Pure Typography)
+   -------------------------------------------------------------------------- */
+.story-stream {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+}
+
+.story-entry {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.story-entry.is-alert {
+    border-left: 3px solid var(--accent-alert);
+    padding-left: 1rem;
+    background-color: var(--bg-watchlist);
+    padding-right: 0.85rem;
+}
+
+.story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.meta-pillar {
+    font-weight: 600;
+    color: var(--p-color, var(--ink-primary));
+}
+
+.meta-high {
+    color: var(--accent-high);
+    font-weight: 600;
+}
+
+.meta-alert {
+    color: var(--accent-alert);
+    font-weight: 600;
+}
+
+.meta-muted {
+    color: var(--ink-muted);
+}
+
+.meta-sep {
+    color: var(--border-hairline);
+}
+
+.story-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    max-width: 58ch;
+}
+
+.story-title a {
+    text-decoration: none;
+    transition: color 160ms var(--ease-out);
+}
+
+.story-title a:hover {
+    color: var(--accent-primary);
+}
+
+.story-summary {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    max-width: 65ch;
+}
+
+.story-why {
+    margin: 0.25rem 0 0;
+    padding: 0.45rem 0.85rem;
+    background-color: var(--p-tint, var(--bg-subtle));
+    border-left: 2px solid var(--p-color, var(--accent-primary));
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-primary);
+    max-width: 63ch;
+}
+
+.why-prefix {
+    font-weight: 600;
+    color: var(--p-color, var(--accent-primary));
+}
+
+.story-foot {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.story-sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.source-link {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 160ms var(--ease-out);
+}
+
+.source-link:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.story-topics {
+    color: var(--ink-muted);
+}
+
+.empty-state {
+    padding: 2.75rem 0;
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Minimal Footer
+   -------------------------------------------------------------------------- */
+.page-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & 390px Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .lead-takeaway {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .sector-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sector-col:nth-child(2n) {
+        border-right: none;
+    }
+
+    .sector-col:nth-child(n + 3) {
+        border-top: 2px solid var(--p-color, var(--border-hairline));
+    }
+
+    .story-stream {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .top-bar-inner {
+        padding: 0.65rem 1rem;
+        flex-wrap: wrap;
+    }
+
+    .top-nav-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    .edition-select {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .page-container {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .masthead-meta {
+        text-align: left;
+    }
+
+    .sector-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sector-col {
+        border-right: none;
+        padding: 1.1rem 0.75rem;
+    }
+
+    .filter-tabs {
+        gap: 1rem;
+    }
+
+    .search-field {
+        width: 100%;
+    }
+
+    .filter-tools {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+@media print {
+    .top-bar,
+    .btn-scan-primary,
+    .filter-bar,
+    .feed-drawer,
+    .scan-progress-panel {
+        display: none !important;
+    }
+
+    .story-stream {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+</head>
+<body>
+    <!-- ==================================================================
+         1. Single-Line Minimalist Sticky Top Bar
+         ================================================================== -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <span class="brand-mark">Resources &amp; Commodities News Monitor</span>
+            <div class="top-nav-controls">
+                
+
+<label for="editionSelect" class="sr-only">Select edition</label>
+<select id="editionSelect" class="edition-select" aria-label="Select edition">
+    
+    <option value="74" data-static-url="../index.html" >
+        Edition #74 &middot; 2 Jan 2027, 23:28 AEDT (1)
+    </option>
+    
+    <option value="73" data-static-url="edition_73.html" >
+        Edition #73 &middot; 2 Jan 2027, 11:54 AEDT (1)
+    </option>
+    
+    <option value="72" data-static-url="edition_72.html" >
+        Edition #72 &middot; 2 Jan 2027, 00:50 AEDT (1)
+    </option>
+    
+    <option value="71" data-static-url="edition_71.html" >
+        Edition #71 &middot; 1 Jan 2027, 11:53 AEDT (6)
+    </option>
+    
+    <option value="70" data-static-url="edition_70.html" >
+        Edition #70 &middot; 1 Jan 2027, 00:19 AEDT (4)
+    </option>
+    
+    <option value="69" data-static-url="edition_69.html" selected>
+        Edition #69 &middot; 31 Dec 2026, 11:37 AEDT (12)
+    </option>
+    
+    <option value="68" data-static-url="edition_68.html" >
+        Edition #68 &middot; 30 Dec 2026, 23:59 AEDT (1)
+    </option>
+    
+    <option value="67" data-static-url="edition_67.html" >
+        Edition #67 &middot; 30 Dec 2026, 11:56 AEDT (7)
+    </option>
+    
+    <option value="66" data-static-url="edition_66.html" >
+        Edition #66 &middot; 30 Dec 2026, 00:46 AEDT (3)
+    </option>
+    
+    <option value="65" data-static-url="edition_65.html" >
+        Edition #65 &middot; 29 Dec 2026, 13:34 AEDT (6)
+    </option>
+    
+    <option value="64" data-static-url="edition_64.html" >
+        Edition #64 &middot; 29 Dec 2026, 01:39 AEDT (8)
+    </option>
+    
+    <option value="61" data-static-url="edition_61.html" >
+        Edition #61 &middot; 27 Dec 2026, 09:57 AEDT (4)
+    </option>
+    
+    <option value="57" data-static-url="edition_57.html" >
+        Edition #57 &middot; 25 Dec 2026, 10:43 AEDT (4)
+    </option>
+    
+    <option value="56" data-static-url="edition_56.html" >
+        Edition #56 &middot; 24 Dec 2026, 23:40 AEDT (2)
+    </option>
+    
+    <option value="55" data-static-url="edition_55.html" >
+        Edition #55 &middot; 24 Dec 2026, 10:50 AEDT (10)
+    </option>
+    
+    <option value="54" data-static-url="edition_54.html" >
+        Edition #54 &middot; 23 Dec 2026, 23:31 AEDT (11)
+    </option>
+    
+    <option value="53" data-static-url="edition_53.html" >
+        Edition #53 &middot; 23 Dec 2026, 10:56 AEDT (23)
+    </option>
+    
+    <option value="52" data-static-url="edition_52.html" >
+        Edition #52 &middot; 22 Dec 2026, 23:52 AEDT (5)
+    </option>
+    
+    <option value="51" data-static-url="edition_51.html" >
+        Edition #51 &middot; 22 Dec 2026, 12:46 AEDT (29)
+    </option>
+    
+    <option value="50" data-static-url="edition_50.html" >
+        Edition #50 &middot; 22 Dec 2026, 00:20 AEDT (13)
+    </option>
+    
+</select>
+
+
+<button type="button" id="feedHealthToggleBtn" class="nav-text-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
+    Sources (13/14)
+</button>
+
+
+<a href="https://github.com/incanberra/mining-intelligence-scanner/actions/workflows/scan_and_deploy.yml" target="_blank" rel="noopener" class="nav-text-btn" title="Auto-updated twice daily via GitHub Actions">
+    Actions &#8599;
+</a>
+
+
+<button type="button" id="themeToggleBtn" class="nav-text-btn" aria-pressed="false">
+    Night desk
+</button>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- ==============================================================
+             2. Architectural Masthead
+             ============================================================== -->
+        <section class="masthead">
+            <div>
+                <h1 class="masthead-title">Latest Minerals News</h1>
+                <p class="masthead-subtitle">Critical Minerals, Gold, Industrial Minerals and Global Mining Operations</p>
+            </div>
+            <div class="masthead-right">
+                <div class="masthead-meta">
+                    
+                    <div><strong>Edition #69</strong> &middot; 31 Dec 2026, 11:37 AEDT</div>
+                    <div>14 feeds polled &middot; 31 new articles &middot; 12 developments</div>
+                    
+                </div>
+
+                
+
+            </div>
+        </section>
+
+        <!-- Live Background Scan Progress (Dashboard Mode) -->
+        
+
+        <!-- Up-To-Date Delta Check Banner -->
+        
+
+        <!-- ==============================================================
+             3. Collapsible Feed Health & Sources Table
+             ============================================================== -->
+        <section id="feedHealthDrawer" class="feed-drawer" hidden>
+            <div class="feed-drawer-head">
+                <h2 class="feed-drawer-title">Monitored publications</h2>
+                <span class="cell-muted" style="font-size: var(--text-sm);">
+                    
+                    Deduplicated by canonical URL, GUID and title stem
+                </span>
+            </div>
+
+            
+            <div class="feed-table-wrap">
+                <table class="feed-table">
+                    <thead>
+                        <tr>
+                            <th>Publication</th>
+                            <th>Region &amp; focus</th>
+                            <th>Status</th>
+                            <th class="cell-num">Items</th>
+                            <th class="cell-num">Latency</th>
+                            <th>Last checked</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/feed/" target="_blank" rel="noopener noreferrer">MINING.com &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Broad Mining</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">282 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/commodity/gold/feed/" target="_blank" rel="noopener noreferrer">MINING.com (Gold) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">340 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/commodity/nickel/feed/" target="_blank" rel="noopener noreferrer">MINING.com (Nickel) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Nickel</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">436 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.northernminer.com/feed/" target="_blank" rel="noopener noreferrer">The Northern Miner &#8599;</a>
+                            </td>
+                            <td class="cell-muted">North America / Global &middot; Finance &amp; Critical Minerals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">20</td>
+                            <td class="cell-num cell-muted">215 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.miningweekly.com/page/latest-news/feed" target="_blank" rel="noopener noreferrer">Mining Weekly &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Projects &amp; Commodities</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">483 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.australianmining.com.au/feed/" target="_blank" rel="noopener noreferrer">Australian Mining &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Australia &middot; Operations &amp; Critical Minerals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">5</td>
+                            <td class="cell-num cell-muted">194 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.canadianminingjournal.com/feed/" target="_blank" rel="noopener noreferrer">Canadian Mining Journal &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Americas &middot; Exploration &amp; Nickel/Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">476 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://im-mining.com/feed/" target="_blank" rel="noopener noreferrer">International Mining &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Operations &amp; Processing</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">1019 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.kitco.com/news/rss/kitconewsfeedextended.xml" target="_blank" rel="noopener noreferrer">Kitco News &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Gold &amp; Precious Metals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">10</td>
+                            <td class="cell-num cell-muted">376 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://investingnews.com/feed/" target="_blank" rel="noopener noreferrer">Investing News Network &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals, Gold &amp; Nickel</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">30</td>
+                            <td class="cell-num cell-muted">171 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://stockhead.com.au/resources/feed/" target="_blank" rel="noopener noreferrer">Stockhead (Resources) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Australia &middot; ASX Critical Minerals &amp; Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">50</td>
+                            <td class="cell-num cell-muted">349 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://resourceworld.com/feed/" target="_blank" rel="noopener noreferrer">Resource World Magazine &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Junior Exploration</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">1394 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://theoregongroup.substack.com/feed" target="_blank" rel="noopener noreferrer">The Oregon Group &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals &amp; Gold Strategy</td>
+                            <td>
+                                
+                                <span class="status-err" title="HTTP 403">403</span>
+                                
+                            </td>
+                            <td class="cell-num">0</td>
+                            <td class="cell-num cell-muted">108 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://investornews.com/feed/" target="_blank" rel="noopener noreferrer">InvestorNews (CMI) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals &amp; Rare Earths</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">10</td>
+                            <td class="cell-num cell-muted">121 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            
+        </section>
+
+        <!-- ==============================================================
+             4. Executive Synthesis (Lead Takeaway + 4-Column Hairline Grid)
+             ============================================================== -->
+        <section class="briefing-section" aria-label="Executive synthesis">
+            <div class="lead-takeaway">
+                <h2 class="section-heading">Lead takeaway</h2>
+                <p class="lead-prose">Geopolitical disruption and environmental incidents dominate global resource markets as copper operations face severe security and regulatory headwinds.</p>
+            </div>
+
+            <div class="sector-grid" aria-label="Sector synthesis">
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="critical_minerals"
+                    data-pillar="critical_minerals"
+                    title="Filter stories to Critical Minerals"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Critical Minerals</span>
+                        <span class="sector-count">2</span>
+                    </div>
+                    <p class="sector-prose">Rock Tech Lithium published a definitive feasibility study for its Ontario converter, while Core Lithium advanced environmental approvals to extend its BP33 underground mine life. These developments underscore ongoing project progression across North American battery metal supply chains.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="gold"
+                    data-pillar="gold"
+                    title="Filter stories to Gold"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Gold</span>
+                        <span class="sector-count">3</span>
+                    </div>
+                    <p class="sector-prose">Junior explorers secured key funding, drilling permits, and operational milestones across Canadian and US assets. Reunion Gold&#39;s founder advanced an acquisition for the Cullaton Lake property, while Rio Grande and Abcourt progressed permits and production.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="industrial_minerals"
+                    data-pillar="industrial_minerals"
+                    title="Filter stories to Industrial Minerals"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Industrial Minerals</span>
+                        <span class="sector-count">6</span>
+                    </div>
+                    <p class="sector-prose">Security threats and environmental spills forced major copper production halts at Reko Diq and Los Bronces. Meanwhile, Sherritt International shares surged amid geopolitical tensions, and Pasinex secured a strategic germanium-bearing zinc offtake contract with Teck.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="mining_broad"
+                    data-pillar="mining_broad"
+                    title="Filter stories to Broad Mining"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Broad Mining</span>
+                        <span class="sector-count">1</span>
+                    </div>
+                    <p class="sector-prose">Charbone Corp entered exclusive partnership talks to develop Saskatchewan helium assets, representing the sole broad mining sector development in this scan window.</p>
+                </button>
+                
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             5. Priority Watchlist News Alerts & Monitor Strip
+             ============================================================== -->
+        
+        <section class="watchlist-section " aria-label="Watchlist monitor">
+            
+
+            <div class="watchlist-strip">
+                <span class="watchlist-label">Watchlist (0 alerts):</span>
+                <div class="watchlist-items">
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Lynas" title="Search stories mentioning Lynas (Company)">
+                        Lynas
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Arafura" title="Search stories mentioning Arafura (Company)">
+                        Arafura
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Nolans Bore" title="Search stories mentioning Nolans Bore (Project)">
+                        Nolans Bore
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Northern Minerals" title="Search stories mentioning Northern Minerals (Company)">
+                        Northern Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Iluka Resources" title="Search stories mentioning Iluka Resources (Company)">
+                        Iluka Resources
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Browns Range" title="Search stories mentioning Browns Range (Project)">
+                        Browns Range
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Energy Minerals" title="Search stories mentioning Energy Minerals (Company)">
+                        Energy Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Energy Fuels" title="Search stories mentioning Energy Fuels (Company)">
+                        Energy Fuels
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="MP Materials" title="Search stories mentioning MP Materials (Company)">
+                        MP Materials
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Mountain Pass" title="Search stories mentioning Mountain Pass (Project)">
+                        Mountain Pass
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Carester" title="Search stories mentioning Carester (Company)">
+                        Carester
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Caremag" title="Search stories mentioning Caremag (Project)">
+                        Caremag
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- ==============================================================
+             6. Connected Underlined Filter Bar & Inline Switches
+             ============================================================== -->
+        <section class="filter-bar" aria-label="Story filters">
+            <div class="filter-tabs" role="tablist" aria-label="Commodity categories">
+                <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-pillar="all">
+                    All <span class="tab-num">12</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="critical_minerals">
+                    Critical Minerals <span class="tab-num">2</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="gold">
+                    Gold <span class="tab-num">3</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="industrial_minerals">
+                    Industrial Minerals <span class="tab-num">6</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="mining_broad">
+                    Broad Mining <span class="tab-num">1</span>
+                </button>
+                
+            </div>
+
+            <div class="filter-tools">
+                <label class="inline-check">
+                    <input type="checkbox" id="highImpactCheck">
+                    <span>High impact (4)</span>
+                </label>
+                <label class="inline-check">
+                    <input type="checkbox" id="alertsCheck">
+                    <span>Alerts (0)</span>
+                </label>
+                <input
+                    type="search"
+                    id="storySearchInput"
+                    class="search-field"
+                    placeholder="Search stories, mines, metals"
+                    autocomplete="off"
+                    aria-label="Search stories"
+                >
+            </div>
+        </section>
+
+        <div class="results-bar">
+            <span id="visibleStoryCount">
+                Showing 12 of 12 developments
+            </span>
+            <button type="button" id="resetFiltersBtn" class="reset-link" data-action="reset-filters" hidden>
+                Reset filters
+            </button>
+        </div>
+
+        <!-- ==============================================================
+             7. Editorial 2-Column Story Stream (Pure Typographic Hierarchy)
+             ============================================================== -->
+        <main aria-label="Intelligence developments">
+            
+            <div id="storiesGrid" class="story-stream">
+                
+                <article
+                    id="story-996"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Nickel|Cobalt|Cuba"
+                    data-search-text="sherritt shares surge as us-cuba conflict creates restart hurdles sherritt international shares jumped 75% to c$0.35 on the toronto stock exchange as investors weighed potential operational restarts following us airstrikes in havana. management estimates that more than c$500 million is required to restart idled nickel and cobalt operations at the moa joint venture. the operations remain suspended after venezuelan fuel supplies halted and us sanctions expanded in 2025. geopolitical escalation in cuba threatens established supply chains for north american nickel and cobalt production, forcing high capital expenditure hurdles for a potential asset restart. industrial minerals nickel cobalt cuba sherritt international general nickel company moa joint venture   investing news network sherritt international shares surge as us-cuba conflict mounts investornews (cmi) cuba’s critical minerals opportunity comes at a price"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T18:05:46+00:00">31 Dec 2026, 05:05 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://investingnews.com/sherritt-stock-surge/" target="_blank" rel="noopener noreferrer">
+                            Sherritt shares surge as US-Cuba conflict creates restart hurdles
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Sherritt International shares jumped 75% to C$0.35 on the Toronto Stock Exchange as investors weighed potential operational restarts following US airstrikes in Havana. Management estimates that more than C$500 million is required to restart idled nickel and cobalt operations at the Moa joint venture. The operations remain suspended after Venezuelan fuel supplies halted and US sanctions expanded in 2025.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Geopolitical escalation in Cuba threatens established supply chains for North American nickel and cobalt production, forcing high capital expenditure hurdles for a potential asset restart.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://investingnews.com/sherritt-stock-surge/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Sherritt International Shares Surge as US-Cuba Conflict Mounts (31 Dec 2026, 05:05 AEDT)"
+                            >Investing News Network &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://investornews.com/critical-minerals-rare-earths/cubas-critical-minerals-opportunity-comes-at-a-price/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Cuba’s Critical Minerals Opportunity Comes at a Price (31 Dec 2026, 02:40 AEDT)"
+                            >InvestorNews (CMI) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Nickel, Cobalt, Cuba</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-997"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="anglo american commits a$151m relief for chile copper spill anglo american has committed us$100 million in emergency funding following acidic wastewater spills from its los bronces copper mine into chile&#39;s san francisco river. the incident has halted operations at the mine until at least 15 january 2027 and triggered a criminal investigation involving ceo duncan wanblad. extended operational downtime at a major copper producer disrupts near-term output while regulatory scrutiny over environmental compliance tightens across chile. industrial minerals copper anglo american los bronces duncan wanblad   the northern miner anglo pledges $100m in chile copper spill relief mining.com anglo american commits $100 million to urgent chile relief"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T16:22:18+00:00">31 Dec 2026, 03:22 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/anglo-pledges-100m-in-chile-copper-spill-relief/1003903945/" target="_blank" rel="noopener noreferrer">
+                            Anglo American commits A$151M relief for Chile copper spill
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Anglo American has committed US$100 million in emergency funding following acidic wastewater spills from its Los Bronces copper mine into Chile&#39;s San Francisco River. The incident has halted operations at the mine until at least 15 January 2027 and triggered a criminal investigation involving CEO Duncan Wanblad.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Extended operational downtime at a major copper producer disrupts near-term output while regulatory scrutiny over environmental compliance tightens across Chile.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/anglo-pledges-100m-in-chile-copper-spill-relief/1003903945/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Anglo pledges $100M in Chile copper spill relief (31 Dec 2026, 03:22 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://www.mining.com/anglo-american-commits-100-million-to-urgent-chile-relief/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Anglo American commits $100 million to urgent Chile relief (31 Dec 2026, 02:40 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-998"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Copper|Gold"
+                    data-search-text="barrick halts reko diq copper project after deadly attack barrick mining suspended operations at the reko diq copper-gold project in pakistan’s balochistan province and declared force majeure following an attack that killed eight personnel. the project is designed to produce approximately 240,000 tonnes of copper and 297,000 ounces of gold annually, but faces capital cost escalation and schedule uncertainty. geopolitical insecurity and local conflict constrain greenfield copper supply growth, threatening projected deficits in the global market. industrial minerals copper gold barrick mining reko diq   mining.com op-ed: reko diq exposes the limits of mineral wealth"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T16:13:43+00:00">31 Dec 2026, 03:13 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/op-ed-reko-diq-exposes-the-limits-of-mineral-wealth/" target="_blank" rel="noopener noreferrer">
+                            Barrick halts Reko Diq copper project after deadly attack
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Barrick Mining suspended operations at the Reko Diq copper-gold project in Pakistan’s Balochistan province and declared force majeure following an attack that killed eight personnel. The project is designed to produce approximately 240,000 tonnes of copper and 297,000 ounces of gold annually, but faces capital cost escalation and schedule uncertainty.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Geopolitical insecurity and local conflict constrain greenfield copper supply growth, threatening projected deficits in the global market.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/op-ed-reko-diq-exposes-the-limits-of-mineral-wealth/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Op-Ed: Reko Diq exposes the limits of mineral wealth (31 Dec 2026, 03:13 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper, Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-999"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Lithium|Canada"
+                    data-search-text="rock tech releases definitive feasibility study for ontario converter rock tech lithium published a definitive feasibility study for its proposed red rock lithium converter in northwestern ontario, pegging estimated capital costs at c$626 million. the facility aims to produce 33,800 tonnes of lithium sulphate monohydrate annually using mineral concentrates from canadian projects, including the georgia lake deposit. construction is targeted to start in the second half of 2027 ahead of a 24-month build. establishing domestic conversion capacity bridges the gap between canadian lithium mining projects and north american electric vehicle battery supply chains. critical minerals lithium canada rock tech lithium red rock converter siemens canada   resource world magazine rock tech releases dfs for ontario lithium converter"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-29T12:00:10+00:00">29 Dec 2026, 23:00 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/rock-tech-releases-dfs-for-ontario-lithium-converter/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rock-tech-releases-dfs-for-ontario-lithium-converter" target="_blank" rel="noopener noreferrer">
+                            Rock Tech releases definitive feasibility study for Ontario converter
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Rock Tech Lithium published a definitive feasibility study for its proposed Red Rock lithium converter in northwestern Ontario, pegging estimated capital costs at C$626 million. The facility aims to produce 33,800 tonnes of lithium sulphate monohydrate annually using mineral concentrates from Canadian projects, including the Georgia Lake deposit. Construction is targeted to start in the second half of 2027 ahead of a 24-month build.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Establishing domestic conversion capacity bridges the gap between Canadian lithium mining projects and North American electric vehicle battery supply chains.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/rock-tech-releases-dfs-for-ontario-lithium-converter/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rock-tech-releases-dfs-for-ontario-lithium-converter"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Rock Tech releases DFS for Ontario lithium converter (29 Dec 2026, 23:00 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Lithium, Canada</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1000"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Zinc|Lead"
+                    data-search-text="edm surges 80% after securing scotia zinc-lead mine permit edm resources shares jumped 80% after receiving final federal authorisation under the fisheries act to dewater and expand the scotia zinc-lead mine in nova scotia. the company targets construction next year and production in 2028, aiming to produce 35 million pounds of zinc and 15 million pounds of lead annually. regulatory approval de-risks a past-producing asset, bringing replacement base metals supply closer to commercial execution. industrial minerals zinc lead edm resources scotia mine   the northern miner edm jumps 80% after nova scotia zinc mine permit"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T15:45:36+00:00">31 Dec 2026, 02:45 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/edm-jumps-80-after-nova-scotia-zinc-mine-permit/1003903933/" target="_blank" rel="noopener noreferrer">
+                            EDM surges 80% after securing Scotia zinc-lead mine permit
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">EDM Resources shares jumped 80% after receiving final federal authorisation under the Fisheries Act to dewater and expand the Scotia zinc-lead mine in Nova Scotia. The company targets construction next year and production in 2028, aiming to produce 35 million pounds of zinc and 15 million pounds of lead annually.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Regulatory approval de-risks a past-producing asset, bringing replacement base metals supply closer to commercial execution.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/edm-jumps-80-after-nova-scotia-zinc-mine-permit/1003903933/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="EDM jumps 80% after Nova Scotia zinc mine permit (31 Dec 2026, 02:45 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Zinc, Lead</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1001"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Lithium"
+                    data-search-text="core lithium targets 12-year life for bp33 underground mine core lithium has opened public consultation for a supplementary environmental report to triple the mine life of its bp33 underground lithium deposit in the northern territory to 12 years. the expansion aims to increase total mined ore to 10.1 million tonnes, supporting ongoing operations at the finniss processing plant. transitioning from open pit to underground mining secures long-term domestic lithium concentrate supply following the restart of the finniss operation. critical minerals lithium core lithium finniss   the northern miner core lithium eyes 12-year finniss underground mine"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T15:31:13+00:00">31 Dec 2026, 02:31 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/core-lithium-eyes-12-year-finniss-underground-mine/1003903938/" target="_blank" rel="noopener noreferrer">
+                            Core Lithium targets 12-year life for BP33 underground mine
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Core Lithium has opened public consultation for a supplementary environmental report to triple the mine life of its BP33 underground lithium deposit in the Northern Territory to 12 years. The expansion aims to increase total mined ore to 10.1 million tonnes, supporting ongoing operations at the Finniss processing plant.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Transitioning from open pit to underground mining secures long-term domestic lithium concentrate supply following the restart of the Finniss operation.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/core-lithium-eyes-12-year-finniss-underground-mine/1003903938/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Core Lithium eyes 12-year Finniss underground mine (31 Dec 2026, 02:31 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Lithium</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1002"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="fennell group aims for up to c$100m to advance cullaton lake reunion gold founder david fennell plans to acquire the idle cullaton lake gold property in nunavut via a reverse takeover of avidian gold to form cold gold resources. the companies aim to raise between c$65 million and c$100 million to fund spring drilling and modern exploration. fresh capital injection revives historical high-grade gold assets in canada&#39;s far north, bypassing prolonged idle status. gold gold cold gold resources avidian gold barrick mining   mining.com fennell group eyes $69 million for nunavut gold hunt"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T14:35:33+00:00">31 Dec 2026, 01:35 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/fennell-group-eyes-69-million-for-nunavut-gold-hunt/" target="_blank" rel="noopener noreferrer">
+                            Fennell group aims for up to C$100M to advance Cullaton Lake
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Reunion Gold founder David Fennell plans to acquire the idle Cullaton Lake gold property in Nunavut via a reverse takeover of Avidian Gold to form Cold Gold Resources. The companies aim to raise between C$65 million and C$100 million to fund spring drilling and modern exploration.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Fresh capital injection revives historical high-grade gold assets in Canada&#39;s Far North, bypassing prolonged idle status.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/fennell-group-eyes-69-million-for-nunavut-gold-hunt/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Fennell group eyes $69 million for Nunavut gold hunt (31 Dec 2026, 01:35 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1003"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Zinc|Germanium|Turkey|Canada"
+                    data-search-text="pasinex secures germanium-bearing zinc offtake deal with teck pasinex resources agreed to a three-year offtake contract through its horzum unit to supply high-grade germanium-bearing zinc sulphide material from the pinargozu mine in turkey to teck metals&#39; trail operations in british columbia. the agreement secures long-term feedstock for teck while supporting ongoing development at the turkish underground mine. pasinex shares closed at c$0.06 following the announcement. securing long-term offtake with a major counterparty provides critical revenue certainty for mid-tier polymetallic producers while locking in strategic minor-metal feed. industrial minerals zinc germanium turkey canada pasinex resources teck metals horzum maden arama pinargozu mine   resource world magazine pasinex unveils germanium-bearing zinc offtake deal with teck metals"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T13:50:04+00:00">31 Dec 2026, 00:50 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/pasinex-unveils-germanium-bearing-zinc-offtake-deal-with-teck-metals/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=pasinex-unveils-germanium-bearing-zinc-offtake-deal-with-teck-metals" target="_blank" rel="noopener noreferrer">
+                            Pasinex secures Germanium-bearing zinc offtake deal with Teck
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Pasinex Resources agreed to a three-year offtake contract through its Horzum unit to supply high-grade germanium-bearing zinc sulphide material from the Pinargozu mine in Turkey to Teck Metals&#39; Trail operations in British Columbia. The agreement secures long-term feedstock for Teck while supporting ongoing development at the Turkish underground mine. Pasinex shares closed at C$0.06 following the announcement.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing long-term offtake with a major counterparty provides critical revenue certainty for mid-tier polymetallic producers while locking in strategic minor-metal feed.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/pasinex-unveils-germanium-bearing-zinc-offtake-deal-with-teck-metals/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=pasinex-unveils-germanium-bearing-zinc-offtake-deal-with-teck-metals"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Pasinex unveils germanium-bearing zinc offtake deal with Teck Metals (31 Dec 2026, 00:50 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Zinc, Germanium, Turkey, Canada</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1004"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold|Silver|United States"
+                    data-search-text="rio grande secures drill permits for poverty creek gold project rio grande resources obtained federal and state regulatory permits from the us forest service and new mexico authorities for its inaugural drill programme at the poverty creek area within the winston gold-silver project. the planned programme comprises up to 10 drill holes with depths of approximately 1,300 feet, following surface channel sampling that returned up to 46.3 g/t gold and 703 g/t silver. drilling is scheduled to start next month. securing key regulatory approvals de-risks the exploration timeline and allows systematic testing of high-grade historical vein systems in a proven us mining jurisdiction. gold gold silver united states rio grande resources winston project gila national forest   resource world magazine rio grande resources obtains drill permits for poverty creek gold-silver project, new mexico"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-29T14:42:35+00:00">30 Dec 2026, 01:42 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/rio-grande-resources-obtains-drill-permits-for-poverty-creek-gold-silver-project-new-mexico/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rio-grande-resources-obtains-drill-permits-for-poverty-creek-gold-silver-project-new-mexico" target="_blank" rel="noopener noreferrer">
+                            Rio Grande secures drill permits for Poverty Creek gold project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Rio Grande Resources obtained federal and state regulatory permits from the US Forest Service and New Mexico authorities for its inaugural drill programme at the Poverty Creek area within the Winston Gold-Silver Project. The planned programme comprises up to 10 drill holes with depths of approximately 1,300 feet, following surface channel sampling that returned up to 46.3 g/t gold and 703 g/t silver. Drilling is scheduled to start next month.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing key regulatory approvals de-risks the exploration timeline and allows systematic testing of high-grade historical vein systems in a proven US mining jurisdiction.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/rio-grande-resources-obtains-drill-permits-for-poverty-creek-gold-silver-project-new-mexico/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rio-grande-resources-obtains-drill-permits-for-poverty-creek-gold-silver-project-new-mexico"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Rio Grande Resources obtains drill permits for Poverty Creek Gold-Silver Project, New Mexico (30 Dec 2026, 01:42 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold, Silver, United States</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1005"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Copper|Cobalt|Nickel|Platinum Group Metals"
+                    data-search-text="cupani metals sets grade and tonnage targets for blue lake cupani metals awarded 17 million incentive performance share units tied to exploration targets at the 100%-owned blue lake copper-cobalt-nickel project in quebec. vesting requires reporting at least 20 million tonnes grading at least 2% copper equivalent in a compliant technical report by 31 december 2029. the company has started estimating historical grade and tonnage to support upcoming resource statements. linking executive equity incentives directly to defined resource milestones establishes clear accountability for advancing early-stage polymetallic assets towards bankability. industrial minerals copper cobalt nickel platinum group metals cupani metals blue lake project   resource world magazine cupani metals lays out exploration tonnage and grade targets"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-30T14:04:07+00:00">31 Dec 2026, 01:04 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/cupani-metals-lays-out-exploration-tonnage-and-grade-targets/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=cupani-metals-lays-out-exploration-tonnage-and-grade-targets" target="_blank" rel="noopener noreferrer">
+                            Cupani Metals sets grade and tonnage targets for Blue Lake
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Cupani Metals awarded 17 million incentive performance share units tied to exploration targets at the 100%-owned Blue Lake copper-cobalt-nickel project in Quebec. Vesting requires reporting at least 20 million tonnes grading at least 2% copper equivalent in a compliant technical report by 31 December 2029. The company has started estimating historical grade and tonnage to support upcoming resource statements.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Linking executive equity incentives directly to defined resource milestones establishes clear accountability for advancing early-stage polymetallic assets towards bankability.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/cupani-metals-lays-out-exploration-tonnage-and-grade-targets/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=cupani-metals-lays-out-exploration-tonnage-and-grade-targets"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Cupani Metals lays out exploration tonnage and grade targets (31 Dec 2026, 01:04 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper, Cobalt, Nickel, Platinum Group Metals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1006"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold|Sulphides|Canada"
+                    data-search-text="abcourt mines reports november gold output at sleeping giant abcourt mines produced 610 ounces of gold and poured 507 ounces at the sleeping giant mine in northern quebec during november 2026. the mill processed 6,281 tonnes of ore at an average feed grade of 3.18 g/t gold with a 94.8% metallurgical recovery rate. the company also mandated sgs to evaluate sulphide recovery potential across current processing streams and 3.37 million tonnes of historical tailings. routine production updates demonstrate stable operational ramp-up following maintenance, while metallurgical testing of tailings unlocks potential secondary revenue streams from sulphide by-products. gold gold sulphides canada abcourt mines sleeping giant mine sgs   resource world magazine abcourt mines posts november gold production and continues development at sleeping giant, québec"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-29T12:46:33+00:00">29 Dec 2026, 23:46 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/abcourt-mines-posts-november-gold-production-and-continues-development-at-sleeping-giant-quebec/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=abcourt-mines-posts-november-gold-production-and-continues-development-at-sleeping-giant-quebec" target="_blank" rel="noopener noreferrer">
+                            Abcourt Mines reports November gold output at Sleeping Giant
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Abcourt Mines produced 610 ounces of gold and poured 507 ounces at the Sleeping Giant mine in northern Quebec during November 2026. The mill processed 6,281 tonnes of ore at an average feed grade of 3.18 g/t gold with a 94.8% metallurgical recovery rate. The company also mandated SGS to evaluate sulphide recovery potential across current processing streams and 3.37 million tonnes of historical tailings.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Routine production updates demonstrate stable operational ramp-up following maintenance, while metallurgical testing of tailings unlocks potential secondary revenue streams from sulphide by-products.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/abcourt-mines-posts-november-gold-production-and-continues-development-at-sleeping-giant-quebec/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=abcourt-mines-posts-november-gold-production-and-continues-development-at-sleeping-giant-quebec"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Abcourt Mines posts November gold production and continues development at Sleeping Giant, Québec (29 Dec 2026, 23:46 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold, Sulphides, Canada</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-1007"
+                    class="story-entry "
+                    data-pillar="mining_broad"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Helium|Canada"
+                    data-search-text="charbone enters exclusive talks for saskatchewan helium partnership charbone corp signed a non-binding memorandum of understanding to form an industrial partnership with green helium corp, securing exclusivity until 8 april 2027. green helium holds permits covering 83,000 acres in southwestern saskatchewan. the proposed agreement aims to integrate charbone&#39;s industrial gas distribution platform directly back to wellhead production. upstream integration secures captive feedstock for industrial gas distributors, mitigating merchant supply volatility and supporting high-purity customer commitments. broad mining helium canada charbone corp green helium corp   resource world magazine charbone in exclusive discussions on green helium partnership, saskatchewan"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="mining_broad">Broad Mining</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-29T12:06:31+00:00">29 Dec 2026, 23:06 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/charbone-in-exclusive-discussions-on-green-helium-partnership-saskatchewan/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=charbone-in-exclusive-discussions-on-green-helium-partnership-saskatchewan" target="_blank" rel="noopener noreferrer">
+                            Charbone enters exclusive talks for Saskatchewan helium partnership
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Charbone Corp signed a non-binding memorandum of understanding to form an industrial partnership with Green Helium Corp, securing exclusivity until 8 April 2027. Green Helium holds permits covering 83,000 acres in southwestern Saskatchewan. The proposed agreement aims to integrate Charbone&#39;s industrial gas distribution platform directly back to wellhead production.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Upstream integration secures captive feedstock for industrial gas distributors, mitigating merchant supply volatility and supporting high-purity customer commitments.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/charbone-in-exclusive-discussions-on-green-helium-partnership-saskatchewan/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=charbone-in-exclusive-discussions-on-green-helium-partnership-saskatchewan"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Charbone in exclusive discussions on Green Helium Partnership, Saskatchewan (29 Dec 2026, 23:06 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Helium, Canada</div>
+                        
+                    </div>
+                </article>
+                
+            </div>
+
+            <p id="noMatchingStories" class="empty-state" hidden>
+                No developments match the current filter selection.
+                <button type="button" class="reset-link" data-action="reset-filters">Reset filters</button>
+            </p>
+            
+        </main>
+
+        <footer class="page-footer">
+            <span>Latest Minerals News &middot; Automated RSS Ingestion &amp; Gemini Summariser</span>
+            <span>Generated 2 Jan 2027, 23:28 AEDT</span>
+        </footer>
+    </div>
+
+    
+    
+<script>
+/**
+ * Latest Minerals News — Client Interaction Controller
+ *
+ * Powers both the live Flask dashboard and standalone/GitHub Pages HTML builds
+ * with zero external JS dependencies.
+ */
+
+(function () {
+    "use strict";
+
+    const THEME_STORAGE_KEY = "miningPulseTheme";
+
+    const filterState = {
+        pillar: "all",
+        alertsOnly: false,
+        highImpactOnly: false,
+        query: ""
+    };
+
+    let scanPollTimer = null;
+
+    function safeGetStorage(key) {
+        try {
+            return window.localStorage.getItem(key);
+        } catch (_err) {
+            return null;
+        }
+    }
+
+    function safeSetStorage(key, value) {
+        try {
+            window.localStorage.setItem(key, value);
+        } catch (_err) {}
+    }
+
+    function applyTheme(theme, persist) {
+        const normalised = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalised);
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.setAttribute("aria-pressed", normalised === "dark" ? "true" : "false");
+            themeBtn.textContent = normalised === "dark" ? "Light desk" : "Night desk";
+        }
+
+        if (persist) {
+            safeSetStorage(THEME_STORAGE_KEY, normalised);
+        }
+    }
+
+    function initTheme() {
+        applyTheme(safeGetStorage(THEME_STORAGE_KEY) || "light", false);
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", function () {
+                const current = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(current === "dark" ? "light" : "dark", true);
+            });
+        }
+    }
+
+    function matchesSecondaryFilters(card) {
+        if (filterState.alertsOnly && card.getAttribute("data-alert") !== "true") {
+            return false;
+        }
+        if (filterState.highImpactOnly && card.getAttribute("data-impact") !== "High") {
+            return false;
+        }
+        if (filterState.query) {
+            const blob = card.getAttribute("data-search-text") || "";
+            if (blob.indexOf(filterState.query) === -1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function applyStoryFilters() {
+        const cards = Array.prototype.slice.call(document.querySelectorAll(".story-entry"));
+        if (cards.length === 0) {
+            return;
+        }
+
+        const pillarCounts = {
+            all: 0,
+            critical_minerals: 0,
+            gold: 0,
+            industrial_minerals: 0,
+            mining_broad: 0
+        };
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const cardPillar = card.getAttribute("data-pillar") || "mining_broad";
+            const passesSecondary = matchesSecondaryFilters(card);
+
+            if (passesSecondary) {
+                pillarCounts.all += 1;
+                if (Object.prototype.hasOwnProperty.call(pillarCounts, cardPillar)) {
+                    pillarCounts[cardPillar] += 1;
+                }
+            }
+
+            const passesPillar = filterState.pillar === "all" || cardPillar === filterState.pillar;
+            const isVisible = passesSecondary && passesPillar;
+            card.hidden = !isVisible;
+            if (isVisible) {
+                visibleCount += 1;
+            }
+        });
+
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
+            const tabPillar = tab.getAttribute("data-pillar") || "all";
+            const active = tabPillar === filterState.pillar;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", active ? "true" : "false");
+            const countEl = tab.querySelector(".tab-num");
+            if (countEl && Object.prototype.hasOwnProperty.call(pillarCounts, tabPillar)) {
+                countEl.textContent = String(pillarCounts[tabPillar]);
+            }
+        });
+
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.classList.toggle("is-active", col.getAttribute("data-pillar-target") === filterState.pillar);
+        });
+
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            const q = (link.getAttribute("data-watch-query") || "").toLowerCase();
+            link.classList.toggle("is-active", q.length > 0 && filterState.query === q);
+        });
+
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.checked = filterState.highImpactOnly;
+        }
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.checked = filterState.alertsOnly;
+        }
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.textContent = filterState.alertsOnly
+                ? "Showing alerts only (show all)"
+                : "Filter feed to alerts";
+        }
+
+        const visibleCountEl = document.getElementById("visibleStoryCount");
+        if (visibleCountEl) {
+            visibleCountEl.textContent =
+                "Showing " + visibleCount + " of " + cards.length + " developments";
+        }
+
+        const hasActiveFilter =
+            filterState.pillar !== "all" ||
+            filterState.alertsOnly ||
+            filterState.highImpactOnly ||
+            filterState.query.length > 0;
+
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        if (resetBtn) {
+            resetBtn.hidden = !hasActiveFilter;
+        }
+
+        const noMatchEl = document.getElementById("noMatchingStories");
+        if (noMatchEl) {
+            noMatchEl.hidden = visibleCount > 0;
+        }
+    }
+
+    function resetAllFilters() {
+        filterState.pillar = "all";
+        filterState.alertsOnly = false;
+        filterState.highImpactOnly = false;
+        filterState.query = "";
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.value = "";
+        }
+        applyStoryFilters();
+    }
+
+    function initFilterControls() {
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                filterState.pillar = tab.getAttribute("data-pillar") || "all";
+                applyStoryFilters();
+            });
+        });
+
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.addEventListener("click", function () {
+                const target = col.getAttribute("data-pillar-target") || "all";
+                filterState.pillar = filterState.pillar === target ? "all" : target;
+                applyStoryFilters();
+            });
+        });
+
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.addEventListener("change", function () {
+                filterState.highImpactOnly = highCheck.checked;
+                applyStoryFilters();
+            });
+        }
+
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.addEventListener("change", function () {
+                filterState.alertsOnly = alertsCheck.checked;
+                applyStoryFilters();
+            });
+        }
+
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                filterState.query = searchInput.value.trim().toLowerCase();
+                applyStoryFilters();
+            });
+        }
+
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const target = (link.getAttribute("data-watch-query") || "").trim();
+                if (!target) {
+                    return;
+                }
+                if (filterState.query === target.toLowerCase()) {
+                    filterState.query = "";
+                    if (searchInput) searchInput.value = "";
+                } else {
+                    filterState.pillar = "all";
+                    filterState.query = target.toLowerCase();
+                    if (searchInput) searchInput.value = target;
+                }
+                applyStoryFilters();
+            });
+        });
+
+        document.querySelectorAll("[data-jump-card]").forEach(function (jumpLink) {
+            jumpLink.addEventListener("click", function () {
+                const cardId = jumpLink.getAttribute("data-jump-card");
+                const targetCard = cardId ? document.getElementById(cardId) : null;
+                if (targetCard && targetCard.hidden) {
+                    resetAllFilters();
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-action="reset-filters"]').forEach(function (btn) {
+            btn.addEventListener("click", resetAllFilters);
+        });
+    }
+
+    function initFeedHealthDrawer() {
+        const toggleBtn = document.getElementById("feedHealthToggleBtn");
+        const drawer = document.getElementById("feedHealthDrawer");
+        if (toggleBtn && drawer) {
+            toggleBtn.addEventListener("click", function () {
+                const opening = drawer.hidden;
+                drawer.hidden = !opening;
+                toggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+            });
+        }
+
+        document.querySelectorAll(".source-toggle-btn").forEach(function (btn) {
+            btn.addEventListener("click", async function () {
+                const sourceId = btn.getAttribute("data-source-id");
+                if (!sourceId) return;
+                btn.disabled = true;
+                try {
+                    const resp = await fetch("/api/sources/toggle", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ sourceId: sourceId })
+                    });
+                    if (!resp.ok) throw new Error("HTTP " + resp.status);
+                    const payload = await resp.json();
+                    const isEnabled = Boolean(payload.enabled);
+                    btn.setAttribute("data-enabled", isEnabled ? "true" : "false");
+                    btn.textContent = isEnabled ? "Enabled" : "Paused";
+                    const counter = document.getElementById("enabledSourcesCount");
+                    if (counter && typeof payload.enabledCount === "number") {
+                        counter.textContent = String(payload.enabledCount);
+                    }
+                } catch (err) {
+                    console.error("Failed to toggle source status:", err);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    }
+
+    function initEditionSelector() {
+        const editionSelect = document.getElementById("editionSelect");
+        if (!editionSelect) {
+            return;
+        }
+        editionSelect.addEventListener("change", function () {
+            const selectedOption = editionSelect.options[editionSelect.selectedIndex];
+            const staticUrl = selectedOption ? selectedOption.getAttribute("data-static-url") : null;
+            if (staticUrl) {
+                window.location.href = staticUrl;
+                return;
+            }
+            const runId = editionSelect.value;
+            window.location.href = runId ? "/?run_id=" + encodeURIComponent(runId) : "/";
+        });
+    }
+
+    function computeStageProgressPercent(stage) {
+        const lower = (stage || "").toLowerCase();
+        if (lower.indexOf("init") !== -1 || lower.indexOf("source") !== -1) return 14;
+        if (lower.indexOf("fetch") !== -1 || lower.indexOf("poll") !== -1) return 32;
+        if (lower.indexOf("dedup") !== -1 || lower.indexOf("filter") !== -1) return 48;
+        if (lower.indexOf("enrich") !== -1 || lower.indexOf("article") !== -1) return 64;
+        if (lower.indexOf("summar") !== -1 || lower.indexOf("gemini") !== -1) return 84;
+        if (lower.indexOf("render") !== -1 || lower.indexOf("report") !== -1) return 95;
+        if (lower.indexOf("complet") !== -1 || lower.indexOf("done") !== -1) return 100;
+        return 25;
+    }
+
+    function renderScanProgress(status) {
+        const panel = document.getElementById("scanProgressPanel");
+        const stageEl = document.getElementById("scanStageLabel");
+        const detailEl = document.getElementById("scanDetailLabel");
+        const fillEl = document.getElementById("scanProgressFill");
+        const scanBtn = document.getElementById("scanNowBtn");
+        const errorBox = document.getElementById("scanErrorBanner");
+
+        if (status.error && errorBox) {
+            errorBox.textContent = "Scan error: " + status.error;
+            errorBox.hidden = false;
+        }
+
+        if (status.running) {
+            if (panel) panel.hidden = false;
+            if (scanBtn) {
+                scanBtn.disabled = true;
+                scanBtn.textContent = "Scanning feeds…";
+            }
+            if (stageEl) stageEl.textContent = status.stage || "Scanning";
+            if (detailEl) detailEl.textContent = status.detail || "Polling verified mining RSS feeds…";
+            if (fillEl) fillEl.style.width = computeStageProgressPercent(status.stage) + "%";
+        } else if (scanBtn) {
+            scanBtn.disabled = false;
+            scanBtn.textContent = "↻ Scan now";
+        }
+    }
+
+    function startScanPolling() {
+        if (scanPollTimer !== null) return;
+        scanPollTimer = window.setInterval(async function () {
+            try {
+                const resp = await fetch("/api/scan/status", { cache: "no-store" });
+                if (!resp.ok) return;
+                const status = await resp.json();
+                renderScanProgress(status);
+                if (!status.running) {
+                    window.clearInterval(scanPollTimer);
+                    scanPollTimer = null;
+                    if (!status.error) {
+                        window.location.href = "/";
+                    } else {
+                        const panel = document.getElementById("scanProgressPanel");
+                        if (panel) panel.hidden = true;
+                    }
+                }
+            } catch (err) {
+                console.error("Status poll failed:", err);
+            }
+        }, 1000);
+    }
+
+    function initScanTrigger() {
+        const scanBtn = document.getElementById("scanNowBtn");
+        if (!scanBtn) return;
+
+        scanBtn.addEventListener("click", async function () {
+            const errorBox = document.getElementById("scanErrorBanner");
+            if (errorBox) errorBox.hidden = true;
+            renderScanProgress({
+                running: true,
+                stage: "Initialising",
+                detail: "Starting mining intelligence scan pipeline…",
+                lastRunId: null,
+                error: null
+            });
+
+            try {
+                const resp = await fetch("/api/scan", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({})
+                });
+                if (resp.ok || resp.status === 409) {
+                    renderScanProgress(await resp.json());
+                    startScanPolling();
+                } else {
+                    const errPayload = await resp.json().catch(function () {
+                        return { error: "HTTP " + resp.status };
+                    });
+                    renderScanProgress({
+                        running: false,
+                        stage: "Failed",
+                        detail: "",
+                        lastRunId: null,
+                        error: errPayload.error || "Unable to start scan."
+                    });
+                }
+            } catch (err) {
+                renderScanProgress({
+                    running: false,
+                    stage: "Failed",
+                    detail: "",
+                    lastRunId: null,
+                    error: err && err.message ? err.message : "Network error starting scan."
+                });
+            }
+        });
+
+        if (window.__INITIAL_SCAN_RUNNING__ === true) {
+            startScanPolling();
+        }
+    }
+
+    function bootstrapApp() {
+        initTheme();
+        initFilterControls();
+        initFeedHealthDrawer();
+        initEditionSelector();
+        initScanTrigger();
+        applyStoryFilters();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+        bootstrapApp();
+    }
+})();
+
+</script>
+
+</body>
+</html>

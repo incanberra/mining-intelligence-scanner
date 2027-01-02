@@ -1,0 +1,3753 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Minerals News — Edition #51</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6d66'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <!-- Prevent flash of light theme when Night desk mode was persisted in localStorage -->
+    <script>
+        (function () {
+            try {
+                if (window.localStorage.getItem("miningPulseTheme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (_e) {}
+        })();
+    </script>
+    
+<style>
+/* ==========================================================================
+   Latest Minerals News — Minimalist Architectural Gallery Theme
+   --------------------------------------------------------------------------
+   - 2 Font Families: Newsreader (editorial headings) + Inter (body/UI)
+   - Strict 3-Size Body Scale: 20px headings, 15.5px body prose, 13.5px meta
+   - Subdued mineral palette with calibrated Night desk dark-mode tokens
+   ========================================================================== */
+
+:root {
+    --bg-page: #ffffff;
+    --bg-header: #f8faf9;
+    --bg-subtle: #f5f7f9;
+    --bg-lead: #f2f7f6;
+    --bg-watchlist: #faf8f4;
+    --bg-hover: #eef2f3;
+
+    --ink-primary: #111318;
+    --ink-secondary: #373d49;
+    --ink-muted: #586070;
+    --border-hairline: #e2e6ec;
+    --border-strong: #0f6d66;
+
+    --accent-primary: #0f6d66;
+    --accent-primary-tint: rgba(15, 109, 102, 0.055);
+    --accent-gold: #a16207;
+    --accent-gold-tint: rgba(161, 98, 7, 0.055);
+    --accent-industrial: #1e4ea8;
+    --accent-industrial-tint: rgba(30, 78, 168, 0.05);
+    --accent-broad: #7c5138;
+    --accent-broad-tint: rgba(124, 81, 56, 0.05);
+    --accent-high: #a62626;
+    --accent-alert: #a16207;
+    --accent-ok: #0f6d66;
+    --accent-err: #a62626;
+
+    --font-serif: "Newsreader", Georgia, Cambria, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --text-heading: 1.25rem;      /* 20px */
+    --text-body: 0.96875rem;      /* 15.5px */
+    --text-sm: 0.84375rem;        /* 13.5px */
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --max-width: 1180px;
+}
+
+[data-theme="dark"] {
+    --bg-page: #0c0f14;
+    --bg-header: #10151d;
+    --bg-subtle: #141a23;
+    --bg-lead: #101b1b;
+    --bg-watchlist: #171510;
+    --bg-hover: #1b222e;
+
+    --ink-primary: #f2f4f8;
+    --ink-secondary: #c9d0dc;
+    --ink-muted: #939dad;
+    --border-hairline: #232a36;
+    --border-strong: #2dd4bf;
+
+    --accent-primary: #2dd4bf;
+    --accent-primary-tint: rgba(45, 212, 191, 0.08);
+    --accent-gold: #e5a93c;
+    --accent-gold-tint: rgba(229, 169, 60, 0.08);
+    --accent-industrial: #6ca0ff;
+    --accent-industrial-tint: rgba(108, 160, 255, 0.08);
+    --accent-broad: #d4946a;
+    --accent-broad-tint: rgba(212, 148, 106, 0.08);
+    --accent-high: #f87171;
+    --accent-alert: #e5a93c;
+    --accent-ok: #34d399;
+    --accent-err: #f87171;
+}
+
+/* Semantic pillar colour inheritance across tabs, synthesis columns & story accents */
+[data-pillar="critical_minerals"] {
+    --p-color: var(--accent-primary);
+    --p-tint: var(--accent-primary-tint);
+}
+
+[data-pillar="gold"] {
+    --p-color: var(--accent-gold);
+    --p-tint: var(--accent-gold-tint);
+}
+
+[data-pillar="industrial_minerals"] {
+    --p-color: var(--accent-industrial);
+    --p-tint: var(--accent-industrial-tint);
+}
+
+[data-pillar="mining_broad"] {
+    --p-color: var(--accent-broad);
+    --p-tint: var(--accent-broad-tint);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+a {
+    color: inherit;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   1. Single-Line Minimalist Top Bar
+   -------------------------------------------------------------------------- */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--bg-header);
+    border-top: 2px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.top-bar-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.72rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand-mark {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.top-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.edition-select {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.35rem 0.65rem;
+    height: 34px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    max-width: 340px;
+    transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.edition-select:hover,
+.edition-select:focus {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+    outline: none;
+}
+
+.nav-text-btn {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0.25rem 0.15rem;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 180ms var(--ease-out);
+}
+
+.nav-text-btn:hover {
+    color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   2. Page Container & Architectural Masthead
+   -------------------------------------------------------------------------- */
+.page-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+}
+
+.masthead {
+    padding-bottom: 1.65rem;
+    border-bottom: 2px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.masthead-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.15rem, 3.8vw, 3rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+}
+
+.masthead-subtitle {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+    max-width: 60ch;
+}
+
+.masthead-right {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.masthead-meta {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    text-align: right;
+    line-height: 1.5;
+}
+
+.masthead-meta strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.btn-scan-primary {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 4px;
+    padding: 0.5rem 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 180ms var(--ease-out);
+}
+
+[data-theme="dark"] .btn-scan-primary {
+    color: #0c0f14;
+}
+
+.btn-scan-primary:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.btn-scan-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Scan Progress & Delta Banners */
+.scan-progress-panel {
+    padding: 0.9rem 1.15rem;
+    margin-top: 1.25rem;
+    background-color: var(--bg-lead);
+    border-left: 3px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.scan-progress-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: var(--text-sm);
+    margin-bottom: 0.55rem;
+}
+
+.scan-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.pulse-spinner {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    display: inline-block;
+}
+
+.scan-detail-text {
+    color: var(--ink-secondary);
+}
+
+.scan-progress-track {
+    width: 100%;
+    height: 4px;
+    background-color: var(--border-hairline);
+    overflow: hidden;
+}
+
+.scan-progress-fill {
+    height: 100%;
+    width: 18%;
+    background-color: var(--accent-primary);
+    transition: width 240ms var(--ease-out);
+}
+
+.error-banner {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--accent-err);
+    background-color: var(--bg-subtle);
+    color: var(--accent-err);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.delta-check-banner {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-subtle);
+    border-left: 3px solid var(--accent-industrial);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: var(--text-sm);
+}
+
+.delta-check-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    color: var(--ink-secondary);
+}
+
+.delta-check-copy strong {
+    color: var(--ink-primary);
+}
+
+.delta-check-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Collapsible Feed Health Drawer (Clean Hairline Table)
+   -------------------------------------------------------------------------- */
+.feed-drawer {
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 1.5rem 0;
+}
+
+.feed-drawer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.feed-drawer-title {
+    margin: 0;
+    font-size: var(--text-heading);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.feed-table-wrap {
+    overflow-x: auto;
+}
+
+.feed-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.feed-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.feed-table td {
+    padding: 0.55rem 0.75rem 0.55rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+}
+
+.feed-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cell-muted {
+    color: var(--ink-muted);
+}
+
+.cell-num {
+    text-align: right;
+    padding-right: 0;
+}
+
+.status-ok {
+    color: var(--accent-ok);
+    font-weight: 500;
+}
+
+.status-err {
+    color: var(--accent-err);
+    font-weight: 500;
+}
+
+.status-muted {
+    color: var(--ink-muted);
+}
+
+.source-toggle-btn {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.source-toggle-btn[data-enabled="true"] {
+    color: var(--accent-ok);
+    border-color: var(--accent-ok);
+}
+
+.source-toggle-btn:hover {
+    border-color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Executive Briefing & 4-Column Hairline Synthesis
+   -------------------------------------------------------------------------- */
+.briefing-section {
+    padding: 1.75rem 0 0;
+}
+
+.lead-takeaway {
+    padding: 1.3rem 1.5rem;
+    background-color: var(--bg-lead);
+    border-left: 3px solid var(--accent-primary);
+    border-bottom: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+}
+
+.section-heading {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--accent-primary);
+    letter-spacing: -0.01em;
+}
+
+.lead-prose {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+    max-width: 65ch;
+}
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.sector-col {
+    appearance: none;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-top: 2px solid var(--p-color, var(--border-hairline));
+    border-right: 1px solid var(--border-hairline);
+    padding: 1.25rem 1.3rem 1.45rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: background-color 180ms var(--ease-out);
+}
+
+.sector-col:first-child {
+    padding-left: 1rem;
+}
+
+.sector-col:last-child {
+    border-right: none;
+    padding-right: 1rem;
+}
+
+.sector-col:hover,
+.sector-col.is-active {
+    background-color: var(--p-tint, var(--bg-subtle));
+}
+
+.sector-col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.sector-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--p-color, var(--ink-primary));
+}
+
+.sector-count {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-weight: 500;
+}
+
+.sector-prose {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Watchlist News Alerts & Warm-Stone Monitor Strip
+   -------------------------------------------------------------------------- */
+.watchlist-section {
+    margin-top: 1.25rem;
+}
+
+.watchlist-alerts-panel {
+    background-color: var(--bg-watchlist);
+    border-left: 3px solid var(--accent-gold);
+    border-top: 1px solid var(--border-hairline);
+    border-right: 1px solid var(--border-hairline);
+    padding: 1rem 1.25rem;
+}
+
+.watchlist-alerts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.watchlist-alerts-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.watchlist-alert-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.watchlist-alert-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border-hairline);
+    font-size: var(--text-sm);
+}
+
+.watchlist-alert-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.watchlist-alert-link {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-decoration: none;
+}
+
+.watchlist-alert-link:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.watchlist-alert-meta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.watchlist-strip {
+    padding: 0.78rem 1rem;
+    background-color: var(--bg-watchlist);
+    border-left: 2px solid var(--accent-gold);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+    font-size: var(--text-sm);
+}
+
+.watchlist-label {
+    font-weight: 600;
+    color: var(--accent-gold);
+    white-space: nowrap;
+}
+
+.watchlist-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.85rem;
+}
+
+.watchlist-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out);
+}
+
+.watchlist-link:hover,
+.watchlist-link.is-active {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Connected Underlined Filter Bar & Inline Switches
+   -------------------------------------------------------------------------- */
+.filter-bar {
+    padding: 1.15rem 0 0;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.35rem;
+}
+
+.filter-tab {
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 0.25rem 0 0.85rem;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out);
+}
+
+.filter-tab:hover {
+    color: var(--ink-primary);
+}
+
+.filter-tab.is-active {
+    color: var(--p-color, var(--accent-primary));
+    font-weight: 600;
+}
+
+.filter-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--p-color, var(--accent-primary));
+}
+
+.tab-num {
+    color: var(--ink-muted);
+    font-weight: 400;
+    margin-left: 0.2rem;
+}
+
+.filter-tools {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding-bottom: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.inline-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.inline-check input {
+    accent-color: var(--accent-primary);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.search-field {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    width: 245px;
+    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.search-field:focus {
+    outline: none;
+    border-color: var(--ink-primary);
+    background-color: var(--bg-page);
+}
+
+.results-bar {
+    padding: 0.9rem 0 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.reset-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent-primary);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.reset-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Editorial 2-Column Story Stream (Zero Card Cages, Pure Typography)
+   -------------------------------------------------------------------------- */
+.story-stream {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+}
+
+.story-entry {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.story-entry.is-alert {
+    border-left: 3px solid var(--accent-alert);
+    padding-left: 1rem;
+    background-color: var(--bg-watchlist);
+    padding-right: 0.85rem;
+}
+
+.story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.meta-pillar {
+    font-weight: 600;
+    color: var(--p-color, var(--ink-primary));
+}
+
+.meta-high {
+    color: var(--accent-high);
+    font-weight: 600;
+}
+
+.meta-alert {
+    color: var(--accent-alert);
+    font-weight: 600;
+}
+
+.meta-muted {
+    color: var(--ink-muted);
+}
+
+.meta-sep {
+    color: var(--border-hairline);
+}
+
+.story-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    max-width: 58ch;
+}
+
+.story-title a {
+    text-decoration: none;
+    transition: color 160ms var(--ease-out);
+}
+
+.story-title a:hover {
+    color: var(--accent-primary);
+}
+
+.story-summary {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    max-width: 65ch;
+}
+
+.story-why {
+    margin: 0.25rem 0 0;
+    padding: 0.45rem 0.85rem;
+    background-color: var(--p-tint, var(--bg-subtle));
+    border-left: 2px solid var(--p-color, var(--accent-primary));
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-primary);
+    max-width: 63ch;
+}
+
+.why-prefix {
+    font-weight: 600;
+    color: var(--p-color, var(--accent-primary));
+}
+
+.story-foot {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+.story-sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.source-link {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 160ms var(--ease-out);
+}
+
+.source-link:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.story-topics {
+    color: var(--ink-muted);
+}
+
+.empty-state {
+    padding: 2.75rem 0;
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Minimal Footer
+   -------------------------------------------------------------------------- */
+.page-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & 390px Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .lead-takeaway {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .sector-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sector-col:nth-child(2n) {
+        border-right: none;
+    }
+
+    .sector-col:nth-child(n + 3) {
+        border-top: 2px solid var(--p-color, var(--border-hairline));
+    }
+
+    .story-stream {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .top-bar-inner {
+        padding: 0.65rem 1rem;
+        flex-wrap: wrap;
+    }
+
+    .top-nav-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    .edition-select {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .page-container {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .masthead-meta {
+        text-align: left;
+    }
+
+    .sector-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sector-col {
+        border-right: none;
+        padding: 1.1rem 0.75rem;
+    }
+
+    .filter-tabs {
+        gap: 1rem;
+    }
+
+    .search-field {
+        width: 100%;
+    }
+
+    .filter-tools {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+@media print {
+    .top-bar,
+    .btn-scan-primary,
+    .filter-bar,
+    .feed-drawer,
+    .scan-progress-panel {
+        display: none !important;
+    }
+
+    .story-stream {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+</head>
+<body>
+    <!-- ==================================================================
+         1. Single-Line Minimalist Sticky Top Bar
+         ================================================================== -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <span class="brand-mark">Resources &amp; Commodities News Monitor</span>
+            <div class="top-nav-controls">
+                
+
+<label for="editionSelect" class="sr-only">Select edition</label>
+<select id="editionSelect" class="edition-select" aria-label="Select edition">
+    
+    <option value="74" data-static-url="../index.html" >
+        Edition #74 &middot; 2 Jan 2027, 23:28 AEDT (1)
+    </option>
+    
+    <option value="73" data-static-url="edition_73.html" >
+        Edition #73 &middot; 2 Jan 2027, 11:54 AEDT (1)
+    </option>
+    
+    <option value="72" data-static-url="edition_72.html" >
+        Edition #72 &middot; 2 Jan 2027, 00:50 AEDT (1)
+    </option>
+    
+    <option value="71" data-static-url="edition_71.html" >
+        Edition #71 &middot; 1 Jan 2027, 11:53 AEDT (6)
+    </option>
+    
+    <option value="70" data-static-url="edition_70.html" >
+        Edition #70 &middot; 1 Jan 2027, 00:19 AEDT (4)
+    </option>
+    
+    <option value="69" data-static-url="edition_69.html" >
+        Edition #69 &middot; 31 Dec 2026, 11:37 AEDT (12)
+    </option>
+    
+    <option value="68" data-static-url="edition_68.html" >
+        Edition #68 &middot; 30 Dec 2026, 23:59 AEDT (1)
+    </option>
+    
+    <option value="67" data-static-url="edition_67.html" >
+        Edition #67 &middot; 30 Dec 2026, 11:56 AEDT (7)
+    </option>
+    
+    <option value="66" data-static-url="edition_66.html" >
+        Edition #66 &middot; 30 Dec 2026, 00:46 AEDT (3)
+    </option>
+    
+    <option value="65" data-static-url="edition_65.html" >
+        Edition #65 &middot; 29 Dec 2026, 13:34 AEDT (6)
+    </option>
+    
+    <option value="64" data-static-url="edition_64.html" >
+        Edition #64 &middot; 29 Dec 2026, 01:39 AEDT (8)
+    </option>
+    
+    <option value="61" data-static-url="edition_61.html" >
+        Edition #61 &middot; 27 Dec 2026, 09:57 AEDT (4)
+    </option>
+    
+    <option value="57" data-static-url="edition_57.html" >
+        Edition #57 &middot; 25 Dec 2026, 10:43 AEDT (4)
+    </option>
+    
+    <option value="56" data-static-url="edition_56.html" >
+        Edition #56 &middot; 24 Dec 2026, 23:40 AEDT (2)
+    </option>
+    
+    <option value="55" data-static-url="edition_55.html" >
+        Edition #55 &middot; 24 Dec 2026, 10:50 AEDT (10)
+    </option>
+    
+    <option value="54" data-static-url="edition_54.html" >
+        Edition #54 &middot; 23 Dec 2026, 23:31 AEDT (11)
+    </option>
+    
+    <option value="53" data-static-url="edition_53.html" >
+        Edition #53 &middot; 23 Dec 2026, 10:56 AEDT (23)
+    </option>
+    
+    <option value="52" data-static-url="edition_52.html" >
+        Edition #52 &middot; 22 Dec 2026, 23:52 AEDT (5)
+    </option>
+    
+    <option value="51" data-static-url="edition_51.html" selected>
+        Edition #51 &middot; 22 Dec 2026, 12:46 AEDT (29)
+    </option>
+    
+    <option value="50" data-static-url="edition_50.html" >
+        Edition #50 &middot; 22 Dec 2026, 00:20 AEDT (13)
+    </option>
+    
+</select>
+
+
+<button type="button" id="feedHealthToggleBtn" class="nav-text-btn" aria-expanded="false" aria-controls="feedHealthDrawer">
+    Sources (13/14)
+</button>
+
+
+<a href="https://github.com/incanberra/mining-intelligence-scanner/actions/workflows/scan_and_deploy.yml" target="_blank" rel="noopener" class="nav-text-btn" title="Auto-updated twice daily via GitHub Actions">
+    Actions &#8599;
+</a>
+
+
+<button type="button" id="themeToggleBtn" class="nav-text-btn" aria-pressed="false">
+    Night desk
+</button>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- ==============================================================
+             2. Architectural Masthead
+             ============================================================== -->
+        <section class="masthead">
+            <div>
+                <h1 class="masthead-title">Latest Minerals News</h1>
+                <p class="masthead-subtitle">Critical Minerals, Gold, Industrial Minerals and Global Mining Operations</p>
+            </div>
+            <div class="masthead-right">
+                <div class="masthead-meta">
+                    
+                    <div><strong>Edition #51</strong> &middot; 22 Dec 2026, 12:46 AEDT</div>
+                    <div>14 feeds polled &middot; 51 new articles &middot; 29 developments</div>
+                    
+                </div>
+
+                
+
+            </div>
+        </section>
+
+        <!-- Live Background Scan Progress (Dashboard Mode) -->
+        
+
+        <!-- Up-To-Date Delta Check Banner -->
+        
+
+        <!-- ==============================================================
+             3. Collapsible Feed Health & Sources Table
+             ============================================================== -->
+        <section id="feedHealthDrawer" class="feed-drawer" hidden>
+            <div class="feed-drawer-head">
+                <h2 class="feed-drawer-title">Monitored publications</h2>
+                <span class="cell-muted" style="font-size: var(--text-sm);">
+                    
+                    Deduplicated by canonical URL, GUID and title stem
+                </span>
+            </div>
+
+            
+            <div class="feed-table-wrap">
+                <table class="feed-table">
+                    <thead>
+                        <tr>
+                            <th>Publication</th>
+                            <th>Region &amp; focus</th>
+                            <th>Status</th>
+                            <th class="cell-num">Items</th>
+                            <th class="cell-num">Latency</th>
+                            <th>Last checked</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/feed/" target="_blank" rel="noopener noreferrer">MINING.com &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Broad Mining</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">282 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/commodity/gold/feed/" target="_blank" rel="noopener noreferrer">MINING.com (Gold) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">340 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.mining.com/commodity/nickel/feed/" target="_blank" rel="noopener noreferrer">MINING.com (Nickel) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Nickel</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">436 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.northernminer.com/feed/" target="_blank" rel="noopener noreferrer">The Northern Miner &#8599;</a>
+                            </td>
+                            <td class="cell-muted">North America / Global &middot; Finance &amp; Critical Minerals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">20</td>
+                            <td class="cell-num cell-muted">215 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.miningweekly.com/page/latest-news/feed" target="_blank" rel="noopener noreferrer">Mining Weekly &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Projects &amp; Commodities</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">36</td>
+                            <td class="cell-num cell-muted">483 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.australianmining.com.au/feed/" target="_blank" rel="noopener noreferrer">Australian Mining &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Australia &middot; Operations &amp; Critical Minerals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">5</td>
+                            <td class="cell-num cell-muted">194 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.canadianminingjournal.com/feed/" target="_blank" rel="noopener noreferrer">Canadian Mining Journal &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Americas &middot; Exploration &amp; Nickel/Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">476 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://im-mining.com/feed/" target="_blank" rel="noopener noreferrer">International Mining &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Operations &amp; Processing</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">1019 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://www.kitco.com/news/rss/kitconewsfeedextended.xml" target="_blank" rel="noopener noreferrer">Kitco News &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Gold &amp; Precious Metals</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">10</td>
+                            <td class="cell-num cell-muted">376 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://investingnews.com/feed/" target="_blank" rel="noopener noreferrer">Investing News Network &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals, Gold &amp; Nickel</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">30</td>
+                            <td class="cell-num cell-muted">171 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://stockhead.com.au/resources/feed/" target="_blank" rel="noopener noreferrer">Stockhead (Resources) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Australia &middot; ASX Critical Minerals &amp; Gold</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">50</td>
+                            <td class="cell-num cell-muted">349 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://resourceworld.com/feed/" target="_blank" rel="noopener noreferrer">Resource World Magazine &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Junior Exploration</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">12</td>
+                            <td class="cell-num cell-muted">1394 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://theoregongroup.substack.com/feed" target="_blank" rel="noopener noreferrer">The Oregon Group &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals &amp; Gold Strategy</td>
+                            <td>
+                                
+                                <span class="status-err" title="HTTP 403">403</span>
+                                
+                            </td>
+                            <td class="cell-num">0</td>
+                            <td class="cell-num cell-muted">108 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <a class="source-link" href="https://investornews.com/feed/" target="_blank" rel="noopener noreferrer">InvestorNews (CMI) &#8599;</a>
+                            </td>
+                            <td class="cell-muted">Global &middot; Critical Minerals &amp; Rare Earths</td>
+                            <td>
+                                
+                                <span class="status-ok">200 OK</span>
+                                
+                            </td>
+                            <td class="cell-num">10</td>
+                            <td class="cell-num cell-muted">121 ms</td>
+                            <td class="cell-muted">2 Jan 2027, 23:28 AEDT</td>
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            
+        </section>
+
+        <!-- ==============================================================
+             4. Executive Synthesis (Lead Takeaway + 4-Column Hairline Grid)
+             ============================================================== -->
+        <section class="briefing-section" aria-label="Executive synthesis">
+            <div class="lead-takeaway">
+                <h2 class="section-heading">Lead takeaway</h2>
+                <p class="lead-prose">Global mining activity was driven by major project feasibility updates, environmental permitting milestones, and tightening supply constraints across key base and precious metals.</p>
+            </div>
+
+            <div class="sector-grid" aria-label="Sector synthesis">
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="critical_minerals"
+                    data-pillar="critical_minerals"
+                    title="Filter stories to Critical Minerals"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Critical Minerals</span>
+                        <span class="sector-count">5</span>
+                    </div>
+                    <p class="sector-prose">Developers advanced project pipelines through strategic funding and licensing wins, including preliminary injunctions in Brazil and US defence funding for tungsten.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="gold"
+                    data-pillar="gold"
+                    title="Filter stories to Gold"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Gold</span>
+                        <span class="sector-count">14</span>
+                    </div>
+                    <p class="sector-prose">Gold developers reported robust economic studies and regulatory clearances, led by Barrick&#39;s US$4.2 billion NPV assessment for Fourmile and New Found Gold&#39;s environmental release.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="industrial_minerals"
+                    data-pillar="industrial_minerals"
+                    title="Filter stories to Industrial Minerals"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Industrial Minerals</span>
+                        <span class="sector-count">8</span>
+                    </div>
+                    <p class="sector-prose">Copper and tungsten operations navigated significant headwinds and milestones, highlighted by production halts in Brazil and Chile alongside Almonty reaching steady-state production in South Korea.</p>
+                </button>
+                
+                <button
+                    type="button"
+                    class="sector-col"
+                    data-pillar-target="mining_broad"
+                    data-pillar="mining_broad"
+                    title="Filter stories to Broad Mining"
+                >
+                    <div class="sector-col-head">
+                        <span class="sector-name">Broad Mining</span>
+                        <span class="sector-count">2</span>
+                    </div>
+                    <p class="sector-prose">Diversified mining operators secured long-term lease renewals and advanced specialised education programmes backed by major producers.</p>
+                </button>
+                
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             5. Priority Watchlist News Alerts & Monitor Strip
+             ============================================================== -->
+        
+        <section class="watchlist-section has-alerts" aria-label="Watchlist monitor">
+            
+            <div class="watchlist-alerts-panel">
+                <div class="watchlist-alerts-head">
+                    <h2 class="watchlist-alerts-title">Priority Watchlist Mentions Detected (1)</h2>
+                    <button type="button" id="filterToAlertsBtn" class="reset-link">Filter feed to alerts</button>
+                </div>
+                <div class="watchlist-alert-list">
+                    
+                    <div class="watchlist-alert-row">
+                        <div class="watchlist-alert-main">
+                            <span class="meta-alert">NEWS ALERT: Lynas</span>
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a href="https://www.mining.com/brazil-court-rulings-divide-rare-earth-developers/" target="_blank" rel="noopener noreferrer" class="watchlist-alert-link">
+                                Brazilian court rulings divide rare earth developers
+                            </a>
+                        </div>
+                        <div class="watchlist-alert-meta">
+                            <span class="cell-muted">22 Dec 2026, 08:53 AEDT</span>
+                            <a href="#story-895" class="reset-link" data-jump-card="story-895">Read summary &darr;</a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+
+            <div class="watchlist-strip">
+                <span class="watchlist-label">Watchlist (1 alert):</span>
+                <div class="watchlist-items">
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Lynas" title="Search stories mentioning Lynas (Company)">
+                        Lynas
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Arafura" title="Search stories mentioning Arafura (Company)">
+                        Arafura
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Nolans Bore" title="Search stories mentioning Nolans Bore (Project)">
+                        Nolans Bore
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Northern Minerals" title="Search stories mentioning Northern Minerals (Company)">
+                        Northern Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Iluka Resources" title="Search stories mentioning Iluka Resources (Company)">
+                        Iluka Resources
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Browns Range" title="Search stories mentioning Browns Range (Project)">
+                        Browns Range
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Energy Minerals" title="Search stories mentioning Energy Minerals (Company)">
+                        Energy Minerals
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Energy Fuels" title="Search stories mentioning Energy Fuels (Company)">
+                        Energy Fuels
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="MP Materials" title="Search stories mentioning MP Materials (Company)">
+                        MP Materials
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Mountain Pass" title="Search stories mentioning Mountain Pass (Project)">
+                        Mountain Pass
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Carester" title="Search stories mentioning Carester (Company)">
+                        Carester
+                    </button>
+                    
+                    <button type="button" class="watchlist-link" data-watch-query="Caremag" title="Search stories mentioning Caremag (Project)">
+                        Caremag
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- ==============================================================
+             6. Connected Underlined Filter Bar & Inline Switches
+             ============================================================== -->
+        <section class="filter-bar" aria-label="Story filters">
+            <div class="filter-tabs" role="tablist" aria-label="Commodity categories">
+                <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-pillar="all">
+                    All <span class="tab-num">29</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="critical_minerals">
+                    Critical Minerals <span class="tab-num">5</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="gold">
+                    Gold <span class="tab-num">14</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="industrial_minerals">
+                    Industrial Minerals <span class="tab-num">8</span>
+                </button>
+                
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-pillar="mining_broad">
+                    Broad Mining <span class="tab-num">2</span>
+                </button>
+                
+            </div>
+
+            <div class="filter-tools">
+                <label class="inline-check">
+                    <input type="checkbox" id="highImpactCheck">
+                    <span>High impact (5)</span>
+                </label>
+                <label class="inline-check">
+                    <input type="checkbox" id="alertsCheck">
+                    <span>Alerts (1)</span>
+                </label>
+                <input
+                    type="search"
+                    id="storySearchInput"
+                    class="search-field"
+                    placeholder="Search stories, mines, metals"
+                    autocomplete="off"
+                    aria-label="Search stories"
+                >
+            </div>
+        </section>
+
+        <div class="results-bar">
+            <span id="visibleStoryCount">
+                Showing 29 of 29 developments
+            </span>
+            <button type="button" id="resetFiltersBtn" class="reset-link" data-action="reset-filters" hidden>
+                Reset filters
+            </button>
+        </div>
+
+        <!-- ==============================================================
+             7. Editorial 2-Column Story Stream (Pure Typographic Hierarchy)
+             ============================================================== -->
+        <main aria-label="Intelligence developments">
+            
+            <div id="storiesGrid" class="story-stream">
+                
+                <article
+                    id="story-895"
+                    class="story-entry is-alert"
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="true"
+                    data-commodities="Rare Earths|Critical Minerals"
+                    data-search-text="brazilian court rulings divide rare earth developers meteoric resources secured a preliminary injunction allowing environmental licensing to resume for its caldeira rare earths project in brazil. rival viridis mining and minerals was denied similar relief for its colossus project following state audit challenges. the conflicting rulings highlight ongoing permitting uncertainty as lynas rare earths pursues its a$968 million acquisition of meteoric. conflicting judicial decisions in minas gerais introduce regulatory divergence for ionic clay rare earth developers seeking to supply feedstock outside china. critical minerals rare earths critical minerals meteoric resources viridis mining and minerals lynas rare earths lynas lynas news alert watchlist mining.com brazil court rulings divide rare earth developers"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-alert">NEWS ALERT: Lynas</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T21:53:00+00:00">22 Dec 2026, 08:53 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/brazil-court-rulings-divide-rare-earth-developers/" target="_blank" rel="noopener noreferrer">
+                            Brazilian court rulings divide rare earth developers
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Meteoric Resources secured a preliminary injunction allowing environmental licensing to resume for its Caldeira rare earths project in Brazil. Rival Viridis Mining and Minerals was denied similar relief for its Colossus project following state audit challenges. The conflicting rulings highlight ongoing permitting uncertainty as Lynas Rare Earths pursues its A$968 million acquisition of Meteoric.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Conflicting judicial decisions in Minas Gerais introduce regulatory divergence for ionic clay rare earth developers seeking to supply feedstock outside China.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/brazil-court-rulings-divide-rare-earth-developers/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Brazil court rulings divide rare earth developers (22 Dec 2026, 08:53 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Rare Earths, Critical Minerals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-883"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="barrick outlines us$4.2 billion npv for fourmile gold project barrick gold filed a preliminary economic assessment for its fourmile gold project in nevada, outlining an 18-year underground mine plan producing 11.4 million ounces of gold. the study projects an after-tax net present value of us$4.2 billion assuming inferred resources are converted via infill drilling. project economics drop sharply to negative us$446 million if mining is restricted to indicated resources. successful resource conversion through drilling is critical for unlocking the full economic value of fourmile ahead of barrick&#39;s proposed north american business listing. gold gold barrick gold nevada gold mines   mining.com barrick’s fourmile needs drilling to unlock $4.2 billion value the northern miner barrick’s fourmile needs drilling to unlock $4.2b value"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T21:42:00+00:00">22 Dec 2026, 08:42 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/barricks-fourmile-needs-drilling-to-unlock-4-2-billion-value/" target="_blank" rel="noopener noreferrer">
+                            Barrick outlines US$4.2 billion NPV for Fourmile gold project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Barrick Gold filed a preliminary economic assessment for its Fourmile gold project in Nevada, outlining an 18-year underground mine plan producing 11.4 million ounces of gold. The study projects an after-tax net present value of US$4.2 billion assuming inferred resources are converted via infill drilling. Project economics drop sharply to negative US$446 million if mining is restricted to indicated resources.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Successful resource conversion through drilling is critical for unlocking the full economic value of Fourmile ahead of Barrick&#39;s proposed North American business listing.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/barricks-fourmile-needs-drilling-to-unlock-4-2-billion-value/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Barrick’s Fourmile needs drilling to unlock $4.2 billion value (22 Dec 2026, 08:42 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://www.northernminer.com/news/barricks-fourmile-needs-drilling-to-unlock-4-2b-value/1003903743/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Barrick’s Fourmile needs drilling to unlock $4.2B value (22 Dec 2026, 07:45 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-884"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="ero copper faces extended shutdown at tucumã mine ero copper&#39;s tucumã mine in northern brazil remains suspended after environmental inspectors recorded low creek ph levels on the property. the ongoing stoppage threatens to extend into 2027 amid state government leadership transitions and delayed regulatory approvals, impacting annual production targets. the asset accounts for 19% of ero&#39;s net asset value, with weekly downtime costs estimated at us$6 million in ebitda. prolonged operational suspension at tucumã threatens near-term copper output and cash flow generation for ero copper. industrial minerals copper ero copper   mining.com ero copper faces extended brazil mine shutdown"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T21:26:00+00:00">22 Dec 2026, 08:26 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/ero-copper-faces-extended-brazil-mine-shutdown/" target="_blank" rel="noopener noreferrer">
+                            Ero Copper faces extended shutdown at Tucumã mine
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Ero Copper&#39;s Tucumã mine in northern Brazil remains suspended after environmental inspectors recorded low creek pH levels on the property. The ongoing stoppage threatens to extend into 2027 amid state government leadership transitions and delayed regulatory approvals, impacting annual production targets. The asset accounts for 19% of Ero&#39;s net asset value, with weekly downtime costs estimated at US$6 million in EBITDA.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Prolonged operational suspension at Tucumã threatens near-term copper output and cash flow generation for Ero Copper.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/ero-copper-faces-extended-brazil-mine-shutdown/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Ero Copper faces extended Brazil mine shutdown (22 Dec 2026, 08:26 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-885"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Tungsten"
+                    data-search-text="almonty achieves steady-state operation at sangdong tungsten plant almonty industries has reached steady-state operation at the sangdong tungsten mine in gangwon province, south korea, following seven consecutive days of 24-hour operation. metso&#39;s processing plant achieved tungsten concentrates grading approximately 58% tungsten trioxide, allowing metso to issue performance guarantees and transition to recovery optimisation. reaching continuous steady-state production transitions sangdong from commissioning into full commercial operation, boosting global tungsten supply. industrial minerals tungsten almonty industries metso global tungsten &amp; powders   international mining almonty’s sangdong tungsten ore processing plant achieves 24/7 operation"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T17:52:43+00:00">22 Dec 2026, 04:52 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://im-mining.com/2026/12/21/almontys-sangdong-tungsten-ore-processing-plant-achieves-24-7-operation/" target="_blank" rel="noopener noreferrer">
+                            Almonty achieves steady-state operation at Sangdong tungsten plant
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Almonty Industries has reached steady-state operation at the Sangdong Tungsten Mine in Gangwon Province, South Korea, following seven consecutive days of 24-hour operation. Metso&#39;s processing plant achieved tungsten concentrates grading approximately 58% tungsten trioxide, allowing Metso to issue performance guarantees and transition to recovery optimisation.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Reaching continuous steady-state production transitions Sangdong from commissioning into full commercial operation, boosting global tungsten supply.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://im-mining.com/2026/12/21/almontys-sangdong-tungsten-ore-processing-plant-achieves-24-7-operation/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Almonty’s Sangdong tungsten ore processing plant achieves 24/7 operation (22 Dec 2026, 04:52 AEDT)"
+                            >International Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Tungsten</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-886"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="new found gold secures environmental release for queensway project new found gold has obtained provincial environmental assessment release for phase 1 of its 100% owned queensway gold project in newfoundland and labrador. the regulatory milestone clears the way for the company to apply for secondary operating permits and advance site development. regulatory clearance de-risks the early-stage development pathway for the queensway project, paving the way for upcoming construction and operational permitting. gold gold new found gold queensway project   canadian mining journal queensway phase 1 released from provincial environmental assessment resource world magazine new found gold hits key milestone at queensway, newfoundland"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T17:39:51+00:00">22 Dec 2026, 04:39 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.canadianminingjournal.com/news/queensway-phase-1-released-from-environmental-review/" target="_blank" rel="noopener noreferrer">
+                            New Found Gold secures environmental release for Queensway project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">New Found Gold has obtained provincial environmental assessment release for Phase 1 of its 100% owned Queensway gold project in Newfoundland and Labrador. The regulatory milestone clears the way for the company to apply for secondary operating permits and advance site development.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Regulatory clearance de-risks the early-stage development pathway for the Queensway project, paving the way for upcoming construction and operational permitting.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.canadianminingjournal.com/news/queensway-phase-1-released-from-environmental-review/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Queensway Phase 1 released from provincial environmental assessment (22 Dec 2026, 04:39 AEDT)"
+                            >Canadian Mining Journal &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://resourceworld.com/new-found-gold-hits-key-milestone-at-queensway-newfoundland/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=new-found-gold-hits-key-milestone-at-queensway-newfoundland"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="New Found Gold hits key milestone at Queensway, Newfoundland (22 Dec 2026, 01:09 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-887"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="High"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="chilean president demands anglo ceo visit over los bronces spill chilean president josé antonio kast demanded anglo american chief executive duncan wanblad travel to chile following an acidic leach solution spill at the los bronces copper mine. regulators secured court approval to suspend operations after contaminated wastewater entered a tributary of the mapocho river, triggering drinking-water alerts and agricultural closures. finance officials warned the disruption could reduce economic growth in december and january. severe environmental violations risk heavy regulatory sanctions and prolonged output losses at a major chilean copper producer. industrial minerals copper anglo american   mining.com kast calls anglo american ceo duncan wanblad to chile over los bronces spill"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-high">High impact</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T10:03:00+00:00">21 Dec 2026, 21:03 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/kast-calls-anglo-american-ceo-duncan-wanblad-to-chile-over-los-bronces-spill/" target="_blank" rel="noopener noreferrer">
+                            Chilean President demands Anglo CEO visit over Los Bronces spill
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Chilean President José Antonio Kast demanded Anglo American chief executive Duncan Wanblad travel to Chile following an acidic leach solution spill at the Los Bronces copper mine. Regulators secured court approval to suspend operations after contaminated wastewater entered a tributary of the Mapocho River, triggering drinking-water alerts and agricultural closures. Finance officials warned the disruption could reduce economic growth in December and January.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Severe environmental violations risk heavy regulatory sanctions and prolonged output losses at a major Chilean copper producer.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/kast-calls-anglo-american-ceo-duncan-wanblad-to-chile-over-los-bronces-spill/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Kast calls Anglo American CEO Duncan Wanblad to Chile over Los Bronces spill (21 Dec 2026, 21:03 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-888"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Copper|Silver"
+                    data-search-text="polarx drilling extends high-grade copper at caribou dome in alaska polarx extended high-grade copper mineralisation on the western flank of its caribou dome project in alaska with a drill hit of 9.3 metres grading 2.2% copper from 199.8 metres downhole, including 1.7 metres at 8.4% copper. the 22-hole diamond drilling programme was funded by northern star resources under an alaska range joint venture. the deposit hosts a resource of 7.2 million tonnes at 3.1% copper. expanding high-grade intercepts near surface strengthens project economics and supports resource growth for the proposed caribou dome processing plant. industrial minerals copper silver polarx northern star resources caribou dome   stockhead (resources) polarx drilling extends high-grade copper on caribou dome’s western flank"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-22T01:32:20+00:00">22 Dec 2026, 12:32 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://stockhead.com.au/resources/polarx-drilling-extends-high-grade-copper-on-caribou-domes-western-flank/" target="_blank" rel="noopener noreferrer">
+                            PolarX drilling extends high-grade copper at Caribou Dome in Alaska
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">PolarX extended high-grade copper mineralisation on the western flank of its Caribou Dome project in Alaska with a drill hit of 9.3 metres grading 2.2% copper from 199.8 metres downhole, including 1.7 metres at 8.4% copper. The 22-hole diamond drilling programme was funded by Northern Star Resources under an Alaska Range joint venture. The deposit hosts a resource of 7.2 million tonnes at 3.1% copper.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Expanding high-grade intercepts near surface strengthens project economics and supports resource growth for the proposed Caribou Dome processing plant.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://stockhead.com.au/resources/polarx-drilling-extends-high-grade-copper-on-caribou-domes-western-flank/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="PolarX drilling extends high-grade copper on Caribou Dome’s western flank (22 Dec 2026, 12:32 AEDT)"
+                            >Stockhead (Resources) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper, Silver</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-889"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="medallion delivers maiden gold resource at forrestania medallion metals defined a maiden inferred mineral resource of 2.53 million tonnes at 2.0 g/t gold for 165,000 ounces across the lounge lizard and teddy bear deposits at its forrestania project in western australia. the estimate draws on historical drilling following the acquisition of igo&#39;s former nickel operation. medallion is converting its cosmic boy facility to process gold from multiple regional feed sources. establishing a maiden gold resource validates medallion&#39;s strategy of repurposing former base-metal infrastructure into a multi-source gold production hub. gold gold medallion metals igo   australian mining maiden forrestania resource adds to medallion’s gold plans"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-22T00:20:26+00:00">22 Dec 2026, 11:20 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.australianmining.com.au/maiden-forrestania-resource-adds-to-medallions-gold-plans/" target="_blank" rel="noopener noreferrer">
+                            Medallion delivers maiden gold resource at Forrestania
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Medallion Metals defined a maiden inferred mineral resource of 2.53 million tonnes at 2.0 g/t gold for 165,000 ounces across the Lounge Lizard and Teddy Bear deposits at its Forrestania project in Western Australia. The estimate draws on historical drilling following the acquisition of IGO&#39;s former nickel operation. Medallion is converting its Cosmic Boy facility to process gold from multiple regional feed sources.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Establishing a maiden gold resource validates Medallion&#39;s strategy of repurposing former base-metal infrastructure into a multi-source gold production hub.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.australianmining.com.au/maiden-forrestania-resource-adds-to-medallions-gold-plans/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Maiden Forrestania resource adds to Medallion’s gold plans (22 Dec 2026, 11:20 AEDT)"
+                            >Australian Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-890"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="ramelius secures final environmental approvals for rebecca-roe ramelius resources received final environmental and mining approvals for the roe deposit, clearing regulatory hurdles for the rebecca-roe gold project in western australia. the approvals enable the company to commence early infrastructure works ahead of targeted first gold production in the 2029 financial year. ramelius is finalising engineering contracts and optimised mine plans ahead of the march 2027 quarter. securing final environmental permits de-risks a major development hub supporting ramelius&#39; target of 600,000 ounces of annual gold production. gold gold ramelius resources   australian mining ramelius secures final approvals for rebecca–roe gold project"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T23:57:01+00:00">22 Dec 2026, 10:57 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.australianmining.com.au/ramelius-secures-final-approvals-for-rebecca-roe-gold-project/" target="_blank" rel="noopener noreferrer">
+                            Ramelius secures final environmental approvals for Rebecca-Roe
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Ramelius Resources received final environmental and mining approvals for the Roe deposit, clearing regulatory hurdles for the Rebecca-Roe gold project in Western Australia. The approvals enable the company to commence early infrastructure works ahead of targeted first gold production in the 2029 financial year. Ramelius is finalising engineering contracts and optimised mine plans ahead of the March 2027 quarter.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing final environmental permits de-risks a major development hub supporting Ramelius&#39; target of 600,000 ounces of annual gold production.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.australianmining.com.au/ramelius-secures-final-approvals-for-rebecca-roe-gold-project/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Ramelius secures final approvals for Rebecca–Roe gold project (22 Dec 2026, 10:57 AEDT)"
+                            >Australian Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-891"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Graphite|Critical Minerals"
+                    data-search-text="evion group registers maniry graphite project on eu raw materials platform evion group lodged an application to join the european commission’s raw materials mechanism to secure additional offtake customers and potential financiers for its maniry graphite project in madagascar. the project holds strategic project status and aims to supply 39,000 tonnes of natural flake graphite concentrate annually in stage one. evion previously signed binding terms with a german buyer for 10,000 tonnes per year. connecting directly with european buyers on the raw materials platform helps secure binding sales agreements required to finalise debt and equity project financing. critical minerals graphite critical minerals evion group maniry project european commission   stockhead (resources) evion group invited to connect with european buyers for maniry graphite"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T23:51:32+00:00">22 Dec 2026, 10:51 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://stockhead.com.au/resources/evion-group-invited-to-connect-with-european-buyers-for-maniry-graphite/" target="_blank" rel="noopener noreferrer">
+                            Evion Group registers Maniry graphite project on EU raw materials platform
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Evion Group lodged an application to join the European Commission’s Raw Materials Mechanism to secure additional offtake customers and potential financiers for its Maniry graphite project in Madagascar. The project holds Strategic Project status and aims to supply 39,000 tonnes of natural flake graphite concentrate annually in stage one. Evion previously signed binding terms with a German buyer for 10,000 tonnes per year.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Connecting directly with European buyers on the raw materials platform helps secure binding sales agreements required to finalise debt and equity project financing.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://stockhead.com.au/resources/evion-group-invited-to-connect-with-european-buyers-for-maniry-graphite/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Evion Group invited to connect with European buyers for Maniry graphite (22 Dec 2026, 10:51 AEDT)"
+                            >Stockhead (Resources) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Graphite, Critical Minerals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-892"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Copper|Gold"
+                    data-search-text="aic mines extends high-grade copper at iris prospect aic mines intersected high-grade copper 500 metres north of its iris prospect in queensland, returning 3 metres at 1.6% copper and 0.3 g/t gold from 550 metres depth. the mineralised strike length at iris extends to approximately 1.5 kilometres and remains open at depth. additional drilling at eloise south and the greenfield tiberius prospect further expanded the company&#39;s regional exploration pipeline. extending high-grade copper intercepts near existing processing infrastructure enhances resource growth potential for regional hub operations. industrial minerals copper gold aic mines   australian mining aic mines extends high-grade copper at iris"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T23:44:12+00:00">22 Dec 2026, 10:44 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.australianmining.com.au/aic-mines-extends-high-grade-copper-at-iris/" target="_blank" rel="noopener noreferrer">
+                            AIC Mines extends high-grade copper at Iris prospect
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">AIC Mines intersected high-grade copper 500 metres north of its Iris prospect in Queensland, returning 3 metres at 1.6% copper and 0.3 g/t gold from 550 metres depth. The mineralised strike length at Iris extends to approximately 1.5 kilometres and remains open at depth. Additional drilling at Eloise South and the greenfield Tiberius prospect further expanded the company&#39;s regional exploration pipeline.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Extending high-grade copper intercepts near existing processing infrastructure enhances resource growth potential for regional hub operations.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.australianmining.com.au/aic-mines-extends-high-grade-copper-at-iris/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="AIC Mines extends high-grade copper at Iris (22 Dec 2026, 10:44 AEDT)"
+                            >Australian Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper, Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-893"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="pc gold intercepts high-grade gold at spring hill project pc gold intersected 9 metres grading 13.06 g/t gold at its spring hill project in the northern territory, including 0.9 metres at 119.95 g/t gold. step-out drilling north of the existing 1.92-million-ounce resource has defined three new mineralised zones over a 950-metre strike length. the company plans infill drilling to incorporate the new shallow ounces into an updated resource estimate in march 2027. successful northern step-out drilling indicates strong potential to expand the scale and grade profile of the existing resource base. gold gold pc gold   australian mining pc gold sees room to grow at spring hill"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T23:28:32+00:00">22 Dec 2026, 10:28 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.australianmining.com.au/pc-gold-sees-room-to-grow-at-spring-hill/" target="_blank" rel="noopener noreferrer">
+                            PC Gold intercepts high-grade gold at Spring Hill project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">PC Gold intersected 9 metres grading 13.06 g/t gold at its Spring Hill project in the Northern Territory, including 0.9 metres at 119.95 g/t gold. Step-out drilling north of the existing 1.92-million-ounce resource has defined three new mineralised zones over a 950-metre strike length. The company plans infill drilling to incorporate the new shallow ounces into an updated resource estimate in March 2027.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Successful northern step-out drilling indicates strong potential to expand the scale and grade profile of the existing resource base.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.australianmining.com.au/pc-gold-sees-room-to-grow-at-spring-hill/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="PC Gold sees room to grow at Spring Hill (22 Dec 2026, 10:28 AEDT)"
+                            >Australian Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-894"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Tungsten|Molybdenum|Critical Minerals"
+                    data-search-text="tivan partners with anglo american for molyhil offtake and funding tivan has signed a non-binding memorandum of understanding with anglo american to explore life-of-mine molybdenum offtake and non-equity financing for the molyhil tungsten project in the northern territory. the 12-month agreement builds on tivan&#39;s proposed a$50 million joint venture with sumitomo corporation and etfs capital. molyhil hosts a mineral resource of 4,647,000 tonnes grading 0.26% tungsten trioxide and 0.09% molybdenum. securing tier-one strategic partnerships and non-equity debt funding helps de-risk capital requirements for molyhil&#39;s development pathway. critical minerals tungsten molybdenum critical minerals tivan anglo american sumitomo corporation   australian mining tivan taps anglo american for molyhil offtake and funding"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T23:25:44+00:00">22 Dec 2026, 10:25 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.australianmining.com.au/tivan-taps-anglo-american-for-molyhil-offtake-and-funding/" target="_blank" rel="noopener noreferrer">
+                            Tivan partners with Anglo American for Molyhil offtake and funding
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Tivan has signed a non-binding memorandum of understanding with Anglo American to explore life-of-mine molybdenum offtake and non-equity financing for the Molyhil tungsten project in the Northern Territory. The 12-month agreement builds on Tivan&#39;s proposed A$50 million joint venture with Sumitomo Corporation and ETFS Capital. Molyhil hosts a mineral resource of 4,647,000 tonnes grading 0.26% tungsten trioxide and 0.09% molybdenum.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing tier-one strategic partnerships and non-equity debt funding helps de-risk capital requirements for Molyhil&#39;s development pathway.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.australianmining.com.au/tivan-taps-anglo-american-for-molyhil-offtake-and-funding/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Tivan taps Anglo American for Molyhil offtake and funding (22 Dec 2026, 10:25 AEDT)"
+                            >Australian Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Tungsten, Molybdenum, Critical Minerals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-896"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="g mining targets 2029 construction for us$923m gurupi project g mining ventures released a preliminary economic assessment for its us$923 million (c$1.3 billion) gurupi gold project in brazil, targeting construction in 2029 and commercial production in 2032. the proposed open-pit operation would produce 200,000 ounces of gold annually over 11 years at an all-in sustaining cost of us$1,421 per ounce. the company plans to fund development using cash flow from its operating tocantinzinho mine and upcoming oko gold operation. self-funding major mine developments from operating cash flow allows growing producers to expand output while avoiding equity dilution. gold gold g mining ventures   the northern miner g mining eyes $923m third gold mine in brazil"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T21:00:59+00:00">22 Dec 2026, 08:00 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/g-mining-eyes-923m-third-gold-mine-in-brazil/1003903722/" target="_blank" rel="noopener noreferrer">
+                            G Mining targets 2029 construction for US$923M Gurupi project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">G Mining Ventures released a preliminary economic assessment for its US$923 million (C$1.3 billion) Gurupi gold project in Brazil, targeting construction in 2029 and commercial production in 2032. The proposed open-pit operation would produce 200,000 ounces of gold annually over 11 years at an all-in sustaining cost of US$1,421 per ounce. The company plans to fund development using cash flow from its operating Tocantinzinho mine and upcoming Oko Gold operation.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Self-funding major mine developments from operating cash flow allows growing producers to expand output while avoiding equity dilution.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/g-mining-eyes-923m-third-gold-mine-in-brazil/1003903722/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="G Mining eyes $923M third gold mine in Brazil (22 Dec 2026, 08:00 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-897"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Tungsten|Critical Minerals"
+                    data-search-text="pentagon doubles mactung tungsten project funding to us$29.5m fireweed metals secured up to us$13.7 million from the united states government under the defense production act to advance its mactung tungsten project in the yukon. the new funding brings total us support to us$29.5 million, supporting groundwater monitoring and engineering design at the deposit. the investment exceeds ottawa&#39;s direct financial backing for the northern infrastructure asset. direct us defence funding accelerates northern canadian tungsten development to secure long-term critical mineral supply chains. critical minerals tungsten critical minerals fireweed metals   mining.com pentagon lifts yukon tungsten backing to $29.5 million the northern miner pentagon lifts yukon tungsten backing to $29.5m"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T21:00:00+00:00">22 Dec 2026, 08:00 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/pentagon-lifts-yukon-tungsten-backing-to-29-5-million/" target="_blank" rel="noopener noreferrer">
+                            Pentagon doubles Mactung tungsten project funding to US$29.5M
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Fireweed Metals secured up to US$13.7 million from the United States government under the Defense Production Act to advance its Mactung tungsten project in the Yukon. The new funding brings total US support to US$29.5 million, supporting groundwater monitoring and engineering design at the deposit. The investment exceeds Ottawa&#39;s direct financial backing for the northern infrastructure asset.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Direct US defence funding accelerates northern Canadian tungsten development to secure long-term critical mineral supply chains.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/pentagon-lifts-yukon-tungsten-backing-to-29-5-million/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Pentagon lifts Yukon tungsten backing to $29.5 million (22 Dec 2026, 08:00 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://www.northernminer.com/news/pentagon-lifts-yukon-tungsten-backing-to-29-5m/1003903733/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Pentagon lifts Yukon tungsten backing to $29.5M (22 Dec 2026, 03:22 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Tungsten, Critical Minerals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-898"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Copper"
+                    data-search-text="enaex and codelco launch two-year teleoperated ug-itruck contract enaex and codelco have commenced a two-year service contract for the operational use of the teleoperated ug-itruck at the el teniente underground copper mine in chile. following successful trials that reduced worker exposure by more than 90%, the system will integrate an electric robotic arm from normet to improve charging speed and productivity under real mining conditions. deploying teleoperated charging and robotic blasting equipment directly addresses underground geomechanical risks while maintaining production efficiency. industrial minerals copper enaex codelco normet   international mining enaex begins two year contract for teleoperated ug-itruck® at codelco el teniente"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T20:57:22+00:00">22 Dec 2026, 07:57 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://im-mining.com/2026/12/21/enaex-begins-two-year-contract-for-teleoperated-ug-itruck-at-codelco-el-teniente/" target="_blank" rel="noopener noreferrer">
+                            Enaex and Codelco launch two-year teleoperated UG-iTruck contract
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Enaex and Codelco have commenced a two-year service contract for the operational use of the teleoperated UG-iTruck at the El Teniente underground copper mine in Chile. Following successful trials that reduced worker exposure by more than 90%, the system will integrate an electric robotic arm from Normet to improve charging speed and productivity under real mining conditions.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Deploying teleoperated charging and robotic blasting equipment directly addresses underground geomechanical risks while maintaining production efficiency.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://im-mining.com/2026/12/21/enaex-begins-two-year-contract-for-teleoperated-ug-itruck-at-codelco-el-teniente/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Enaex begins two year contract for teleoperated UG-iTruck® at Codelco El Teniente (22 Dec 2026, 07:57 AEDT)"
+                            >International Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-899"
+                    class="story-entry "
+                    data-pillar="critical_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Lithium"
+                    data-search-text="lithium ionic wins environmental licence for bandeira project lithium ionic has secured environmental approval from minas gerais&#39; state council for environmental policy for construction and operation of its bandeira lithium project in brazil. the licence permits a processing plant capacity of 1,300,000 metric tonnes per year, supporting the company&#39;s transition from explorer to producer. environmental approval provides the regulatory foundation for lithium ionic to advance project financing and construction at bandeira. critical minerals lithium lithium ionic   investing news network lithium ionic wins environmental license for bandeira"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="critical_minerals">Critical Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T18:35:51+00:00">22 Dec 2026, 05:35 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://investingnews.com/lithium-ionic-wins-environmental-license/" target="_blank" rel="noopener noreferrer">
+                            Lithium Ionic wins environmental licence for Bandeira project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Lithium Ionic has secured environmental approval from Minas Gerais&#39; State Council for Environmental Policy for construction and operation of its Bandeira lithium project in Brazil. The licence permits a processing plant capacity of 1,300,000 metric tonnes per year, supporting the company&#39;s transition from explorer to producer.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Environmental approval provides the regulatory foundation for Lithium Ionic to advance project financing and construction at Bandeira.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://investingnews.com/lithium-ionic-wins-environmental-license/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Lithium Ionic Wins Environmental License for Bandeira (22 Dec 2026, 05:35 AEDT)"
+                            >Investing News Network &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Lithium</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-900"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Base Metals|Precious Metals"
+                    data-search-text="syensqo and xingfa group sign mining chemicals joint venture syensqo and xingfa group have signed a joint venture agreement to establish a local supply platform for china&#39;s mining chemicals market. syensqo will hold a 51% equity stake and xingfa group 49% in the proposed entity, which is expected to be formed in the first half of 2027 subject to regulatory approvals. combining syensqo&#39;s technology solutions with xingfa&#39;s manufacturing network strengthens supply chains for base and precious metal flotation reagents in china. industrial minerals base metals precious metals syensqo xingfa group   international mining syensqo and xingfa sign jv agreement to accelerate growth in china’s mining market"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T18:14:02+00:00">22 Dec 2026, 05:14 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://im-mining.com/2026/12/21/syensqo-and-xingfa-sign-jv-agreement-to-accelerate-growth-in-chinas-mining-market/" target="_blank" rel="noopener noreferrer">
+                            Syensqo and Xingfa Group sign mining chemicals joint venture
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Syensqo and Xingfa Group have signed a joint venture agreement to establish a local supply platform for China&#39;s mining chemicals market. Syensqo will hold a 51% equity stake and Xingfa Group 49% in the proposed entity, which is expected to be formed in the first half of 2027 subject to regulatory approvals.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Combining Syensqo&#39;s technology solutions with Xingfa&#39;s manufacturing network strengthens supply chains for base and precious metal flotation reagents in China.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://im-mining.com/2026/12/21/syensqo-and-xingfa-sign-jv-agreement-to-accelerate-growth-in-chinas-mining-market/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Syensqo and Xingfa sign JV agreement to accelerate growth in China’s mining market (22 Dec 2026, 05:14 AEDT)"
+                            >International Mining &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Base Metals, Precious Metals</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-901"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="1911 gold raises c$16 million to advance manitoba mine restart 1911 gold raised c$16 million from a flow-through and equity offering to fund exploration and advance its true north mine and mill project in manitoba towards a 2027 production decision. the financing comprised 17.3 million canadian development expense flow-through units at c$0.4795 each and 22.06 million units at c$0.35 each. the company recently reported an underground resource of 3.31 million tonnes grading 2.50 g/t gold for 712,000 ounces at its nearby ogama-rockland project. securing fully funded capital allows 1911 gold to sustain underground resource expansion drilling while rehabilitating the permitted true north milling complex. gold gold 1911 gold true north mine ogama-rockland project   resource world magazine 1911 gold raises $16 million for manitoba projects"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T15:41:28+00:00">22 Dec 2026, 02:41 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/1911-gold-raises-16-million-for-manitoba-projects/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=1911-gold-raises-16-million-for-manitoba-projects" target="_blank" rel="noopener noreferrer">
+                            1911 Gold raises C$16 million to advance Manitoba mine restart
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">1911 Gold raised C$16 million from a flow-through and equity offering to fund exploration and advance its True North mine and mill project in Manitoba towards a 2027 production decision. The financing comprised 17.3 million Canadian development expense flow-through units at C$0.4795 each and 22.06 million units at C$0.35 each. The company recently reported an underground resource of 3.31 million tonnes grading 2.50 g/t gold for 712,000 ounces at its nearby Ogama-Rockland project.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing fully funded capital allows 1911 Gold to sustain underground resource expansion drilling while rehabilitating the permitted True North milling complex.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/1911-gold-raises-16-million-for-manitoba-projects/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=1911-gold-raises-16-million-for-manitoba-projects"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="1911 Gold raises $16 million for Manitoba projects (22 Dec 2026, 02:41 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-902"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="sibanye-stillwater sells gold tailings assets to drdgold sibanye-stillwater agreed to sell the mothballed kloof 2 gold processing plant and cooke 4 south tailings facility to drdgold in an all-share transaction valued at 818 million rand (us$46.15 million). the deal increases sibanye&#39;s controlling stake in drdgold to 51.21%. the acquisition expands drdgold&#39;s gold resource base by 435,000 ounces and increases planned processing capacity by 50%. consolidating surface retreatment assets enables sibanye to monetise non-core infrastructure while expanding drdgold&#39;s regional waste reprocessing capacity. gold gold sibanye-stillwater drdgold   the northern miner drdgold eyes 50% capacity boost in sibanye deal mining.com (gold) sibanye-stillwater to sell some gold assets to drdgold"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T15:30:38+00:00">22 Dec 2026, 02:30 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/drdgold-eyes-50-capacity-boost-in-sibanye-deal/1003903728/" target="_blank" rel="noopener noreferrer">
+                            Sibanye-Stillwater sells gold tailings assets to DRDGOLD
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Sibanye-Stillwater agreed to sell the mothballed Kloof 2 gold processing plant and Cooke 4 South tailings facility to DRDGOLD in an all-share transaction valued at 818 million rand (US$46.15 million). The deal increases Sibanye&#39;s controlling stake in DRDGOLD to 51.21%. The acquisition expands DRDGOLD&#39;s gold resource base by 435,000 ounces and increases planned processing capacity by 50%.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Consolidating surface retreatment assets enables Sibanye to monetise non-core infrastructure while expanding DRDGOLD&#39;s regional waste reprocessing capacity.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/drdgold-eyes-50-capacity-boost-in-sibanye-deal/1003903728/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="DRDGold eyes 50% capacity boost in Sibanye deal (22 Dec 2026, 02:30 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                            <span class="meta-sep" aria-hidden="true">&middot;</span>
+                            <a
+                                href="https://www.mining.com/web/sibanye-stillwater-to-sell-some-gold-assets-to-drdgold/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Sibanye-Stillwater to sell some gold assets to DRDGOLD (22 Dec 2026, 01:55 AEDT)"
+                            >MINING.com (Gold) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-903"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="gold mine collapse in eastern sudan kills over 30 miners more than 30 people died following a mine collapse at the al-karkara gold mine in sudan&#39;s eastern kassala state after a shaft ladder broke. the sudanese mineral resources company reported that rescue operations concluded and investigative teams were deployed. the incident highlights ongoing safety risks in the country&#39;s hazardous artisanal mining sector. tragic artisanal mine accidents underscore chronic safety vulnerabilities across sudan&#39;s informal gold extraction industry. gold gold sudanese mineral resources company   mining.com (gold) more than 30 gold miners killed by collapse in eastern sudan"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T15:01:49+00:00">22 Dec 2026, 02:01 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/web/more-than-30-gold-miners-killed-by-collapse-in-eastern-sudan/" target="_blank" rel="noopener noreferrer">
+                            Gold mine collapse in eastern Sudan kills over 30 miners
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">More than 30 people died following a mine collapse at the Al-Karkara gold mine in Sudan&#39;s eastern Kassala state after a shaft ladder broke. The Sudanese Mineral Resources Company reported that rescue operations concluded and investigative teams were deployed. The incident highlights ongoing safety risks in the country&#39;s hazardous artisanal mining sector.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Tragic artisanal mine accidents underscore chronic safety vulnerabilities across Sudan&#39;s informal gold extraction industry.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/web/more-than-30-gold-miners-killed-by-collapse-in-eastern-sudan/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="More than 30 gold miners killed by collapse in eastern Sudan (22 Dec 2026, 02:01 AEDT)"
+                            >MINING.com (Gold) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-904"
+                    class="story-entry "
+                    data-pillar="mining_broad"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Diamonds"
+                    data-search-text="gem diamonds renews letšeng lease and refinances credit gem diamonds has renewed the mining lease for its letšeng diamond mine in lesotho through december 2036. the company also refinanced us$54.6 million in revolving credit facilities with nedbank and standard bank of south africa. the lease renewal coincides with lesotho&#39;s planned variable diamond royalty framework designed to support long-term mine sustainability. securing a decade-long lease extension and refinancing credit lines stabilises operational continuity for the high-value diamond producer. broad mining diamonds gem diamonds letšeng diamonds   mining.com gem diamonds renews letšeng mine lease through 2036"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="mining_broad">Broad Mining</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T13:05:30+00:00">22 Dec 2026, 00:05 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/gem-diamonds-renews-letseng-mine-lease-through-2036/" target="_blank" rel="noopener noreferrer">
+                            Gem Diamonds renews Letšeng lease and refinances credit
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Gem Diamonds has renewed the mining lease for its Letšeng diamond mine in Lesotho through December 2036. The company also refinanced US$54.6 million in revolving credit facilities with Nedbank and Standard Bank of South Africa. The lease renewal coincides with Lesotho&#39;s planned variable diamond royalty framework designed to support long-term mine sustainability.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Securing a decade-long lease extension and refinancing credit lines stabilises operational continuity for the high-value diamond producer.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/gem-diamonds-renews-letseng-mine-lease-through-2036/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Gem Diamonds renews Letšeng mine lease through 2036 (22 Dec 2026, 00:05 AEDT)"
+                            >MINING.com &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Diamonds</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-905"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Medium"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="founders metals extends high-grade gold zones at antino in suriname founders metals intersected 31.0 metres grading 5.16 g/t gold from 132.0 metres downhole in drill hole fr301 at the west zone of its antino gold project in suriname. step-out drilling at antino northeast also extended the known strike length of gold mineralisation from 1,200 metres to 1,900 metres. the company&#39;s 2026 greenfield programme continues to test parallel shear systems across the property. demonstrating down-dip continuity and expanding strike length at multiple greenfield discoveries underpins resource growth potential for the antino project. gold gold founders metals antino gold project   resource world magazine founders metals posts drill results at west zone and antino northeast at its antino gold project in southeastern suriname, south america."
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-18T15:57:13+00:00">19 Dec 2026, 02:57 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/founders-metals-posts-drill-results-at-west-zone-and-antino-northeast-at-its-antino-gold-project-in-southeastern-suriname-south-america/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=founders-metals-posts-drill-results-at-west-zone-and-antino-northeast-at-its-antino-gold-project-in-southeastern-suriname-south-america" target="_blank" rel="noopener noreferrer">
+                            Founders Metals extends high-grade gold zones at Antino in Suriname
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Founders Metals intersected 31.0 metres grading 5.16 g/t gold from 132.0 metres downhole in drill hole FR301 at the West Zone of its Antino gold project in Suriname. Step-out drilling at Antino Northeast also extended the known strike length of gold mineralisation from 1,200 metres to 1,900 metres. The company&#39;s 2026 greenfield programme continues to test parallel shear systems across the property.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Demonstrating down-dip continuity and expanding strike length at multiple greenfield discoveries underpins resource growth potential for the Antino project.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/founders-metals-posts-drill-results-at-west-zone-and-antino-northeast-at-its-antino-gold-project-in-southeastern-suriname-south-america/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=founders-metals-posts-drill-results-at-west-zone-and-antino-northeast-at-its-antino-gold-project-in-southeastern-suriname-south-america"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Founders Metals posts drill results at West Zone and Antino Northeast at its Antino Gold Project in southeastern Suriname, South America. (19 Dec 2026, 02:57 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-906"
+                    class="story-entry "
+                    data-pillar="industrial_minerals"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Copper|Gold"
+                    data-search-text="sultan resources outlines copper and gold targets at kaalkop in namibia sultan resources identified three priority copper and gold exploration targets at its kaalkop project in namibia following a review of historical stream sediment data and satellite imagery. the 171.2-square-kilometre project is located 5 kilowatts south of kalkfeld in the central damara orogen and has seen no modern drilling. the company anticipates the grant of the kaalkop exploration licence in early 2027. re-evaluating historical geochemical anomalies with modern exploration techniques offers low-cost discovery potential in an emerging namibian structural corridor. industrial minerals copper gold sultan resources kaalkop project   stockhead (resources) sultan resources has copper-gold in its sights following historical review"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="industrial_minerals">Industrial Minerals</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-22T00:34:42+00:00">22 Dec 2026, 11:34 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://stockhead.com.au/resources/sultan-resources-has-copper-gold-in-its-sights-following-historical-review/" target="_blank" rel="noopener noreferrer">
+                            Sultan Resources outlines copper and gold targets at Kaalkop in Namibia
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Sultan Resources identified three priority copper and gold exploration targets at its Kaalkop project in Namibia following a review of historical stream sediment data and satellite imagery. The 171.2-square-kilometre project is located 5 kilowatts south of Kalkfeld in the Central Damara Orogen and has seen no modern drilling. The company anticipates the grant of the Kaalkop exploration licence in early 2027.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Re-evaluating historical geochemical anomalies with modern exploration techniques offers low-cost discovery potential in an emerging Namibian structural corridor.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://stockhead.com.au/resources/sultan-resources-has-copper-gold-in-its-sights-following-historical-review/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Sultan Resources has copper-gold in its sights following historical review (22 Dec 2026, 11:34 AEDT)"
+                            >Stockhead (Resources) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Copper, Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-907"
+                    class="story-entry "
+                    data-pillar="mining_broad"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="ymp foundation launches us$69.5m gold scholarship program the young mining professionals scholarship fund launched a scholarship program backed by major gold producers including franco-nevada, kinross gold, equinox gold, and iamgold, alongside the world gold council. the initiative offers ten students us$10,000 awards for producing short videos explaining the utility and economics of gold. the program forms part of a broader three-year funding commitment to develop future mining professionals. industry-backed educational funding supports talent acquisition and skills development across the canadian mining sector. broad mining gold franco-nevada kinross gold equinox gold iamgold world gold council   the northern miner fund launches $100,000 gold scholarship program"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="mining_broad">Broad Mining</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T20:50:05+00:00">22 Dec 2026, 07:50 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.northernminer.com/news/fund-launches-100000-gold-scholarship-program/1003903739/" target="_blank" rel="noopener noreferrer">
+                            YMP Foundation launches US$69.5M gold scholarship program
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">The Young Mining Professionals Scholarship Fund launched a scholarship program backed by major gold producers including Franco-Nevada, Kinross Gold, Equinox Gold, and Iamgold, alongside the World Gold Council. The initiative offers ten students US$10,000 awards for producing short videos explaining the utility and economics of gold. The program forms part of a broader three-year funding commitment to develop future mining professionals.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Industry-backed educational funding supports talent acquisition and skills development across the Canadian mining sector.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.northernminer.com/news/fund-launches-100000-gold-scholarship-program/1003903739/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Fund launches $100,000 gold scholarship program (22 Dec 2026, 07:50 AEDT)"
+                            >The Northern Miner &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-908"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="tajiri resources identifies central large ip target at yono gold project tajiri resources identified three priority gold targets, including the 325-metre by 250-metre central large ip target, from a 3d induced polarisation survey at its yono property in guyana. the main target sits within a major fold plunging north-northwest at 50 to 60 degrees, exhibiting geological similarities to neighbouring deposits. the company plans an inaugural drilling programme to test the anomalies. defining large, chargeability-high geophysical targets along trend from established guyanese deposits provides concrete drill locations for maiden resource discovery. gold gold tajiri resources yono property   resource world magazine newly identified 325 m x 250 m central large ip target exhibits multiple geological similarities to neighbouring oko gold deposits"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T19:04:22+00:00">22 Dec 2026, 06:04 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/newly-identified-325-m-x-250-m-central-large-ip-target-exhibits-multiple-geological-similarities-to-neighbouring-oko-gold-deposits/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=newly-identified-325-m-x-250-m-central-large-ip-target-exhibits-multiple-geological-similarities-to-neighbouring-oko-gold-deposits" target="_blank" rel="noopener noreferrer">
+                            Tajiri Resources identifies Central Large IP Target at Yono gold project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Tajiri Resources identified three priority gold targets, including the 325-metre by 250-metre Central Large IP Target, from a 3D induced polarisation survey at its Yono property in Guyana. The main target sits within a major fold plunging north-northwest at 50 to 60 degrees, exhibiting geological similarities to neighbouring deposits. The company plans an inaugural drilling programme to test the anomalies.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Defining large, chargeability-high geophysical targets along trend from established Guyanese deposits provides concrete drill locations for maiden resource discovery.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/newly-identified-325-m-x-250-m-central-large-ip-target-exhibits-multiple-geological-similarities-to-neighbouring-oko-gold-deposits/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=newly-identified-325-m-x-250-m-central-large-ip-target-exhibits-multiple-geological-similarities-to-neighbouring-oko-gold-deposits"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Newly identified 325 m x 250 m Central Large IP Target exhibits multiple geological similarities to neighbouring Oko gold deposits (22 Dec 2026, 06:04 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-909"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="gold dips near three-week low on rising us treasury yields spot gold fell 0.9% to us$3,625.57 per ounce as rising us treasury yields and rate-hike expectations pressured bullion. investors awaited upcoming us personal consumption expenditures inflation data for further direction on federal reserve monetary policy. the metal remains on track for a significant annual decline following aggressive central bank tightening throughout 2026. rising bond yields and hawkish monetary policy expectations increase the opportunity cost of holding non-yielding bullion. gold gold    mining.com (gold) gold price slips to near three-week low as rate-hike bets lift yields"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T17:18:12+00:00">22 Dec 2026, 04:18 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://www.mining.com/web/gold-price-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields/" target="_blank" rel="noopener noreferrer">
+                            Gold dips near three-week low on rising US Treasury yields
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Spot gold fell 0.9% to US$3,625.57 per ounce as rising US Treasury yields and rate-hike expectations pressured bullion. Investors awaited upcoming US personal consumption expenditures inflation data for further direction on Federal Reserve monetary policy. The metal remains on track for a significant annual decline following aggressive central bank tightening throughout 2026.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Rising bond yields and hawkish monetary policy expectations increase the opportunity cost of holding non-yielding bullion.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://www.mining.com/web/gold-price-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Gold price slips to near three-week low as rate-hike bets lift yields (22 Dec 2026, 04:18 AEDT)"
+                            >MINING.com (Gold) &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-910"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="delta resources hits 5.15 g/t gold at i-zone in northern ontario delta resources intersected 5.15 g/t gold over 4.0 metres in drill hole iz-26-003 and 4.83 g/t gold over 4.0 metres in hole iz-26-001 during its maiden diamond drilling campaign at the i-zone. the drilling tested 600 metres of strike along a six-kilometre mineralised corridor at the delta-1 gold project in northern ontario, located 50 kilometres west of thunder bay. assay results are pending for 14 additional holes. confirming high-grade gold mineralisation outside the primary eureka deposit validates district-scale exploration potential across the crayfish creek fault corridor. gold gold delta resources delta-1 project   resource world magazine delta resources posts 5.15 g/t gold over 4.0 metres at i-zone and updates delta-1 gold project, thunder bay, ontario"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T14:36:21+00:00">22 Dec 2026, 01:36 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/delta-resources-posts-5-15-g-t-gold-over-4-0-metres-at-i-zone-and-updates-delta-1-gold-project-thunder-bay-ontario/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=delta-resources-posts-5-15-g-t-gold-over-4-0-metres-at-i-zone-and-updates-delta-1-gold-project-thunder-bay-ontario" target="_blank" rel="noopener noreferrer">
+                            Delta Resources hits 5.15 g/t gold at I-Zone in northern Ontario
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Delta Resources intersected 5.15 g/t gold over 4.0 metres in drill hole IZ-26-003 and 4.83 g/t gold over 4.0 metres in hole IZ-26-001 during its maiden diamond drilling campaign at the I-Zone. The drilling tested 600 metres of strike along a six-kilometre mineralised corridor at the Delta-1 gold project in northern Ontario, located 50 kilometres west of Thunder Bay. Assay results are pending for 14 additional holes.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Confirming high-grade gold mineralisation outside the primary Eureka deposit validates district-scale exploration potential across the Crayfish Creek Fault Corridor.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/delta-resources-posts-5-15-g-t-gold-over-4-0-metres-at-i-zone-and-updates-delta-1-gold-project-thunder-bay-ontario/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=delta-resources-posts-5-15-g-t-gold-over-4-0-metres-at-i-zone-and-updates-delta-1-gold-project-thunder-bay-ontario"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Delta Resources posts 5.15 g/t gold over 4.0 metres at I-Zone and updates Delta-1 Gold Project, Thunder Bay, Ontario (22 Dec 2026, 01:36 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+                <article
+                    id="story-911"
+                    class="story-entry "
+                    data-pillar="gold"
+                    data-impact="Watch"
+                    data-alert="false"
+                    data-commodities="Gold"
+                    data-search-text="puma exploration updates ownership and exploration at mckenzie gold project puma exploration fulfilled its c$2 million free-carry requirement under its joint venture agreement for the mckenzie gold project in new brunswick, bringing its project ownership to 72.82%. partner nb gold elected not to contribute to subsequent expenditures and will face dilution. recent exploration programmes across the property include 43 diamond drill holes totalling 2,721 metres and extensive trenching, identifying carlin-type gold targets. increasing equity control over advanced gold targets allows puma to dictate exploration expenditure and accelerate drilling at the new brunswick property. gold gold puma exploration mckenzie gold project nb gold   resource world magazine puma exploration updates mckenzie project jv agreement, new brunswick"
+                >
+                    <div class="story-meta">
+                        <span class="meta-pillar" data-pillar="gold">Gold</span>
+                        
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <span class="meta-muted">Watch</span>
+                        
+                        <span class="meta-sep" aria-hidden="true">&middot;</span>
+                        <time class="meta-time" datetime="2026-12-21T14:26:05+00:00">22 Dec 2026, 01:26 AEDT</time>
+                    </div>
+
+                    <h3 class="story-title">
+                        <a href="https://resourceworld.com/puma-exploration-updates-mckenzie-project-jv-agreement-new-brunswick/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=puma-exploration-updates-mckenzie-project-jv-agreement-new-brunswick" target="_blank" rel="noopener noreferrer">
+                            Puma Exploration updates ownership and exploration at McKenzie gold project
+                        </a>
+                    </h3>
+
+                    <p class="story-summary">Puma Exploration fulfilled its C$2 million free-carry requirement under its joint venture agreement for the McKenzie gold project in New Brunswick, bringing its project ownership to 72.82%. Partner NB Gold elected not to contribute to subsequent expenditures and will face dilution. Recent exploration programmes across the property include 43 diamond drill holes totalling 2,721 metres and extensive trenching, identifying Carlin-type gold targets.</p>
+
+                    
+                    <p class="story-why">
+                        <span class="why-prefix">Why it matters:</span>
+                        Increasing equity control over advanced gold targets allows Puma to dictate exploration expenditure and accelerate drilling at the New Brunswick property.
+                    </p>
+                    
+
+                    <div class="story-foot">
+                        <div class="story-sources">
+                            
+                            
+                            <a
+                                href="https://resourceworld.com/puma-exploration-updates-mckenzie-project-jv-agreement-new-brunswick/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=puma-exploration-updates-mckenzie-project-jv-agreement-new-brunswick"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="source-link"
+                                title="Puma Exploration updates McKenzie Project JV agreement, New Brunswick (22 Dec 2026, 01:26 AEDT)"
+                            >Resource World Magazine &#8599;</a>
+                            
+                        </div>
+                        
+                        <div class="story-topics">Gold</div>
+                        
+                    </div>
+                </article>
+                
+            </div>
+
+            <p id="noMatchingStories" class="empty-state" hidden>
+                No developments match the current filter selection.
+                <button type="button" class="reset-link" data-action="reset-filters">Reset filters</button>
+            </p>
+            
+        </main>
+
+        <footer class="page-footer">
+            <span>Latest Minerals News &middot; Automated RSS Ingestion &amp; Gemini Summariser</span>
+            <span>Generated 2 Jan 2027, 23:28 AEDT</span>
+        </footer>
+    </div>
+
+    
+    
+<script>
+/**
+ * Latest Minerals News — Client Interaction Controller
+ *
+ * Powers both the live Flask dashboard and standalone/GitHub Pages HTML builds
+ * with zero external JS dependencies.
+ */
+
+(function () {
+    "use strict";
+
+    const THEME_STORAGE_KEY = "miningPulseTheme";
+
+    const filterState = {
+        pillar: "all",
+        alertsOnly: false,
+        highImpactOnly: false,
+        query: ""
+    };
+
+    let scanPollTimer = null;
+
+    function safeGetStorage(key) {
+        try {
+            return window.localStorage.getItem(key);
+        } catch (_err) {
+            return null;
+        }
+    }
+
+    function safeSetStorage(key, value) {
+        try {
+            window.localStorage.setItem(key, value);
+        } catch (_err) {}
+    }
+
+    function applyTheme(theme, persist) {
+        const normalised = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalised);
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.setAttribute("aria-pressed", normalised === "dark" ? "true" : "false");
+            themeBtn.textContent = normalised === "dark" ? "Light desk" : "Night desk";
+        }
+
+        if (persist) {
+            safeSetStorage(THEME_STORAGE_KEY, normalised);
+        }
+    }
+
+    function initTheme() {
+        applyTheme(safeGetStorage(THEME_STORAGE_KEY) || "light", false);
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", function () {
+                const current = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(current === "dark" ? "light" : "dark", true);
+            });
+        }
+    }
+
+    function matchesSecondaryFilters(card) {
+        if (filterState.alertsOnly && card.getAttribute("data-alert") !== "true") {
+            return false;
+        }
+        if (filterState.highImpactOnly && card.getAttribute("data-impact") !== "High") {
+            return false;
+        }
+        if (filterState.query) {
+            const blob = card.getAttribute("data-search-text") || "";
+            if (blob.indexOf(filterState.query) === -1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function applyStoryFilters() {
+        const cards = Array.prototype.slice.call(document.querySelectorAll(".story-entry"));
+        if (cards.length === 0) {
+            return;
+        }
+
+        const pillarCounts = {
+            all: 0,
+            critical_minerals: 0,
+            gold: 0,
+            industrial_minerals: 0,
+            mining_broad: 0
+        };
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const cardPillar = card.getAttribute("data-pillar") || "mining_broad";
+            const passesSecondary = matchesSecondaryFilters(card);
+
+            if (passesSecondary) {
+                pillarCounts.all += 1;
+                if (Object.prototype.hasOwnProperty.call(pillarCounts, cardPillar)) {
+                    pillarCounts[cardPillar] += 1;
+                }
+            }
+
+            const passesPillar = filterState.pillar === "all" || cardPillar === filterState.pillar;
+            const isVisible = passesSecondary && passesPillar;
+            card.hidden = !isVisible;
+            if (isVisible) {
+                visibleCount += 1;
+            }
+        });
+
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
+            const tabPillar = tab.getAttribute("data-pillar") || "all";
+            const active = tabPillar === filterState.pillar;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", active ? "true" : "false");
+            const countEl = tab.querySelector(".tab-num");
+            if (countEl && Object.prototype.hasOwnProperty.call(pillarCounts, tabPillar)) {
+                countEl.textContent = String(pillarCounts[tabPillar]);
+            }
+        });
+
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.classList.toggle("is-active", col.getAttribute("data-pillar-target") === filterState.pillar);
+        });
+
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            const q = (link.getAttribute("data-watch-query") || "").toLowerCase();
+            link.classList.toggle("is-active", q.length > 0 && filterState.query === q);
+        });
+
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.checked = filterState.highImpactOnly;
+        }
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.checked = filterState.alertsOnly;
+        }
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.textContent = filterState.alertsOnly
+                ? "Showing alerts only (show all)"
+                : "Filter feed to alerts";
+        }
+
+        const visibleCountEl = document.getElementById("visibleStoryCount");
+        if (visibleCountEl) {
+            visibleCountEl.textContent =
+                "Showing " + visibleCount + " of " + cards.length + " developments";
+        }
+
+        const hasActiveFilter =
+            filterState.pillar !== "all" ||
+            filterState.alertsOnly ||
+            filterState.highImpactOnly ||
+            filterState.query.length > 0;
+
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        if (resetBtn) {
+            resetBtn.hidden = !hasActiveFilter;
+        }
+
+        const noMatchEl = document.getElementById("noMatchingStories");
+        if (noMatchEl) {
+            noMatchEl.hidden = visibleCount > 0;
+        }
+    }
+
+    function resetAllFilters() {
+        filterState.pillar = "all";
+        filterState.alertsOnly = false;
+        filterState.highImpactOnly = false;
+        filterState.query = "";
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.value = "";
+        }
+        applyStoryFilters();
+    }
+
+    function initFilterControls() {
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                filterState.pillar = tab.getAttribute("data-pillar") || "all";
+                applyStoryFilters();
+            });
+        });
+
+        document.querySelectorAll(".sector-col").forEach(function (col) {
+            col.addEventListener("click", function () {
+                const target = col.getAttribute("data-pillar-target") || "all";
+                filterState.pillar = filterState.pillar === target ? "all" : target;
+                applyStoryFilters();
+            });
+        });
+
+        const highCheck = document.getElementById("highImpactCheck");
+        if (highCheck) {
+            highCheck.addEventListener("change", function () {
+                filterState.highImpactOnly = highCheck.checked;
+                applyStoryFilters();
+            });
+        }
+
+        const alertsCheck = document.getElementById("alertsCheck");
+        if (alertsCheck) {
+            alertsCheck.addEventListener("change", function () {
+                filterState.alertsOnly = alertsCheck.checked;
+                applyStoryFilters();
+            });
+        }
+
+        const filterToAlertsBtn = document.getElementById("filterToAlertsBtn");
+        if (filterToAlertsBtn) {
+            filterToAlertsBtn.addEventListener("click", function () {
+                filterState.alertsOnly = !filterState.alertsOnly;
+                applyStoryFilters();
+            });
+        }
+
+        const searchInput = document.getElementById("storySearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                filterState.query = searchInput.value.trim().toLowerCase();
+                applyStoryFilters();
+            });
+        }
+
+        document.querySelectorAll(".watchlist-link").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const target = (link.getAttribute("data-watch-query") || "").trim();
+                if (!target) {
+                    return;
+                }
+                if (filterState.query === target.toLowerCase()) {
+                    filterState.query = "";
+                    if (searchInput) searchInput.value = "";
+                } else {
+                    filterState.pillar = "all";
+                    filterState.query = target.toLowerCase();
+                    if (searchInput) searchInput.value = target;
+                }
+                applyStoryFilters();
+            });
+        });
+
+        document.querySelectorAll("[data-jump-card]").forEach(function (jumpLink) {
+            jumpLink.addEventListener("click", function () {
+                const cardId = jumpLink.getAttribute("data-jump-card");
+                const targetCard = cardId ? document.getElementById(cardId) : null;
+                if (targetCard && targetCard.hidden) {
+                    resetAllFilters();
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-action="reset-filters"]').forEach(function (btn) {
+            btn.addEventListener("click", resetAllFilters);
+        });
+    }
+
+    function initFeedHealthDrawer() {
+        const toggleBtn = document.getElementById("feedHealthToggleBtn");
+        const drawer = document.getElementById("feedHealthDrawer");
+        if (toggleBtn && drawer) {
+            toggleBtn.addEventListener("click", function () {
+                const opening = drawer.hidden;
+                drawer.hidden = !opening;
+                toggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+            });
+        }
+
+        document.querySelectorAll(".source-toggle-btn").forEach(function (btn) {
+            btn.addEventListener("click", async function () {
+                const sourceId = btn.getAttribute("data-source-id");
+                if (!sourceId) return;
+                btn.disabled = true;
+                try {
+                    const resp = await fetch("/api/sources/toggle", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ sourceId: sourceId })
+                    });
+                    if (!resp.ok) throw new Error("HTTP " + resp.status);
+                    const payload = await resp.json();
+                    const isEnabled = Boolean(payload.enabled);
+                    btn.setAttribute("data-enabled", isEnabled ? "true" : "false");
+                    btn.textContent = isEnabled ? "Enabled" : "Paused";
+                    const counter = document.getElementById("enabledSourcesCount");
+                    if (counter && typeof payload.enabledCount === "number") {
+                        counter.textContent = String(payload.enabledCount);
+                    }
+                } catch (err) {
+                    console.error("Failed to toggle source status:", err);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    }
+
+    function initEditionSelector() {
+        const editionSelect = document.getElementById("editionSelect");
+        if (!editionSelect) {
+            return;
+        }
+        editionSelect.addEventListener("change", function () {
+            const selectedOption = editionSelect.options[editionSelect.selectedIndex];
+            const staticUrl = selectedOption ? selectedOption.getAttribute("data-static-url") : null;
+            if (staticUrl) {
+                window.location.href = staticUrl;
+                return;
+            }
+            const runId = editionSelect.value;
+            window.location.href = runId ? "/?run_id=" + encodeURIComponent(runId) : "/";
+        });
+    }
+
+    function computeStageProgressPercent(stage) {
+        const lower = (stage || "").toLowerCase();
+        if (lower.indexOf("init") !== -1 || lower.indexOf("source") !== -1) return 14;
+        if (lower.indexOf("fetch") !== -1 || lower.indexOf("poll") !== -1) return 32;
+        if (lower.indexOf("dedup") !== -1 || lower.indexOf("filter") !== -1) return 48;
+        if (lower.indexOf("enrich") !== -1 || lower.indexOf("article") !== -1) return 64;
+        if (lower.indexOf("summar") !== -1 || lower.indexOf("gemini") !== -1) return 84;
+        if (lower.indexOf("render") !== -1 || lower.indexOf("report") !== -1) return 95;
+        if (lower.indexOf("complet") !== -1 || lower.indexOf("done") !== -1) return 100;
+        return 25;
+    }
+
+    function renderScanProgress(status) {
+        const panel = document.getElementById("scanProgressPanel");
+        const stageEl = document.getElementById("scanStageLabel");
+        const detailEl = document.getElementById("scanDetailLabel");
+        const fillEl = document.getElementById("scanProgressFill");
+        const scanBtn = document.getElementById("scanNowBtn");
+        const errorBox = document.getElementById("scanErrorBanner");
+
+        if (status.error && errorBox) {
+            errorBox.textContent = "Scan error: " + status.error;
+            errorBox.hidden = false;
+        }
+
+        if (status.running) {
+            if (panel) panel.hidden = false;
+            if (scanBtn) {
+                scanBtn.disabled = true;
+                scanBtn.textContent = "Scanning feeds…";
+            }
+            if (stageEl) stageEl.textContent = status.stage || "Scanning";
+            if (detailEl) detailEl.textContent = status.detail || "Polling verified mining RSS feeds…";
+            if (fillEl) fillEl.style.width = computeStageProgressPercent(status.stage) + "%";
+        } else if (scanBtn) {
+            scanBtn.disabled = false;
+            scanBtn.textContent = "↻ Scan now";
+        }
+    }
+
+    function startScanPolling() {
+        if (scanPollTimer !== null) return;
+        scanPollTimer = window.setInterval(async function () {
+            try {
+                const resp = await fetch("/api/scan/status", { cache: "no-store" });
+                if (!resp.ok) return;
+                const status = await resp.json();
+                renderScanProgress(status);
+                if (!status.running) {
+                    window.clearInterval(scanPollTimer);
+                    scanPollTimer = null;
+                    if (!status.error) {
+                        window.location.href = "/";
+                    } else {
+                        const panel = document.getElementById("scanProgressPanel");
+                        if (panel) panel.hidden = true;
+                    }
+                }
+            } catch (err) {
+                console.error("Status poll failed:", err);
+            }
+        }, 1000);
+    }
+
+    function initScanTrigger() {
+        const scanBtn = document.getElementById("scanNowBtn");
+        if (!scanBtn) return;
+
+        scanBtn.addEventListener("click", async function () {
+            const errorBox = document.getElementById("scanErrorBanner");
+            if (errorBox) errorBox.hidden = true;
+            renderScanProgress({
+                running: true,
+                stage: "Initialising",
+                detail: "Starting mining intelligence scan pipeline…",
+                lastRunId: null,
+                error: null
+            });
+
+            try {
+                const resp = await fetch("/api/scan", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({})
+                });
+                if (resp.ok || resp.status === 409) {
+                    renderScanProgress(await resp.json());
+                    startScanPolling();
+                } else {
+                    const errPayload = await resp.json().catch(function () {
+                        return { error: "HTTP " + resp.status };
+                    });
+                    renderScanProgress({
+                        running: false,
+                        stage: "Failed",
+                        detail: "",
+                        lastRunId: null,
+                        error: errPayload.error || "Unable to start scan."
+                    });
+                }
+            } catch (err) {
+                renderScanProgress({
+                    running: false,
+                    stage: "Failed",
+                    detail: "",
+                    lastRunId: null,
+                    error: err && err.message ? err.message : "Network error starting scan."
+                });
+            }
+        });
+
+        if (window.__INITIAL_SCAN_RUNNING__ === true) {
+            startScanPolling();
+        }
+    }
+
+    function bootstrapApp() {
+        initTheme();
+        initFilterControls();
+        initFeedHealthDrawer();
+        initEditionSelector();
+        initScanTrigger();
+        applyStoryFilters();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+        bootstrapApp();
+    }
+})();
+
+</script>
+
+</body>
+</html>
